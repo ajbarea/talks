@@ -7,7 +7,7 @@ Branch claude-tooling/meetings-ship (from main; #171 only adds a notes file, no 
 - ✅ Facts from Anthropic's pages (Meetings announcement Nov 12, help center; Ship announcement Nov 23, Claude Code docs), checked 11-30; script under the 10-minute cap.
 
 ## Next
-- 📋 PR, CI green, independent review; #171's deck edits follow on top.
+- 📋 CI green, independent review; #171's deck edits follow on top.
 
 ## Verify
 - `python3 scripts/script_length.py claude-tooling --check`; `make render TALK=claude-tooling OUT=<new dir>`; `make check` with SPHRAGIS and QFL set.

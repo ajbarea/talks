@@ -124,27 +124,27 @@ html.sideways .reveal .slides section.closing[style*="display: block"] { grid-te
 .places .app .brand, .which .brand { width: 1.3em; height: 1.3em; vertical-align: -0.32em; }
 .closing .owner { margin-top: 18px; font-size: 0.64em; }
 
-/* Icons for the five places, drawn once in a sprite and reused with <use>. */
+/* Icons for the seven places, drawn once in a sprite and reused with <use>. */
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .ico { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 
-/* The map: five places, one app each, in launch order. */
-.places { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin: 14px 0 0; padding: 0; list-style: none; }
+/* The map: seven places, one app each, in launch order. */
+.places { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; margin: 14px 0 0; padding: 0; list-style: none; }
 .places li {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px 10px 18px;
+  padding: 18px 8px 16px;
   border-radius: 12px;
   background: var(--card);
   border: 1px solid var(--line);
   text-align: center;
   color: var(--muted);
 }
-.places .ico { width: 72px; height: 72px; }
-.places b { margin-top: 14px; font-size: 0.86em; font-weight: 600; color: var(--ink); }
-.places .to { margin: 10px 0; font-size: 0.86em; color: var(--muted); }
-.places .app { font-size: 0.76em; font-weight: 500; color: var(--muted); }
+.places .ico { width: 56px; height: 56px; }
+.places b { margin-top: 12px; font-size: 0.72em; font-weight: 600; color: var(--ink); }
+.places .to { margin: 8px 0; font-size: 0.72em; color: var(--muted); }
+.places .app { font-size: 0.66em; font-weight: 500; color: var(--muted); }
 /* The pick reads by its thicker clay border and bold name, not by colour alone. */
 .places li.fav { border: 2px solid var(--clay); color: var(--clay-ink); }
 .places li.fav b { font-weight: 700; }
@@ -157,7 +157,7 @@ html.sideways .reveal .slides section.closing[style*="display: block"] { grid-te
 
 /* One slide per app, all one shape: where it sits on the map, a picture, then what it does, one use, one limit. */
 .strip { display: flex; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
-.strip li { flex: 1; padding: 5px 8px 6px; font-size: 0.64em; font-weight: 500; text-align: center; color: var(--muted); border-bottom: 1px solid var(--line); }
+.strip li { flex: 1 1 auto; white-space: nowrap; padding: 5px 8px 6px; font-size: 0.64em; font-weight: 500; text-align: center; color: var(--muted); border-bottom: 1px solid var(--line); }
 .strip li.on { font-weight: 700; color: var(--ink); border-bottom: 2px solid var(--clay); }
 .app-body { display: grid; grid-template-columns: 500px 1fr; gap: 30px; align-items: start; }
 .scene { margin: 0; padding: 18px; border-radius: 12px; background: var(--band); border: 1px solid var(--line); }
@@ -194,7 +194,7 @@ html.sideways .reveal .slides section.closing[style*="display: block"] { grid-te
 .memfig .cap { margin: 0; font-size: 0.64em; font-weight: 600; color: var(--muted); }
 .memfig .check { margin: 4px 0 0; font-size: 0.66em; color: var(--muted); }
 
-/* Claude Science: data to code to figure, with the reviewer alongside. */
+/* Claude Science: data to code to figure, with the reviewer alongside. Claude Ship's three agents reuse it. */
 .sci-scene .step { margin: 0; padding: 10px 14px; border-radius: 8px; background: var(--card); border: 1px solid var(--line); font-size: 0.66em; color: var(--muted); }
 .sci-scene .step b { display: block; font-size: 1.08em; color: var(--ink); }
 .sci-scene .step.out { border: 2px solid var(--ink); }
@@ -209,9 +209,9 @@ html.sideways .reveal .slides section.closing[style*="display: block"] { grid-te
 .phone .duet-scene .card-text b { display: block; margin-bottom: 4px; }
 
 /* Which app for which job. */
-.which { width: 100%; margin-top: 22px; border-collapse: collapse; font-size: 0.84em; }
+.which { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 0.84em; }
 .which th { padding: 10px 16px; text-align: left; font-size: 0.8em; font-weight: 600; color: var(--muted); border-bottom: 1px solid var(--line); }
-.which td { padding: 16px 16px; border-bottom: 1px solid var(--line); }
+.which td { padding: 8px 16px; border-bottom: 1px solid var(--line); }
 .which td:nth-child(2) { color: var(--muted); }
 .which td:nth-child(2) .ico { width: 36px; height: 36px; margin-right: 12px; vertical-align: middle; color: var(--muted); }
 .which td:last-child { font-weight: 600; }
@@ -226,7 +226,7 @@ html.sideways .reveal .slides section.closing[style*="display: block"] { grid-te
 .prs li { padding: 3px 9px; border-radius: 4px; background: var(--paper); border: 1px solid var(--line); font: 500 0.64em/1.3 var(--mono); color: var(--muted); }
 
 /* Try one: a first step per app, then Claude Code's four. */
-.firsts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
+.firsts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 0; padding: 0; list-style: none; }
 .firsts li { padding: 12px 16px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); font-size: 0.74em; line-height: 1.3; }
 .firsts b { display: block; margin-bottom: 2px; font-size: 1.08em; color: var(--ink); }
 .code-start { margin-top: 22px; padding: 16px 20px 20px; border-radius: 12px; border: 1px solid var(--line); background: var(--band); }
@@ -297,6 +297,18 @@ html.sideways .reveal .slides section.closing[style*="display: block"] { grid-te
 .hookfile pre { margin: 8px 0 0; font-size: 0.64em; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
 .hookfile.copy pre { white-space: pre-wrap; overflow-wrap: normal; word-break: normal; }
 
+/* Claude Meetings: the call with Claude in it, a doc made live, the notes after. */
+.meet-scene .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.meet-scene .tiles span { display: flex; flex-direction: column; justify-content: center; height: 84px; border-radius: 8px; background: var(--ink); color: var(--paper); text-align: center; font-size: 0.68em; font-weight: 600; }
+.meet-scene .tiles .claude { background: var(--card); color: var(--ink); border: 2px solid var(--ink); }
+.meet-scene .tiles i { font-style: normal; font-weight: 400; color: var(--muted); }
+.meet-scene .say { margin: 12px 0 0; padding: 10px 14px; border-radius: 14px 14px 14px 3px; background: var(--card); border: 1px solid var(--line); font-size: 0.68em; }
+.meet-scene .made { margin: 10px 0 0; padding: 10px 14px; border-radius: 8px; background: var(--card); border: 2px solid var(--ink); font-size: 0.66em; color: var(--muted); }
+.meet-scene .made b { display: block; font-size: 1.08em; color: var(--ink); }
+.meet-scene .after { margin: 10px 0 0; padding: 8px 14px; border-radius: 8px; background: var(--paper); border: 1px dashed var(--line); font-size: 0.66em; font-weight: 600; color: var(--ink); text-align: center; }
+.phone .meet-scene .tiles span { height: 56px; font-size: 0.72em; }
+.phone .meet-scene .say, .phone .meet-scene .made, .phone .meet-scene .after { margin-top: 6px; padding: 6px 10px; font-size: 0.72em; }
+
 /* Getting started: four steps. */
 .steps4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin: 22px 0 0; padding: 0; list-style: none; counter-reset: s; }
 .steps4 li { position: relative; padding: 52px 16px 16px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); font-size: 0.68em; counter-increment: s; }
@@ -355,7 +367,8 @@ html.sideways .reveal .slides section.closing[style*="display: block"] { grid-te
 .phone .places { gap: 8px; }
 .phone .places li { flex-direction: row; gap: 12px; padding: 8px 12px; text-align: left; }
 .phone .places .ico { width: 36px; height: 36px; flex: none; }
-.phone .places b { margin: 0; flex: 1; }
+.phone .places b { margin: 0; flex: 1; font-size: 0.8em; }
+.phone .places .app { font-size: 0.72em; }
 .phone .places .to { display: none; }
 
 .phone .app-body { gap: 12px; }

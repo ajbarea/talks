@@ -1,6 +1,6 @@
-# Five Claude apps, one favorite
+# Seven Claude apps, one favorite
 
-LDQIS meeting, November 6, 2026. About ten minutes, light theme for a lit room.
+LDQIS meeting, November 6, 2026, with five apps; Claude Meetings and Claude Ship added November 30, 2026. About ten minutes, light theme for a lit room.
 
 **Main point:** each Claude app is built for a different place your work lives. Pick the app by the place, and for code, Claude Code is the one I'd start with. Every main slide serves it.
 
@@ -8,16 +8,17 @@ LDQIS meeting, November 6, 2026. About ten minutes, light theme for a lit room.
 
 | # | Slide | Chapter |
 |---|---|---|
-| 1 | Title: Five Claude apps, one favorite (Hermes, Follow-along QR) | |
-| 2 | The map: five places, one app each (`data-contribution`) | 1 · Five places |
-| 3-7 | One slide per app, launch order, same shape: what it does, one use, one limit | 2 · Five apps |
-| 8 | Which app for which job: the main point as a table | 3 · Which app when |
-| 9 | My favorite: Claude Code (three lab changes, 33 hook moments) | 4 · My favorite |
-| 10 | The `.env` hook demo (real Nov 2 headless run) | 4 · My favorite |
-| 11 | Try one this week: a first step per app, Claude Code's four steps | 5 · Try one |
-| 12 | Thank you, questions (closing QR) | |
+| 1 | Title: Seven Claude apps, one favorite (Hermes, Follow-along QR) | |
+| 2 | The map: seven places, one app each (`data-contribution`) | 1 · Seven places |
+| 3-9 | One slide per app, launch order, same shape: what it does, one use, one limit | 2 · Seven apps |
+| 10 | Which app for which job: the main point as a table | 3 · Which app when |
+| 11 | My favorite: Claude Code (three lab changes, 33 hook moments) | 4 · My favorite |
+| 12 | The `.env` hook demo (real Nov 2 headless run) | 4 · My favorite |
+| 13 | Try one this week: Claude Code's four steps | 5 · Try one |
+| 14 | Conclusion (`data-conclusion`) | |
+| 15 | Thank you, questions (closing QR) | |
 
-Backup: the discussion prompt (one question with example answers, for a quiet Q&A), sources (two slides), the hook ready to copy, Duet details, what lab code needs app by app (Desktop column added), who starts the work (the old surfaces map), and Claude Code with what extends it.
+Backup: the discussion prompt (one question with example answers, for a quiet Q&A), a first step for each other app, sources (three slides), the hook ready to copy, Duet details, what lab code needs app by app (Desktop column added), who starts the work (the old surfaces map), and Claude Code with what extends it.
 
 There is no agenda slide; the map does that job, and the chapter rail follows `data-chapter`. Nothing in the deck announces a pause: the title's notes invite interruptions, and questions come at the end.
 
@@ -35,6 +36,8 @@ Each product's real icon, beside its name on the five-places slide, its own slid
 | `icon-claude-cowork.png` | Cowork | Supplied by AJ, November 9, 2026 |
 | `icon-claude-design.png` | Claude Design | Supplied by AJ, November 9, 2026; cropped from a social preview image |
 
+Claude Meetings and Claude Ship had no icon of their own on November 30, 2026 (none on the Ship product page, the Meetings announcement or the help center), so they show the Claude icon (`icon-claude-chat.png`): Meetings runs inside Claude, and Ship is set up in the Claude organization's settings. The map and the which-app table give their places the deck's own line icons, a camera for a call and a pull-request mark.
+
 Anthropic's [trademark guidelines](https://www.anthropic.com/legal/trademark-guidelines) (effective August 1, 2024) cover logos and names: use needs Anthropic's permission, and no use may imply sponsorship, affiliation or alteration. They do not mention educational or identifying use. The closing slide says "Product names and icons belong to Anthropic."
 
 ## Facts and sources
@@ -48,6 +51,8 @@ Every date and product claim was rechecked on November 4, 2026, against Anthropi
 | Claude Code | February 2025 preview, May 2025 GA | anthropic.com/news/claude-3-7-sonnet (Feb 24, 2025); anthropic.com/news/claude-4 (May 22, 2025) |
 | Claude Science | June 30, 2026 beta | anthropic.com/news/claude-science-ai-workbench; claude.com/docs/claude-science/overview |
 | Claude Duet | October 21, 2026 research preview | claude.com/resources/articles/claude-tooling; help center "Get started with Claude Duet" |
+| Claude Meetings | November 12, 2026 beta, Team and Enterprise | claude.com/resources/articles/claude-meetings; help center "Use Claude Meetings" (checked November 30) |
+| Claude Ship | November 23, 2026; Code Review generally available, PR Steward and Claude Approvals in beta | claude.com/resources/articles/introducing-claude-ship; Claude Code docs "Claude Ship", "PR Steward", "Set up PR Steward" (checked November 30) |
 
 No launch date changed from the previous version. Facts that moved since November 2:
 
@@ -56,6 +61,16 @@ No launch date changed from the previous version. Facts that moved since Novembe
 - The chat and Cowork merge reached Enterprise on October 23; Team (our lab's plan) and Free are still "to follow soon" ("Claude Cowork and chat are now one Claude", checked November 4). So the old footnote stays out.
 - Duet is still not on Team or Enterprise plans (help center), which is why slide 7 says it isn't on our lab's plan.
 - Claude Code's hook events: still 33 (hooks reference, November 4). The rivals' counts are as of November 2; recount before any later reuse.
+
+## Claude Meetings and Claude Ship (added November 30, 2026)
+
+Both are for Team and Enterprise plans, so both reach our lab's plan, unlike Duet. Facts checked November 30 against Anthropic's pages above:
+
+- Meetings: Google Meet only for now; Claude joins as a visible participant and posts a notice; ask aloud ("Claude, ...") or in Meet chat; docs and whiteboards built live, editable by organization members on the invite; afterward a meeting page with summary, action items, transcript and everything made, and a recap email to organization members on the invite; uses each person's connected tools with that person's permission; stays up to eight hours. Notes, transcripts and answers are included; docs and whiteboards are free through February 10, 2027; connected-tool use counts toward usage.
+- Observed on our lab's Claude organization, November 30: with no verified email domain, Claude can't join calls on its own, so you add it when the call starts. The help center describes auto-join as a personal setting and doesn't mention the domain; the slide states what we saw.
+- Ship: Code Review leaves inline comments ranked by severity (Quick, Standard or Deep per repository); PR Steward works on review feedback, failing checks and merge conflicts, never approves or merges, skips drafts, forks, bot pull requests and authors without write access by default, and can run manually with `@claude steward`; Claude Approvals reads `.claude/approvals.yml` and starts in observe mode. Each agent bills the organization's usage credits by tokens, apart from the plan; PR Steward has no spend limit until an owner sets one under Usage > Services.
+- AJ's use: Meetings for lab calls with context from his Google Drive, first on the CEDAR call on December 2, 2026. Ship as a possible first-pass reviewer beside the fleet's Opus reviewers, waiting on a lab decision because it bills lab credits; the trial plan is techne#417.
+- The "What lab code needs" table and the "Who starts the work" map in the backup still cover the first five apps.
 
 ## Uses on the app slides
 

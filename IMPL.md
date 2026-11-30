@@ -1,3 +1,17 @@
+# IMPL: Claude Meetings and Claude Ship join the Claude talk, 2026-11-30
+
+Branch claude-tooling/meetings-ship (from main; #171 only adds a notes file, no overlap).
+
+## Done
+- ✅ Two app slides after Duet, same shape (what it does, in my work, one limit, launch footnote); map, strips, which-app table, conclusion, first steps and a sources slide now cover seven apps; title "Seven Claude apps, one favorite".
+- ✅ Facts from Anthropic's pages (Meetings announcement Nov 12, help center; Ship announcement Nov 23, Claude Code docs), checked 11-30; script under the 10-minute cap.
+
+## Next
+- 📋 PR, CI green, independent review; #171's deck edits follow on top.
+
+## Verify
+- `python3 scripts/script_length.py claude-tooling --check`; `make render TALK=claude-tooling OUT=<new dir>`; `make check` with SPHRAGIS and QFL set.
+
 # IMPL: QFL talk fits the Dec 10 slot and ends on the lab, 2026-11-24
 
 Branch qfl-quality, issue #166, PR #167 (assigned ajbarea).

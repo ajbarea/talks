@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Five Claude apps, one favorite</title>
-  <meta name="description" content="Five Claude apps, each built for a different place your work lives, from the chat to Anthropic's new proactive agent, Duet, and why Claude Code is the one I'd start with for code.">
-  <meta property="og:title" content="Five Claude apps, one favorite">
-  <meta property="og:description" content="Five Claude apps, each built for a different place your work lives, from the chat to Anthropic's new proactive agent, Duet, and why Claude Code is the one I'd start with for code.">
+  <title>Seven Claude apps, one favorite</title>
+  <meta name="description" content="Seven Claude apps, each built for a different place your work lives, from the chat to Duet, Claude in your meetings and Claude on your pull requests, and why Claude Code is the one I'd start with for code.">
+  <meta property="og:title" content="Seven Claude apps, one favorite">
+  <meta property="og:description" content="Seven Claude apps, each built for a different place your work lives, from the chat to Duet, Claude in your meetings and Claude on your pull requests, and why Claude Code is the one I'd start with for code.">
   <link rel="stylesheet" href="../vendor/reveal/reset.css">
   <link rel="stylesheet" href="../vendor/reveal/reveal.css">
   <link rel="stylesheet" href="../shared/deck.css">
@@ -21,15 +21,17 @@
   <symbol id="i-code" viewBox="0 0 48 48"><path d="M16 14 6 24l10 10M32 14l10 10-10 10M27 9l-6 30"/></symbol>
   <symbol id="i-sci" viewBox="0 0 48 48"><path d="M18 6h12M20 6v13L8 38a3 3 0 0 0 3 4h26a3 3 0 0 0 3-4L28 19V6M13 31h22"/></symbol>
   <symbol id="i-mail" viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="26" rx="3"/><path d="M6 13l18 13 18-13"/></symbol>
+  <symbol id="i-call" viewBox="0 0 48 48"><rect x="4" y="13" width="28" height="22" rx="4"/><path d="M32 21l12-7v20l-12-7z"/></symbol>
+  <symbol id="i-pr" viewBox="0 0 48 48"><circle cx="13" cy="10" r="4"/><circle cx="13" cy="38" r="4"/><circle cx="35" cy="38" r="4"/><path d="M13 14v20M35 34V20a6 6 0 0 0-6-6h-9M24 9l-5 5 5 5"/></symbol>
 </svg>
 <div class="reveal">
 <div class="slides">
 
 <section class="title-slide">
   <span class="kicker">AJ Barea · LDQIS, Rochester Institute of Technology</span>
-  <h1>Five Claude apps, one favorite</h1>
+  <h1>Seven Claude apps, one favorite</h1>
   <p class="subtitle">Each one built for a different place your work lives</p>
-  <p class="when">November 6, 2026</p>
+  <p class="when">November 6, 2026 · updated November 30</p>
   <svg class="robot" viewBox="0 0 260 340" role="img" aria-label="An orange cartoon robot, dancing">
     <circle class="glow" cx="130" cy="176" r="124"/>
     <ellipse class="shadow" cx="130" cy="324" rx="64" ry="9"/>
@@ -68,8 +70,8 @@
   <aside class="notes"><ul><li>Dr. Reznik asked about Claude Duet, announced October 21</li><li>One idea: pick the app by the place your work lives</li><li>For code, start with Claude Code. Stop me any time</li></ul></aside>
 </section>
 
-<section data-contribution data-chapter="1 · Five places">
-  <span class="kicker">1 · Five places</span>
+<section data-contribution data-chapter="1 · Seven places">
+  <span class="kicker">1 · Seven places</span>
   <h2>Each Claude app is built for a different place your work lives</h2>
   <ol class="places" data-motion="stagger" data-child="rise" data-step="150">
     <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-chat"/></svg><b>A conversation</b><span class="to" aria-hidden="true">↓</span><span class="app"><img class="brand" src="img/icon-claude-chat.png" alt="">Claude chat</span></li>
@@ -77,16 +79,18 @@
     <li class="fav"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-code"/></svg><b>Your code</b><span class="to" aria-hidden="true">↓</span><span class="app"><img class="brand" src="img/icon-claude-code.png" alt="">Claude Code</span></li>
     <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-sci"/></svg><b>Your research</b><span class="to" aria-hidden="true">↓</span><span class="app"><img class="brand" src="img/icon-claude-science.png" alt="">Claude Science</span></li>
     <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-mail"/></svg><b>Your accounts</b><span class="to" aria-hidden="true">↓</span><span class="app"><img class="brand" src="img/icon-claude-duet.svg" alt="">Claude Duet</span></li>
+    <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-call"/></svg><b>A call</b><span class="to" aria-hidden="true">↓</span><span class="app"><img class="brand" src="img/icon-claude-chat.png" alt="">Claude Meetings</span></li>
+    <li><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pr"/></svg><b>Your pull requests</b><span class="to" aria-hidden="true">↓</span><span class="app"><img class="brand" src="img/icon-claude-chat.png" alt="">Claude Ship</span></li>
   </ol>
   <p class="mine fragment" data-fragment-index="0" data-motion="rise"><b>What I did:</b> <span data-value="week.labPrs"></span> changes sent to Richard Lange's lab code with Claude Code, and Duet on my phone since October 27.</p>
   <p class="mine care fragment" data-fragment-index="0" data-motion="rise"><b class="care">Why you should care:</b> an app can only help with work it can reach. Duet can't see your lab's files.</p>
-  <aside class="notes"><ul><li>Five places: a conversation, your computer, your code, your research, your accounts</li><li>What I did: <span data-value="week.labPrs"></span> changes to Richard Lange's lab code; Duet since October 27</li><li>Why care: an app can only help with work it can reach</li></ul></aside>
+  <aside class="notes"><ul><li>Seven places: a conversation, your computer, your code, your research, your accounts, a call, your pull requests</li><li>What I did: <span data-value="week.labPrs"></span> changes to Richard Lange's lab code; Duet since October 27</li><li>Why care: an app can only help with work it can reach</li></ul></aside>
 </section>
 
-<section class="app-slide" data-chapter="2 · Five apps">
-  <span class="kicker">2 · Five apps</span>
+<section class="app-slide" data-chapter="2 · Seven apps">
+  <span class="kicker">2 · Seven apps</span>
   <h2><img class="brand" src="img/icon-claude-chat.png" alt="">Claude chat is for a conversation: you ask, it answers and drafts</h2>
-  <ol class="strip"><li class="on" aria-current="true">A conversation</li><li>Your computer</li><li>Your code</li><li>Your research</li><li>Your accounts</li></ol>
+  <ol class="strip"><li class="on" aria-current="true">A conversation</li><li>Your computer</li><li>Your code</li><li>Your research</li><li>Your accounts</li><li>A call</li><li>Your pull requests</li></ol>
   <div class="app-body">
     <div class="scene chat-scene" role="img" aria-label="Illustration: a lab member pastes a reviewer's comment and asks for a response plan; Claude answers with a three-point plan.">
       <p class="me">Reviewer 2 says our sample is too small. What should the response say?</p>
@@ -103,10 +107,10 @@
   <aside class="notes"><ul><li>Since July 2023; web, desktop and phone</li><li>In practice: drafting papers is the top research task (18.6%); peer-review replies 6.7% (Anthropic, Nov 5, 2026)</li><li>Limit: sees only what you paste, upload or connect</li></ul></aside>
 </section>
 
-<section class="app-slide" data-chapter="2 · Five apps">
-  <span class="kicker">2 · Five apps</span>
+<section class="app-slide" data-chapter="2 · Seven apps">
+  <span class="kicker">2 · Seven apps</span>
   <h2><img class="brand" src="img/icon-claude-desktop.png" alt="">Claude Desktop is for your computer: it works in your own folders</h2>
-  <ol class="strip"><li>A conversation</li><li class="on" aria-current="true">Your computer</li><li>Your code</li><li>Your research</li><li>Your accounts</li></ol>
+  <ol class="strip"><li>A conversation</li><li class="on" aria-current="true">Your computer</li><li>Your code</li><li>Your research</li><li>Your accounts</li><li>A call</li><li>Your pull requests</li></ol>
   <div class="app-body">
     <div class="scene desk-scene" role="img" aria-label="Diagram: the Claude Desktop window holds three tabs, Chat, Cowork and Code, and reaches only the folders on your computer that you choose.">
       <div class="win">
@@ -131,10 +135,10 @@
   <aside class="notes"><ul><li>Since October 2024; chat, Cowork and Code in one app</li><li>makesense installs from one ZIP and runs on the analyst's computer</li><li>Limit: must be open to reach your files; Cowork's Linux VM took about 13 GB at my install (others report 10 to 12 GB)</li></ul></aside>
 </section>
 
-<section class="app-slide" data-chapter="2 · Five apps">
-  <span class="kicker">2 · Five apps</span>
+<section class="app-slide" data-chapter="2 · Seven apps">
+  <span class="kicker">2 · Seven apps</span>
   <h2><img class="brand" src="img/icon-claude-code.png" alt="">Claude Code is for your code: it reads, edits and tests your repository</h2>
-  <ol class="strip"><li>A conversation</li><li>Your computer</li><li class="on fav" aria-current="true">Your code</li><li>Your research</li><li>Your accounts</li></ol>
+  <ol class="strip"><li>A conversation</li><li>Your computer</li><li class="on fav" aria-current="true">Your code</li><li>Your research</li><li>Your accounts</li><li>A call</li><li>Your pull requests</li></ol>
   <div class="app-body">
     <div class="scene code-scene">
       <pre class="mini-term">$ cd my-project
@@ -155,10 +159,10 @@ $ claude</pre>
   <aside class="notes"><ul><li>Research preview February 2025, generally available May 2025</li><li>Lange lab change: one step from <span data-value="week.memBefore"></span> to <span data-value="week.memAfter"></span></li><li>Limit: confident mistakes, so read every change</li></ul></aside>
 </section>
 
-<section class="app-slide" data-chapter="2 · Five apps">
-  <span class="kicker">2 · Five apps</span>
+<section class="app-slide" data-chapter="2 · Seven apps">
+  <span class="kicker">2 · Seven apps</span>
   <h2><img class="brand" src="img/icon-claude-science.png" alt="">Claude Science is for your research: each result is traced to its code</h2>
-  <ol class="strip"><li>A conversation</li><li>Your computer</li><li>Your code</li><li class="on" aria-current="true">Your research</li><li>Your accounts</li></ol>
+  <ol class="strip"><li>A conversation</li><li>Your computer</li><li>Your code</li><li class="on" aria-current="true">Your research</li><li>Your accounts</li><li>A call</li><li>Your pull requests</li></ol>
   <div class="app-body">
     <div class="scene sci-scene" role="img" aria-label="Diagram: your data stays on your computer; Claude writes and runs the analysis code in a sandbox; each figure is saved with its code and history; a reviewer checks the claims against what ran.">
       <p class="step" data-motion="rise"><b>Your data</b><span>stays on your computer or server</span></p>
@@ -178,10 +182,10 @@ $ claude</pre>
   <aside class="notes"><ul><li>Beta since June 30; your computer, lab server or cluster</li><li>In practice: UCSF Brain Tumor Center, genetic workups in about a tenth of the time, validated independently</li><li>Limit: its reviewer doesn't rerun the analysis</li></ul></aside>
 </section>
 
-<section class="app-slide" data-chapter="2 · Five apps">
-  <span class="kicker">2 · Five apps</span>
+<section class="app-slide" data-chapter="2 · Seven apps">
+  <span class="kicker">2 · Seven apps</span>
   <h2><img class="brand" src="img/icon-claude-duet.svg" alt="">Claude Duet is for your accounts: it checks them, then comes to you</h2>
-  <ol class="strip"><li>A conversation</li><li>Your computer</li><li>Your code</li><li>Your research</li><li class="on" aria-current="true">Your accounts</li></ol>
+  <ol class="strip"><li>A conversation</li><li>Your computer</li><li>Your code</li><li>Your research</li><li class="on" aria-current="true">Your accounts</li><li>A call</li><li>Your pull requests</li></ol>
   <div class="app-body">
     <div class="scene duet-scene">
       <img src="img/duet-card.png" width="840" height="436" alt="A card from my Duet app: Draft your BONSAI rotation wrap-up for Richard? Your BONSAI rotation ends Friday, and Richard welcomed ideas on his lab's library and project template. I'll draft a short thank-you and wrap-up note, leaving gaps for what you found. Noticed Sun 5:38 AM.">
@@ -198,6 +202,51 @@ $ claude</pre>
   <aside class="notes"><ul><li>Research preview since October 21; Dr. Reznik's question</li><li>Real card, November 1: offered to draft my rotation wrap-up</li><li>Asks before it sends, pays, signs or deletes</li><li>Limit: blind to what Claude Code already did (offered work we had finished); no files; not on Team plans</li></ul></aside>
 </section>
 
+<section class="app-slide" data-chapter="2 · Seven apps">
+  <span class="kicker">2 · Seven apps</span>
+  <h2><img class="brand" src="img/icon-claude-chat.png" alt="">Claude Meetings is for a call: it takes notes and builds docs live</h2>
+  <ol class="strip"><li>A conversation</li><li>Your computer</li><li>Your code</li><li>Your research</li><li>Your accounts</li><li class="on" aria-current="true">A call</li><li>Your pull requests</li></ol>
+  <div class="app-body">
+    <div class="scene meet-scene" role="img" aria-label="Illustration: a Google Meet call with two lab members and Claude, shown as a visible participant. Someone says: Claude, make a doc of our plan. A doc appears that everyone in the lab on the invite can edit. After the call come a summary, action items, the transcript and a recap email.">
+      <div class="tiles"><span>You</span><span>Lab mate</span><span class="claude">Claude<i>listening</i></span></div>
+      <p class="say" data-motion="rise" data-delay="250">"Claude, make a doc of our plan."</p>
+      <p class="made" data-motion="rise" data-delay="500"><b>Doc: our plan</b>lab members on the invite can edit it</p>
+      <p class="after" data-motion="rise" data-delay="750">After the call: summary, action items, transcript, recap email</p>
+      <small>Illustrative</small>
+    </div>
+    <dl class="facts">
+      <div><dt>What it does</dt><dd>Joins a Google Meet call as a visible participant. Ask aloud or in the chat; it builds docs and whiteboards live and writes the notes.</dd></div>
+      <div class="use ours"><dt>In my work</dt><dd>Lab calls, with context from my Google Drive. The first trial is our CEDAR call on December 2.</dd></div>
+      <div class="lim"><dt>One limit</dt><dd>Google Meet only, for now. Our lab's account can't send it to calls on its own, so I add it when the call starts.</dd></div>
+    </dl>
+  </div>
+  <p class="footnote">Beta since November 12, 2026, on Team and Enterprise plans; docs and whiteboards free until Feb 10, 2027.</p>
+  <aside class="notes"><ul><li>Beta since November 12; Team and Enterprise; Google Meet only. Joins as a participant and posts a notice</li><li>"Claude, ..." aloud or in Meet chat; docs and whiteboards live; after: summary, action items, transcript, recap email. Up to 8 hours</li><li>CEDAR call December 2 is my first trial. Limit: no verified domain on our lab's account, so no auto-join</li></ul></aside>
+</section>
+
+<section class="app-slide" data-chapter="2 · Seven apps">
+  <span class="kicker">2 · Seven apps</span>
+  <h2><img class="brand" src="img/icon-claude-chat.png" alt="">Claude Ship is for your pull requests: it reviews, fixes and approves by policy</h2>
+  <ol class="strip"><li>A conversation</li><li>Your computer</li><li>Your code</li><li>Your research</li><li>Your accounts</li><li>A call</li><li class="on" aria-current="true">Your pull requests</li></ol>
+  <div class="app-body">
+    <div class="scene sci-scene ship-scene" role="img" aria-label="Diagram: a pull request passes three agents. Code Review comments on the lines it finds problems in. PR Steward pushes fixes for review comments and failing checks. Claude Approvals applies the policy file you write. Your GitHub branch rules still decide what merges.">
+      <p class="step" data-motion="rise"><b>Code Review</b><span>comments on the lines, worst first</span></p>
+      <p class="down" aria-hidden="true">↓</p>
+      <p class="step" data-motion="rise" data-delay="250"><b>PR Steward</b><span>fixes review comments and failing checks</span></p>
+      <p class="down" aria-hidden="true">↓</p>
+      <p class="step out" data-motion="rise" data-delay="500"><b>Claude Approvals</b><span>your policy file says who must approve</span></p>
+      <p class="rev" data-motion="rise" data-delay="750">Your branch rules decide what merges</p>
+    </div>
+    <dl class="facts">
+      <div><dt>What it does</dt><dd>Three agents on your team's GitHub pull requests. The fixer never approves or merges; the approver follows a policy file you write.</dd></div>
+      <div class="use ours"><dt>In my work</dt><dd>A possible first reviewer beside the Opus reviewers I already run. It bills lab credits, so the lab decides first.</dd></div>
+      <div class="lim"><dt>One limit</dt><dd>It spends the organization's usage credits, with no monthly limit until an owner sets one.</dd></div>
+    </dl>
+  </div>
+  <p class="footnote">Since November 23, 2026, on Team and Enterprise plans; Code Review is generally available, the other two in beta.</p>
+  <aside class="notes"><ul><li>Since November 23; Team and Enterprise; GitHub repositories</li><li>Review comments inline; Steward fixes feedback and failing checks, never approves or merges, manual with @claude steward; Approvals reads .claude/approvals.yml, start in observe mode</li><li>Candidate first-pass reviewer beside my Opus reviewers; bills lab credits, lab decides (trial plan: techne #417)</li></ul></aside>
+</section>
+
 <section data-chapter="3 · Which app when">
   <span class="kicker">3 · Which app when</span>
   <h2>Pick the app by where the work lives; for code, start with Claude Code</h2>
@@ -209,9 +258,11 @@ $ claude</pre>
       <tr class="fav"><td>A repository: scripts, tests, a pipeline</td><td><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-code"/></svg>your code</td><td><img class="brand" src="img/icon-claude-code.png" alt="">Claude Code</td></tr>
       <tr><td>An analysis you'll need to reproduce</td><td><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-sci"/></svg>your research</td><td><img class="brand" src="img/icon-claude-science.png" alt="">Claude Science</td></tr>
       <tr><td>Email, calendar, follow-ups</td><td><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-mail"/></svg>your accounts</td><td><img class="brand" src="img/icon-claude-duet.svg" alt="">Claude Duet</td></tr>
+      <tr><td>A lab meeting, its notes and plan</td><td><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-call"/></svg>a call</td><td><img class="brand" src="img/icon-claude-chat.png" alt="">Claude Meetings</td></tr>
+      <tr><td>A change waiting for review</td><td><svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-pr"/></svg>your pull requests</td><td><img class="brand" src="img/icon-claude-chat.png" alt="">Claude Ship</td></tr>
     </tbody>
   </table>
-  <aside class="notes"><ul><li>Question or draft: chat. Laptop files: Desktop. A repository: Code</li><li>Reproducible analysis: Science. Inbox and calendar: Duet</li><li>For code, start with Claude Code</li></ul></aside>
+  <aside class="notes"><ul><li>Question or draft: chat. Laptop files: Desktop. A repository: Code</li><li>Reproducible analysis: Science. Inbox and calendar: Duet. A call: Meetings. Pull requests: Ship</li><li>For code, start with Claude Code</li></ul></aside>
 </section>
 
 <section data-chapter="4 · My favorite">
@@ -282,7 +333,7 @@ fi</code></pre>
 <section data-conclusion>
   <h2>Each place your work lives has its own Claude app, and code starts in Claude Code</h2>
   <div class="recap" style="--n:3" data-motion="stagger" data-child="rise" data-step="150">
-    <div class="tile"><p class="num">5 apps</p><p>for five places: a conversation, your computer, your code, your research, your accounts</p></div>
+    <div class="tile"><p class="num">7 apps</p><p>for seven places, from a conversation to your team's pull requests</p></div>
     <div class="tile ours"><p class="num"><span data-value="week.labPrs"></span> changes</p><p>to Richard Lange's lab code with Claude Code, each measured and reviewed</p></div>
     <div class="tile"><p class="num"><span data-value="hooks.claudeCode"></span> moments</p><p>where Claude Code's hooks can run, more than any rival I checked</p></div>
   </div>
@@ -293,7 +344,7 @@ fi</code></pre>
       <li>Every app makes confident mistakes: checking its work stays with you</li>
     </ul>
   </div>
-  <aside class="notes"><ul><li>Pick the app by the place; for code, start with Claude Code</li><li>5 apps; <span data-value="week.labPrs"></span> lab changes; hooks at <span data-value="hooks.claudeCode"></span> moments</li><li>Open: Duet and lab files; confident mistakes. "That's my talk."</li></ul></aside>
+  <aside class="notes"><ul><li>Pick the app by the place; for code, start with Claude Code</li><li>7 apps; <span data-value="week.labPrs"></span> lab changes; hooks at <span data-value="hooks.claudeCode"></span> moments</li><li>Open: Duet and lab files; confident mistakes. "That's my talk."</li></ul></aside>
 </section>
 
 <section class="closing">
@@ -324,12 +375,14 @@ fi</code></pre>
 </section>
 
 <section class="backup">
-  <h2>A first step for each of the other four apps, and where your code goes</h2>
+  <h2>A first step for each of the other six apps, and where your code goes</h2>
   <ul class="firsts" data-motion="stagger" data-child="rise" data-step="120">
     <li><b>Claude chat</b>ask for three rewrites of a stuck paragraph</li>
     <li><b>Claude Desktop</b>let Cowork summarize one folder</li>
     <li><b>Claude Science</b>rebuild one figure you've already made</li>
     <li><b>Claude Duet</b>join the waitlist (US Pro, Max, Ultra)</li>
+    <li><b>Claude Meetings</b>add Claude to one lab call from Meetings in Claude</li>
+    <li><b>Claude Ship</b>one repository, PR Steward started by hand with <code>@claude steward</code></li>
   </ul>
   <p class="install"><span><span class="os">Claude Code on Windows PowerShell</span><code>irm https://claude.ai/install.ps1 | iex</code></span></p>
   <p class="lead">Claude Code needs Pro or above, Team, Enterprise or an API account; a PI can apply for Anthropic's Team plan for scientists. What it reads goes to Anthropic. Team, Enterprise and API: no training on it, kept 30 days by default. Pro, Max and Ultra: training follows your privacy setting.</p>
@@ -346,6 +399,18 @@ fi</code></pre>
     <li>TechCrunch, <a href="https://techcrunch.com/2026/10/22/claude-tooling-app-is-anthropics-bet-on-agents/">Claude Duet app is Anthropic's bet on agents</a>, October 22, 2026</li>
     <li>Every, <a href="https://every.to/vibe-check/vibe-check-duet-anthropic-s-always-on-agent">Vibe Check: Duet</a>, October 21, 2026 (early access)</li>
     <li>Flavio Copes, <a href="https://flaviocopes.com/claude-tooling/">A deep dive into Claude Duet</a>, October 22, 2026 (from the docs)</li>
+  </ul>
+</section>
+
+<section class="backup">
+  <h2>Sources: Claude Meetings and Claude Ship</h2>
+  <ul class="sources">
+    <li>Anthropic, <a href="https://claude.com/resources/articles/claude-meetings">Introducing Claude Meetings, now in beta</a>, November 12, 2026</li>
+    <li>Claude Help Center, <a href="https://support.claude.com/en/articles/18325154-use-claude-meetings">Use Claude Meetings</a>, checked November 30, 2026</li>
+    <li>Our lab's Claude organization, November 30, 2026: with no verified email domain, Claude can't join calls on its own; you add it when the call starts</li>
+    <li>Anthropic, <a href="https://claude.com/resources/articles/introducing-claude-ship">Introducing Claude Ship</a>, November 23, 2026; <a href="https://claude.com/product/claude-ship">product page</a></li>
+    <li>Claude Code docs, checked November 30, 2026: <a href="https://code.claude.com/docs/en/claude-ship">Claude Ship</a>, <a href="https://code.claude.com/docs/en/pr-steward">PR Steward</a>, <a href="https://code.claude.com/docs/en/pr-steward-setup">Set up PR Steward</a></li>
+    <li>My trial plan: <a href="https://github.com/ajbarea/techne/issues/417">techne #417</a>, one repository, Steward by hand, the policy in observe mode, compared with my own reviewers</li>
   </ul>
 </section>
 

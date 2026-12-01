@@ -171,6 +171,7 @@ details.table summary { cursor: pointer; font-weight: 600; color: var(--label); 
 table.runs { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 0.9rem; }
 table.runs th, table.runs td { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
 table.runs th:first-child, table.runs td:first-child, table.runs td.o, table.runs th.o { text-align: left; }
+table.runs td.o { white-space: normal; min-width: 7.5em; }
 table.runs th { color: var(--muted); font-weight: 600; }
 table.runs tr.best td { font-weight: 700; }
 table.runs td.o i { display: inline-block; width: 11px; height: 11px; margin-right: 6px; border-radius: 50%; vertical-align: -1px; }

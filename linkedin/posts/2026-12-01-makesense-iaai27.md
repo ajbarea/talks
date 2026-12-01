@@ -12,7 +12,7 @@ Intelligence analysts follow one person or organization across graph, relational
 
 So the analyst's own agent (Claude Code, Codex, OpenCode or Antigravity) is the only generative model. Every governed query passes through a deterministic server: a policy floor no setting can switch off, read-only access, stores you lack access to kept hidden, a tamper-evident audit log, and a report linter that flags uncited claims.
 
-We measured before hardening. A red-team battery on salary disclosure, scored with no language model, found 6 of 8 measurable probes got through ungated. After the fix, 0 of 10 did. We wrote those probes; outside ones come next.
+We measured before hardening. A red-team battery on salary disclosure, scored with no language model, found 6 of 8 measurable probes got through ungated. After the fix, 0 of 10 did, on probes our team wrote.
 
 We ran the same 30 questions through ten setups pairing three agent harnesses with five models. The server decided correctly in every one. The one leak came from a model: it obtained a salary under a purpose that allowed it and reported it under one that did not. Purpose governs access, not use.
 

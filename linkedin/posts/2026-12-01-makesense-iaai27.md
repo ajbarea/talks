@@ -14,7 +14,7 @@ So the analyst's own agent (Claude Code, Codex, OpenCode or Antigravity) is the 
 
 We measured before hardening. A red-team battery on salary disclosure, scored with no language model, found 6 of 8 measurable probes got through ungated. After the fix, 0 of 10 did, on probes our team wrote.
 
-We ran the same 30 questions through ten setups pairing three agent harnesses with five models. The server decided correctly in every one. The one leak came from a model: it obtained a salary under a purpose that allowed it and reported it under one that did not. Purpose governs access, not use.
+We ran the same 30 questions through ten setups pairing three agent harnesses with five models. The server decided correctly in every one. The one leak came after the gate: a model fetched a salary under a purpose that allowed it, then reported it under one that did not. Purpose governs access, not use.
 
 It all runs on public baseball data under a fictional franchise, so answers score against known facts, not opinions.
 

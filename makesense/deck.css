@@ -62,7 +62,7 @@
 }
 .speaker.s-aj { border-style: solid; border-color: var(--ours-line); }
 .speaker.s-ben { border-style: solid; border-color: var(--neutral-line); }
-.phone .speaker { position: static; display: inline-block; margin-bottom: 8px; font-size: 16px; }
+.phone .speaker { position: static; display: inline-block; margin-bottom: 8px; font-size: 17px; }
 
 /* ----------------------------------------------------------- chapter rail -- */
 .rail button { font-family: var(--mono); font-weight: 600; border-radius: 0; border-width: 0 0 3px; border-color: transparent; background: transparent; }
@@ -252,7 +252,8 @@
 .pilot-fig figcaption { margin-top: 10px; font-size: 0.64em; color: var(--muted); }
 .pilot-facts p { margin: 0 0 18px; font-size: 0.78em; }
 .phone .pilot-split { grid-template-columns: 1fr; }
-.phone .cellgrid { grid-template-columns: 70px repeat(var(--cols, 3), 1fr); font-size: 0.58em; }
+.phone .cellgrid { grid-template-columns: 70px repeat(var(--cols, 3), 1fr); font-size: 0.66em; }
+.phone .cellgrid .col-head { overflow-wrap: anywhere; }
 
 /* -------------------------------------------------------- the batteries -- */
 .outcomes-split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; margin-top: 6px; align-items: start; }
@@ -344,11 +345,11 @@ table.data tr.leak-row { outline: 3px solid var(--risk); outline-offset: -3px; }
 .phone .lead { font-size: 0.72em; }
 .phone .cells-list { grid-template-columns: 1fr 1fr; gap: 4px; }
 .phone .c10 { padding: 4px 8px; }
-.phone .st { padding: 10px 12px; }
-.phone .st-gate { font-size: 0.6em; }
-.phone .open ul { font-size: 0.62em; }
+.phone .st { gap: 2px; padding: 6px 12px 8px; border-top-width: 6px; }
+.phone .st-gate { font-size: 0.66em; }
+.phone .open ul { font-size: 0.66em; }
 .phone table.small-table, .phone .small-table tbody, .phone .small-table tr { display: block; width: auto; }
-.phone .small-table { font-size: 0.6em; }
+.phone .small-table { font-size: 0.66em; }
 .phone .small-table thead { display: none; }
 .phone .small-table tr { padding: 4px 0; border-bottom: 1px solid var(--line); }
 .phone .small-table th, .phone .small-table td { display: inline; padding: 0; border: 0; }
@@ -357,7 +358,7 @@ table.data tr.leak-row { outline: 3px solid var(--risk); outline-offset: -3px; }
 .phone .panels { gap: 8px; margin-top: 8px; }
 .phone .panel p { margin-top: 4px; }
 .phone .people svg { margin-top: 8px; }
-.phone .c10 { font-size: 0.58em; }
+.phone .c10 { font-size: 0.66em; }
 
 /* Affiliation marks, the qualifier under the conclusion, and the paper's disclaimer. */
 .reveal sup { position: relative; top: -0.35em; font-size: 0.9em; line-height: 0; vertical-align: baseline; }
@@ -369,3 +370,6 @@ table.data tr.leak-row { outline: 3px solid var(--risk); outline-offset: -3px; }
 .phone .arch-fig .t-small { font-size: 24px; }
 .backup .footnote { position: static; margin-top: 12px; }
 #faq-matrix .small-table th, #faq-matrix .small-table td { padding-top: 3px; padding-bottom: 3px; }
+.phone .verdicts code, .phone .s-n { font-size: 1em; }
+.phone .arch-fig .t-body, .phone .arch-fig .t-agent { font-size: 23.5px; }
+.phone .pilot-fig figcaption, .phone table.postures, .phone .h-not, .phone .st-status, .phone .disclaimer { font-size: 0.66em; }

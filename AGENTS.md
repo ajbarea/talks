@@ -10,7 +10,7 @@ AJ Barea's research talks as web decks (reveal.js), one folder per talk, publish
 
 - Work in a git worktree on a branch and open a pull request.
 - Never commit `COMMITS.md` (a local scratchpad), `_site/` or `_exports/`; the `.pptx`, `.pdf` and preview exports are built in CI.
-- A talk whose figures come from research artifacts has a `figures.py` that writes them into its `data/` (`federated-agents`, from sphragis; `qfl-privacy`, from csci739-qfl-privacy); no figure is typed by hand. `make figures` regenerates them and `make figures-check` fails on stale ones.
+- A talk whose figures come from research artifacts has a `figures.py` that writes them into its `data/` (`federated-agents`, from sphragis; `qfl-privacy`, from csci739-qfl-privacy; `makesense`, from the private scads-makesense paper source, set `MAKESENSE`, default `../scads-makesense`); no figure is typed by hand. CI cannot read scads-makesense, so there `makesense/figures.py --check` skips and `tests/test_makesense_figures.py` checks the reader and that every bound path is in the committed data; run the check locally after a paper or slide change. `make figures` regenerates them and `make figures-check` fails on stale ones.
 - `vendor/reveal/` is reveal.js (version in `vendor/reveal/VERSION`), shared by every talk; changes go in `shared/` or the talk's own `deck.css`.
 - Each talk's QR codes are generated into its `index.html`: `make qr` rewrites them and `make qr-check` fails on stale ones. A passing run on `main` publishes the site.
 - Shared behaviour and base styles live in `shared/`; a talk's own `deck.css` holds only what is particular to it.

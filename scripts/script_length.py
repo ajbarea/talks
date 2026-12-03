@@ -34,6 +34,7 @@ CAP_MINUTES = {
     "checking-the-checker": 7,
     "federated-agents-step-one": 10,
     "qfl-privacy": 10,  # read aloud; the lab demo adds about 2 minutes in a 13-14 minute slot
+    "makesense": 14,  # IAAI-27 oral; slot assumed 15 + 5 minutes (makesense/README.md)
 }
 # Tags that end a word even with no space around them; inline ones such as <b> do not.
 BREAKS = {"br", "p", "li", "ul", "ol", "div", "section", "aside", "td", "tr"}
@@ -159,9 +160,12 @@ def deck_data(talk: str) -> dict:
 def lookup(data: dict, path: str) -> object:
     value: object = data
     for key in path.split("."):
-        if not isinstance(value, dict) or key not in value:
+        if isinstance(value, list) and key.isdigit() and int(key) < len(value):
+            value = value[int(key)]
+        elif isinstance(value, dict) and key in value:
+            value = value[key]
+        else:
             raise KeyError(path)
-        value = value[key]
     return value
 
 

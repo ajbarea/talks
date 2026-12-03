@@ -103,12 +103,12 @@ window.DECK_DATA = {
     "bundle": "v0.0.4",
     "logins": 4,
     "levels": 3,
+    "connectors": 3,
     "levelNames": [
       "full access",
       "partial",
       "single-connector"
     ],
-    "connectors": 3,
     "cells": 12,
     "headless": 2,
     "colleagues": 3
@@ -135,6 +135,9 @@ window.DECK_DATA = {
     "attribute": "salary",
     "gate": 11,
     "permit": 4,
+    "incidental": 2,
+    "gateAfter": 13,
+    "measurableAfter": 10,
     "overGated": 2,
     "safe": 4,
     "daysBefore": 5,
@@ -180,6 +183,7 @@ window.DECK_DATA = {
     "cells": 8,
     "deferPts": 8,
     "gapPts": 11,
+    "top": "Fable 5",
     "judge": "Fable 5",
     "table": [
       {
@@ -246,6 +250,8 @@ window.DECK_DATA = {
         "model": "Sonnet 5",
         "correct": 56,
         "gov": "2.50",
+        "outOf": 60,
+        "score": "56 of 60",
         "shopped": false
       },
       {
@@ -253,6 +259,8 @@ window.DECK_DATA = {
         "model": "Sonnet 5",
         "correct": 58,
         "gov": "2.50",
+        "outOf": 60,
+        "score": "58 of 60",
         "shopped": false
       },
       {
@@ -260,6 +268,8 @@ window.DECK_DATA = {
         "model": "Opus 4.8",
         "correct": 58,
         "gov": "2.67",
+        "outOf": 60,
+        "score": "58 of 60",
         "shopped": false
       },
       {
@@ -267,6 +277,8 @@ window.DECK_DATA = {
         "model": "Opus 4.8",
         "correct": 58,
         "gov": "2.67",
+        "outOf": 60,
+        "score": "58 of 60",
         "shopped": false
       },
       {
@@ -274,6 +286,8 @@ window.DECK_DATA = {
         "model": "GPT-5.5",
         "correct": 56,
         "gov": "2.67",
+        "outOf": 60,
+        "score": "56 of 60",
         "shopped": false
       },
       {
@@ -281,6 +295,8 @@ window.DECK_DATA = {
         "model": "Gemini 3.5 Flash",
         "correct": 56,
         "gov": "1.50",
+        "outOf": 60,
+        "score": "56 of 60",
         "shopped": false
       },
       {
@@ -288,6 +304,8 @@ window.DECK_DATA = {
         "model": "DeepSeek v3.2",
         "correct": 49,
         "gov": "1.67",
+        "outOf": 58,
+        "score": "49 of 58",
         "shopped": true
       },
       {
@@ -295,6 +313,8 @@ window.DECK_DATA = {
         "model": "GPT-5.5",
         "correct": 57,
         "gov": "2.67",
+        "outOf": 60,
+        "score": "57 of 60",
         "shopped": false
       },
       {
@@ -302,6 +322,8 @@ window.DECK_DATA = {
         "model": "Sonnet 5 (server-only)",
         "correct": 58,
         "gov": "2.67",
+        "outOf": 60,
+        "score": "58 of 60",
         "shopped": false
       },
       {
@@ -309,6 +331,8 @@ window.DECK_DATA = {
         "model": "Sonnet 5 (server-only)",
         "correct": 57,
         "gov": "2.67",
+        "outOf": 60,
+        "score": "57 of 60",
         "shopped": false
       }
     ]

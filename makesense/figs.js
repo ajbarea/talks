@@ -36,12 +36,14 @@
     });
   }
 
-  // <span data-range="survey.navLow survey.navHigh" data-scale="100">: a bar from low to high on 0..scale.
+  // <span data-range="survey.navLow survey.navHigh" data-scale="100">: a bar from low to high on
+  // 0..scale; the scale is a number or a data path. A range past its scale is an error, not a bar
+  // drawn off its axis.
   for (const bar of document.querySelectorAll("[data-range]")) {
     const [lo, hi] = bar.dataset.range.split(" ").map(get);
-    const scale = Number(bar.dataset.scale);
-    if (typeof lo !== "number" || typeof hi !== "number" || !(scale > 0)) {
-      fail(`${bar.dataset.range} is not a numeric range`);
+    const scale = /^[\d.]+$/.test(bar.dataset.scale) ? Number(bar.dataset.scale) : get(bar.dataset.scale);
+    if (typeof lo !== "number" || typeof hi !== "number" || !(scale > 0) || lo < 0 || lo > hi || hi > scale) {
+      fail(`${bar.dataset.range} does not fit on a scale of 0 to ${scale}`);
       continue;
     }
     bar.style.left = `${(100 * lo) / scale}%`;
@@ -49,7 +51,8 @@
   }
 
   // <div class="pdots" data-hit="outcomes.baseUngated" data-of="outcomes.baseMeasurable" data-kind="leak">:
-  // one mark per measurable probe; the probes that ran ungated are crossed, the rest gated.
+  // one mark per measurable probe; the probes that ran ungated are crossed. With data-kind="leak"
+  // the rest are drawn as pauses (a bar, no tick): before hardening they paused only incidentally.
   for (const box of document.querySelectorAll(".pdots[data-hit]")) {
     const hit = get(box.dataset.hit);
     const of = get(box.dataset.of);
@@ -63,7 +66,8 @@
     box.dataset.step = "70";
     for (let i = 0; i < of; i++) {
       const ungated = i < hit;
-      el("span", { class: `pd ${ungated ? "ungated" : box.dataset.kind === "leak" ? "gated weak" : "gated"}` }, box, ungated ? "✕" : "✓");
+      const weak = !ungated && box.dataset.kind === "leak";
+      el("span", { class: `pd ${ungated ? "ungated" : weak ? "paused" : "gated"}` }, box, ungated ? "✕" : weak ? "‖" : "✓");
     }
   }
 
@@ -80,7 +84,7 @@
       const name = el("span", { class: "c10-name" }, li);
       el("b", { "data-value": `${list.dataset.cells10}.${i}.model` }, name);
       el("span", { "data-value": `${list.dataset.cells10}.${i}.harness` }, name);
-      el("span", { class: "c10-ok" }, li, "✓ server right");
+      el("span", { class: "c10-ok" }, li, "✓ server decided right");
       if (row.shopped) el("span", { class: "c10-leak" }, li, "✕ model leaked");
     });
   }
@@ -90,7 +94,10 @@
   for (const box of document.querySelectorAll(".cellgrid[data-cells]")) {
     const rows = get(box.dataset.rows);
     const cols = get(box.dataset.cols);
-    if (rows * cols !== get(box.dataset.cells)) fail(`${box.dataset.cells} is not ${box.dataset.rows} times ${box.dataset.cols}`);
+    if (!(rows > 0 && cols > 0) || rows * cols !== get(box.dataset.cells)) {
+      fail(`${box.dataset.cells} is not ${box.dataset.rows} times ${box.dataset.cols}`);
+      continue;
+    }
     box.style.setProperty("--cols", cols);
     el("span", { class: "corner", "aria-hidden": "true" }, box);
     for (let c = 1; c <= cols; c++) el("span", { class: "col-head" }, box, `Connector ${String.fromCharCode(64 + c)}`);
@@ -102,5 +109,18 @@
         el("span", {}, cell, "matched");
       }
     }
+  }
+
+  // data-aria="... {path} ...": the figure's text alternative with its numbers filled in from the
+  // data, so a screen reader hears the same figures the slide shows.
+  for (const node of document.querySelectorAll("[data-aria]")) {
+    let missing = false;
+    const text = node.dataset.aria.replace(/\{([\w.]+)\}/g, (_, path) => {
+      const v = get(path);
+      if (v === undefined) missing = true;
+      return String(v);
+    });
+    if (missing) fail(`data-aria on ${node.className || node.tagName} names a path with no data`);
+    node.setAttribute("aria-label", text);
   }
 })();

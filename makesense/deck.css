@@ -264,7 +264,7 @@
 .pd { display: grid; place-items: center; width: 44px; height: 44px; font-weight: 800; border-radius: 50%; font-size: 0.8em; }
 .pd.ungated { color: #fff; background: var(--risk); border: 3px solid var(--risk-line); }
 .pd.gated { color: #fff; background: var(--ours); border: 3px solid var(--ours-line); }
-.pd.gated.weak { color: var(--ours-ink); background: var(--card); }
+.pd.paused { color: var(--ink); background: var(--card); border: 3px solid var(--frame); }
 .caveat { margin: 0; padding: 8px 14px; font-size: 0.7em; border-left: 6px solid var(--risk-line); background: var(--card); }
 .batteries { display: grid; gap: 10px; }
 .bt { display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center; padding: 8px 14px; background: var(--card); border: 1px solid var(--line); border-left: 6px solid var(--ours-line); }
@@ -358,3 +358,10 @@ table.data tr.leak-row { outline: 3px solid var(--risk); outline-offset: -3px; }
 .phone .panel p { margin-top: 4px; }
 .phone .people svg { margin-top: 8px; }
 .phone .c10 { font-size: 0.58em; }
+
+/* Affiliation marks, the qualifier under the conclusion, and the paper's disclaimer. */
+.reveal sup { position: relative; top: -0.35em; font-size: 0.9em; line-height: 0; vertical-align: baseline; }
+.qualifier { margin: -8px 0 6px; font-weight: 600; color: var(--muted); }
+.closing .disclaimer { right: 8px; font-size: 0.64em; line-height: 1.3; }
+.cells10 figcaption { margin-top: 8px; font-size: 0.66em; font-weight: 600; color: var(--ours-ink); }
+.phone .arch-fig .t-boundary { font-size: 26px; }

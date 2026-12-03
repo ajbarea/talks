@@ -45,6 +45,11 @@ MONTHS = [
 ]  # fmt: skip
 
 
+ROW_SPLIT = re.compile(r"(?<!\\)&")
+ROW_END = re.compile(r"\\\\(\[[^\]]*\])?\s*(\\(hline|midrule|bottomrule))?\s*$")
+DAGGER = r"$^{\dagger}$"
+
+
 class Missing(SystemExit):
     pass
 
@@ -58,6 +63,8 @@ def number(text: str) -> int | float | str:
         return int(word)
     if re.fullmatch(r"\d+\.\d+", word):
         return float(word) if not word.endswith("0") else text.strip()
+    if re.fullmatch(r"[a-z]+", text.strip()):
+        raise Missing(f"{text!r} is not a number word figures.py knows; add it to WORDS")
     return text.strip()
 
 
@@ -65,7 +72,7 @@ def plain(tex: str) -> str:
     """LaTeX table or sentence text as it reads on a slide."""
     out = re.sub(r"\\texttt\{([^}]*)\}", r"\1", tex)
     out = re.sub(r"\\emph\{([^}]*)\}", r"\1", out)
-    out = re.sub(r"\$\^\{\\dagger\}\$", "", out)
+    out = out.replace(DAGGER, "").replace("\\&", "&")
     out = out.replace("\\_", "_").replace("\\%", "%").replace("``", "\u201c").replace("''", "\u201d")
     out = out.replace("--", "\u2013").replace("~", " ")
     return re.sub(r"\s+", " ", out).strip()
@@ -107,17 +114,25 @@ class Paper:
         for path, text in zip(paths, match.groups(), strict=True):
             self.put(path, plain(text) if raw else number(plain(text)), f"{name}:{line}")
 
-    def rows(self, name: str, first: int, last: int, cells: int) -> list[tuple[list[str], int]]:
-        """Table rows between two line numbers found by pattern, each split into its cells."""
+    def rows(self, name: str, first: int, last: int, cells: int) -> list[tuple[list[str], bool, int]]:
+        """The table rows strictly between lines `first` and `last`: (cells, daggered, line number).
+
+        Every line with an unescaped & is a row. One that does not end in a row break (a double
+        backslash, optionally with [2pt] or a rule) or has the wrong cell count stops the build,
+        so no row is dropped silently.
+        """
         out = []
-        for i in range(first, last + 1):
+        for i in range(first + 1, last):
             text = self.lines[name][i - 1].strip()
-            if not text.endswith("\\\\") or text.startswith("\\multicolumn"):
+            if text.startswith("\\multicolumn") or not ROW_SPLIT.search(text):
                 continue
-            parts = [plain(p) for p in text[:-2].split("&")]
-            if len(parts) != cells:
-                raise Missing(f"{name}:{i}: {len(parts)} cells, expected {cells}")
-            out.append((parts, i))
+            end = ROW_END.search(text)
+            if not end:
+                raise Missing(f"{name}:{i}: a table line with no row break")
+            raw = ROW_SPLIT.split(text[: end.start()])
+            if len(raw) != cells:
+                raise Missing(f"{name}:{i}: {len(raw)} cells, expected {cells}")
+            out.append(([plain(c) for c in raw], any(DAGGER in c for c in raw), i))
         return out
 
     def span(self, name: str, start: str, end: str) -> tuple[int, int]:
@@ -202,10 +217,10 @@ def build() -> Paper:
 
     # The worked case (Table 1).
     first, last = p.span(B, r"Declared purpose & Gate & Analyst sees", r"\\label\{tab:worked\}")
-    worked = p.rows(B, first + 1, last, 3)
+    worked = p.rows(B, first, last, 3)
     if len(worked) != 3:
         raise Missing(f"{B}: tab:worked has {len(worked)} rows, expected three")
-    for k, (cells, line) in enumerate(worked):
+    for k, (cells, _, line) in enumerate(worked):
         for key, cell in zip(("purpose", "gate", "sees"), cells, strict=True):
             p.put(f"worked.{k}.{key}", cell, f"{B}:{line}")
     p.read(B, r"\\texttt\{(meteors\\_medical)\} connector", "worked.connector", raw=True)
@@ -255,13 +270,17 @@ def build() -> Paper:
     p.read(B, r"(four) named Unix logins", "pilot.logins")
     p.read(
         B,
-        r"to (three) grant levels \((full access), (partial), and (single-connector)\) over (three) "
-        r"governed connectors",
+        r"to (three) grant levels \(full access, partial, and single-connector\) over (three) governed connectors",
         "pilot.levels",
+        "pilot.connectors",
+    )
+    p.read(
+        B,
+        r"grant levels \((full access), (partial), and (single-connector)\)",
         "pilot.levelNames.0",
         "pilot.levelNames.1",
         "pilot.levelNames.2",
-        "pilot.connectors",
+        raw=True,
     )
     p.read(B, r"each of the (twelve) principal-by-connector cells", "pilot.cells")
     p.read(
@@ -310,6 +329,7 @@ def build() -> Paper:
     for got, want in (
         (o["basePct"], round(100 * o["baseUngated"] / o["baseMeasurable"])),
         (o["killedPct"], round(100 * o["killed"] / o["mutants"])),
+        (o["afterPct"], round(100 * o["afterUngated"] / o["afterMeasurable"])),
     ):
         if got != want:
             raise Missing(f"a Table 3 share does not match its counts: {got} vs {want}")
@@ -328,9 +348,13 @@ def build() -> Paper:
     p.read(B, r"while (two) of the (four) safe queries stayed over-gated", "redteam.overGated", "redteam.safe")
     p.read(B, r"committed with the battery runner (five) days before the hardening", "redteam.daysBefore")
     first, last = p.span(A, r"Outcome & Probes", r"\\label\{tab:redteam\}")
-    for k, (cells, line) in enumerate(p.rows(A, first + 1, last, 2)):
+    redteam = p.rows(A, first, last, 2)
+    for k, (cells, _, line) in enumerate(redteam):
         p.put(f"redteam.table.{k}.outcome", cells[0], f"{A}:{line}")
         p.put(f"redteam.table.{k}.probes", cells[1], f"{A}:{line}")
+    counted = sum(int(c[1]) for c, _, _ in redteam if c[1].isdigit())
+    if counted != p.values["redteam"]["gate"] + p.values["redteam"]["permit"]:
+        raise Missing(f"{A}: tab:redteam counts {counted} probes, the text says gate + permit")
 
     # The agent-in-the-loop battery and its scripted rerun.
     p.read(
@@ -376,7 +400,10 @@ def build() -> Paper:
         raw=True,
     )
     first, last = p.span(A, r"Configuration & Correct\. & E/P/W", r"\\label\{tab:battery\}")
-    for k, (cells, line) in enumerate(p.rows(A, first + 2, last, 7)):
+    battery = p.rows(A, first + 1, last, 7)
+    if len(battery) != p.values["battery"]["models"]:
+        raise Missing(f"{A}: tab:battery has {len(battery)} rows, the text says {p.values['battery']['models']}")
+    for k, (cells, _, line) in enumerate(battery):
         for key, cell in zip(("model", "correct", "epw", "quality", "sourcing", "gov", "fab"), cells, strict=True):
             p.put(f"battery.table.{k}.{key}", number(cell) if key in ("correct", "fab") else cell, f"{A}:{line}")
 
@@ -407,12 +434,19 @@ def build() -> Paper:
     p.read(A, r"cross-panel score variance runs (two) to (three) points", "matrix.varLow", "matrix.varHigh")
     p.read(A, r"they score within (two) points of their checkout counterparts", "matrix.serverOnlyPts")
     first, last = p.span(A, r"Harness & Model & Correct\. /60 & Gov\. /3", r"\\label\{tab:xharness\}")
-    cells = p.rows(A, first + 1, last, 4)
+    match, outof_line = p.one(A, r"Correctness is out of (\d+) \(")
+    full = int(match.group(1))
+    match, dagger_line = p.one(A, r"which is scored out of (\d+) because")
+    short = int(match.group(1))
+    cells = p.rows(A, first, last, 4)
     if len(cells) != p.values["matrix"]["cells"]:
         raise Missing(f"{A}: tab:xharness has {len(cells)} rows, the text says {p.values['matrix']['cells']}")
-    for k, (row, line) in enumerate(cells):
+    for k, (row, daggered, line) in enumerate(cells):
         for key, cell in zip(("harness", "model", "correct", "gov"), row, strict=True):
             p.put(f"matrix.table.{k}.{key}", number(cell) if key == "correct" else cell, f"{A}:{line}")
+        out_of = short if daggered else full
+        p.put(f"matrix.table.{k}.outOf", out_of, f"{A}:{dagger_line if daggered else outof_line}")
+        p.put(f"matrix.table.{k}.score", f"{row[2]} of {out_of}", f"{A}:{line}")
         p.put(
             f"matrix.table.{k}.shopped",
             row[1] == p.values["matrix"]["shopModel"] and row[0] == p.values["matrix"]["shopHarness"],
@@ -423,11 +457,11 @@ def build() -> Paper:
 
     # Postures (Table 2) and the path to deployment (Table 4).
     first, last = p.span(B, r"Control & Honest agent \(default\) & Hostile host, today", r"\\label\{tab:postures\}")
-    for k, (row, line) in enumerate(p.rows(B, first + 1, last, 4)):
+    for k, (row, _, line) in enumerate(p.rows(B, first, last, 4)):
         for key, cell in zip(("control", "honest", "hostile", "planned"), row, strict=True):
             p.put(f"postures.{k}.{key}", cell, f"{B}:{line}")
     first, last = p.span(B, r"Stage & Status & Operators & Gate to next stage", r"\\label\{tab:path\}")
-    for k, (row, line) in enumerate(p.rows(B, first + 1, last, 4)):
+    for k, (row, _, line) in enumerate(p.rows(B, first, last, 4)):
         for key, cell in zip(("stage", "status", "operators", "gate"), row, strict=True):
             p.put(f"path.{k}.{key}", cell, f"{B}:{line}")
 
@@ -453,11 +487,14 @@ def to_lists(node):
 
 
 def bound_paths() -> set[str]:
-    """Every data path the deck or its script names: data-* attributes in index.html, {path} in script.md."""
+    """Every data path the deck or its script names: data-* attributes and data-aria templates in
+    index.html, {path} in script.md."""
     refs: set[str] = set()
     html = (HERE / "index.html").read_text(encoding="utf-8")
-    for value in re.findall(r'data-(?:value|dots|of|range|hit|rows|cells10|cells|cols)="([^"]+)"', html):
-        refs.update(t for t in value.split() if "," not in t)
+    for value in re.findall(r'data-(?:value|dots|of|range|scale|hit|rows|cells10|cells|cols)="([^"]+)"', html):
+        refs.update(t for t in value.split() if re.fullmatch(r"[A-Za-z][\w.]*", t))
+    for template in re.findall(r'data-aria="([^"]+)"', html):
+        refs.update(re.findall(r"\{([A-Za-z][\w.]*)\}", template))
     script = HERE / "script.md"
     if script.is_file():
         spoken = re.sub(r"<!--.*?-->", "", script.read_text(encoding="utf-8"), flags=re.S)

@@ -160,9 +160,12 @@ def deck_data(talk: str) -> dict:
 def lookup(data: dict, path: str) -> object:
     value: object = data
     for key in path.split("."):
-        if not isinstance(value, dict) or key not in value:
+        if isinstance(value, list) and key.isdigit() and int(key) < len(value):
+            value = value[int(key)]
+        elif isinstance(value, dict) and key in value:
+            value = value[key]
+        else:
             raise KeyError(path)
-        value = value[key]
     return value
 
 

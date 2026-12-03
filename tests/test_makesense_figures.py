@@ -262,3 +262,20 @@ def test_a_check_without_an_id_is_refused() -> None:
     figures = _figures()
     with pytest.raises(ValueError, match="without an"):
         _paper(figures, []).check(True, "no id here")
+
+
+@pytest.mark.parametrize(("table", "slide"), [("postures", 13), ("path", 14)])
+def test_each_talk_slide_row_is_a_row_of_the_committed_data(table, slide) -> None:
+    """Runs in CI without the paper: a slide that drops or doubles a Table 2 or Table 4 row fails."""
+    html = (DECK / "index.html").read_text(encoding="utf-8")
+    first = "control" if table == "postures" else "stage"
+    on_slide = re.findall(rf'data-value="{table}\.(\d+)\.{first}"', html)
+    assert sorted(map(int, on_slide)) == list(range(len(_data()[table]))), (slide, on_slide)
+
+
+def test_a_table_mark_column_is_bound_and_ships() -> None:
+    figures = _figures()
+    html = (DECK / "index.html").read_text(encoding="utf-8")
+    assert 'data-mark="shopped"' in html
+    assert "matrix.table.*.shopped" in figures.bound_paths()
+    assert all(isinstance(row["shopped"], bool) for row in _data()["matrix"]["table"])

@@ -259,7 +259,7 @@ def build() -> Paper:
         "workup.stores",
     )
     p.read(B, r"corroborated <num> load-bearing facts", "workup.facts")
-    p.read(B, r"the session's <num> sourcing shortcut", "workup.shortcuts")
+    p.read(B, r"the session's <num> sourcing shortcut\b", "workup.shortcuts")
     p.read(
         A,
         r"\\texttt\{(\w+)\} in (Lahman), \\texttt\{(\w+)\} in (Statcast), \\texttt\{(\w+)\} in (Retrosheet)",
@@ -564,6 +564,8 @@ def bound_paths() -> set[str]:
         if not cols:
             raise Missing(f"a data-rows table with no data-cols: {tag}")
         refs.update(f"{rows.group(1)}.*.{col}" for col in cols.group(1).split(","))
+        if mark := re.search(r'data-mark="([^"]+)"', tag):
+            refs.add(f"{rows.group(1)}.*.{mark.group(1)}")
     rest = re.sub(r"<table\b[^>]*\bdata-rows=[^>]*>", "<table>", html)
     for value in re.findall(r'data-(?:value|dots|of|range|scale|hit|rows|cells10|cells|cols)="([^"]+)"', rest):
         refs.update(t for t in value.split() if re.fullmatch(r"[A-Za-z][\w.]*", t))

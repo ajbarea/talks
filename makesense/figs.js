@@ -17,7 +17,8 @@
 
   // <table data-rows="matrix.table" data-cols="harness,model,correct,gov">: one row per entry, each
   // cell bound to its path; the head row is written in the page. data-labels names each column for
-  // the phone, where a row stacks into labelled lines.
+  // the phone, where a row stacks into labelled lines. data-mark names a true/false column that
+  // outlines its row (the purpose-shopping leak).
   for (const table of document.querySelectorAll("table[data-rows]")) {
     const rows = get(table.dataset.rows);
     if (!Array.isArray(rows) || !rows.length) {
@@ -26,9 +27,11 @@
     }
     const cols = table.dataset.cols.split(",");
     const labels = (table.dataset.labels || "").split("|");
+    const mark = table.dataset.mark;
     const body = el("tbody", {}, table);
     rows.forEach((row, i) => {
-      const tr = el("tr", row.shopped ? { class: "leak-row" } : {}, body);
+      if (mark && typeof row[mark] !== "boolean") fail(`${table.dataset.rows}.${i}.${mark} is not true or false`);
+      const tr = el("tr", mark && row[mark] ? { class: "leak-row" } : {}, body);
       cols.forEach((col, j) => {
         if (!(col in row)) fail(`${table.dataset.rows}.${i} has no ${col}`);
         el(j === 0 ? "th" : "td", { "data-value": `${table.dataset.rows}.${i}.${col}`, ...(j === 0 ? { scope: "row" } : {}), ...(labels[j] ? { "data-label": labels[j] } : {}) }, tr);

@@ -8,8 +8,16 @@ Branch makesense-iaai27. New talk `makesense/` (15 min + 5 Q&A assumed; no AAAI-
 - ✅ Figure 1 redrawn (animated: gate, floor verdict, hash stamped, released; phone variant); outcomes as probe dots + battery tiles.
 - ✅ Palette teal/lavender/orange/yellow scored (worst pair 15.2); slides gates 0 blockers; script 1,867 words (13.3 min), cap 14.
 
+## Review
+- ✅ Round 1 (/code-review medium + Opus claims auditor + Opus elenchus reader): 3 Blocking claim wordings, qualifiers, dropped-row parser, dagger denominator, typed aria labels, no CI test; all fixed in d3a9dee.
+- 📋 Round 2: fresh Opus reader verifies the fixes.
+
+## Deferred-findings ledger
+- wrong-altitude: bound_paths/prune now exists in three talks' figures.py; a shared scripts/ helper is future work (no issue yet).
+- new: public-release-before-sponsor-review: the brief asks for the deck on the public site now; every claim comes from the public, LAS-cleared paper; LAS slide review is AJ's decision before Montreal (needs-you).
+- Not a finding: "Elasticsearch" on slide 7 comes from the paper's Figure 1 (figures/figure1.tex), not the body text.
+
 ## Next
-- 📋 /techne:elenchus: /code-review medium + independent Opus claims reader, until clean.
 - 📋 PR, CI, merge, live check; PDF export; `make tts TALK=makesense` to fleet-briefing rehearsal/; Ben email draft; needs-you lines.
 
 ## Verify

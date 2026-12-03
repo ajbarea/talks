@@ -1,4 +1,4 @@
-"""The Federated Agents Step One example slide: each guard on the published example fires.
+"""The Sphragis: The Plan Before the Results example slide: each guard on the published example fires.
 
 Runs `figures.py --check` without the corpus, as CI does, against a tampered copy of the
 committed readings, and expects each tampering to fail the check.

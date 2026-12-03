@@ -335,7 +335,8 @@ window.DECK_DATA = {
         "score": "57 of 60",
         "shopped": false
       }
-    ]
+    ],
+    "shortOf": 58
   },
   "postures": [
     {

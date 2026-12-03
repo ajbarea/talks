@@ -4,7 +4,7 @@ The oral talk for "makesense: Governed Agentic Sensemaking over Heterogeneous Da
 
 ## The slot
 
-The talk is written for **15 minutes plus 5 minutes of questions**. That is an assumption: on December 2, 2026, the IAAI-27 call, the AAAI-27 attendance page and the AAAI-27 main page published no presenter instructions, slide template or minute allocation, only that one author must register and present in person. Re-check https://aaai.org/conference/aaai/aaai-27/ when the program is posted, and change `CAP_MINUTES["makesense"]` in `scripts/script_length.py` and the script if the slot differs. The script reads at about 13.3 minutes at 140 words a minute.
+The talk is written for **15 minutes plus 5 minutes of questions**. That is an assumption: on December 2 and again on December 3, 2026, the IAAI-27 call, the AAAI-27 attendance page and the AAAI-27 main page published no presenter instructions, slide template or minute allocation, only that one author must register and present in person. Re-check https://aaai.org/conference/aaai/aaai-27/ when the program is posted, and change `CAP_MINUTES["makesense"]` in `scripts/script_length.py` and the script if the slot differs. The script reads at about 13.3 minutes at 140 words a minute.
 
 ## Who presents what
 

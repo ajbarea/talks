@@ -178,7 +178,7 @@
   <span class="kicker">2 · How it works</span>
   <h2>The agent is the only generative model; a model-free server decides its queries</h2>
   <figure class="arch-fig">
-    <svg data-only="desktop" viewBox="0 0 1220 470" role="img" data-aria="Architecture. Left, above a dashed trust boundary: the analyst's coding agent, such as {harnesses.0}, {harnesses.1}, {harnesses.2} or {harnesses.3}, the only generative model. Middle: the makesense server, with no language model. A query passes the validate and submit gate, then the policy layers, whose strictest verdict wins, then is stamped with a {policy.hashName} governance hash, then goes through read-only connectors to the self-hosted stores; evidence rows come back to the agent. Read-only checks and a need-to-know access map sit inside the server. The server writes three records: a tamper-evident audit log, a report linter that flags findings no retrieved row supports and blocks them in strict mode, and a handoff bundle with checksums.">
+    <svg data-only="desktop" viewBox="0 0 1220 470" role="img" data-aria="Architecture. Left, above a dashed trust boundary: the analyst's coding agent, such as {harnesses.0}, {harnesses.1}, {harnesses.2} or {harnesses.3}, the only generative model. Middle: the makesense server, with no language model. A query passes the validate and submit gate, then the policy layers, whose strictest verdict wins, then is stamped with a {policy.hashName} governance hash, then goes through read-only connectors to the self-hosted stores; evidence rows come back to the agent. Read-only checks and a need-to-know access map sit inside the server. The server writes three records: a tamper-evident audit log, a report linter that flags findings whose numbers or names appear in no retrieved row and blocks them in strict mode, and a handoff bundle with checksums.">
       <defs>
         <marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker>
         <marker id="a-ours" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head-ours" d="M0,0 L10,5 L0,10 z"/></marker>
@@ -249,7 +249,7 @@
         <g data-motion="rise" data-delay="300"><rect class="record" x="898" y="366" width="252" height="96" rx="8"/><text class="t-stage" x="1024" y="404" text-anchor="middle">Handoff bundle</text><text class="t-small" x="1024" y="434" text-anchor="middle">per-file checksums</text></g>
       </g>
     </svg>
-    <svg data-only="phone" viewBox="0 0 440 1020" role="img" data-aria="Architecture. Top, above a dashed trust boundary: the analyst's coding agent, such as {harnesses.0}, {harnesses.1}, {harnesses.2} or {harnesses.3}, the only generative model. Below it: the makesense server, with no language model. A query passes the validate and submit gate, then the policy layers, whose strictest verdict wins, then is stamped with a {policy.hashName} governance hash, then goes through read-only connectors to the self-hosted stores; evidence rows come back to the agent. Read-only checks and a need-to-know access map sit inside the server. The server writes three records: a tamper-evident audit log, a report linter that flags findings no retrieved row supports and blocks them in strict mode, and a handoff bundle with checksums.">
+    <svg data-only="phone" viewBox="0 0 440 1020" role="img" data-aria="Architecture. Top, above a dashed trust boundary: the analyst's coding agent, such as {harnesses.0}, {harnesses.1}, {harnesses.2} or {harnesses.3}, the only generative model. Below it: the makesense server, with no language model. A query passes the validate and submit gate, then the policy layers, whose strictest verdict wins, then is stamped with a {policy.hashName} governance hash, then goes through read-only connectors to the self-hosted stores; evidence rows come back to the agent. Read-only checks and a need-to-know access map sit inside the server. The server writes three records: a tamper-evident audit log, a report linter that flags findings whose numbers or names appear in no retrieved row and blocks them in strict mode, and a handoff bundle with checksums.">
       <defs>
         <marker id="p-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker>
       </defs>
@@ -264,7 +264,7 @@
       <path class="wire back" d="M240,276 L240,200" marker-end="url(#p-ink)"/>
       <rect class="server" x="10" y="256" width="420" height="460" rx="10"/>
       <text class="t-title" x="220" y="294" text-anchor="middle">makesense server</text>
-      <text class="t-small" x="220" y="322" text-anchor="middle">no language model</text>
+      <text class="t-sub" x="220" y="324" text-anchor="middle">no language model</text>
       <rect class="stage" x="40" y="346" width="360" height="66" rx="6"/>
       <text class="t-stage" x="220" y="388" text-anchor="middle">validate, submit</text>
       <rect class="stage floor" x="40" y="432" width="360" height="66" rx="6"/>
@@ -284,9 +284,9 @@
       <text class="t-small" x="77" y="964" text-anchor="middle">log,</text>
       <text class="t-small" x="77" y="988" text-anchor="middle">chained</text>
       <rect class="record" x="153" y="890" width="134" height="124" rx="8"/>
-      <text class="t-stage" x="220" y="936" text-anchor="middle">Report</text>
-      <text class="t-small" x="220" y="964" text-anchor="middle">linter,</text>
-      <text class="t-small" x="220" y="988" text-anchor="middle">flags uncited</text>
+      <text class="t-stage" x="220" y="936" text-anchor="middle">Linter</text>
+      <text class="t-small" x="220" y="964" text-anchor="middle">flags</text>
+      <text class="t-small" x="220" y="988" text-anchor="middle">uncited</text>
       <rect class="record" x="296" y="890" width="134" height="124" rx="8"/>
       <text class="t-stage" x="363" y="936" text-anchor="middle">Handoff</text>
       <text class="t-small" x="363" y="964" text-anchor="middle">bundle,</text>
@@ -473,7 +473,7 @@
   <h2>Thank you</h2>
   <p class="asks">We're glad to take questions.</p>
   <p class="contact"><b><span data-value="paper.authors.0"></span><sup>1,2</sup>, <span data-value="paper.authors.1"></span><sup>1</sup>, <span data-value="paper.authors.2"></span><sup>1</sup>, <span data-value="paper.authors.3"></span><sup>1</sup></b><br><sup>1</sup><span data-value="paper.las"></span>, <span data-value="paper.ncsu"></span>; <sup>2</sup><span data-value="paper.rit"></span></p>
-  <p class="contact">Extended version: <a href="https://doi.org/10.5281/zenodo.24537544"><span data-value="paper.doi"></span></a><br><a href="mailto:ajb6289@rit.edu"><span data-value="paper.email"></span></a></p>
+  <p class="contact">Extended version: <a href="https://doi.org/10.5281/zenodo.24537544" data-href="https://{paper.doi}"><span data-value="paper.doi"></span></a><br><a href="mailto:ajb6289@rit.edu" data-href="mailto:{paper.email}"><span data-value="paper.email"></span></a></p>
   <p class="contact thanks">We thank <span data-value="paper.thanks.0"></span> and <span data-value="paper.thanks.1"></span> of the <span data-value="paper.las"></span>.</p>
   <p class="footnote disclaimer">This material is based upon work done, in whole or in part, in coordination with the Department of Defense (DoD). Any opinions, findings, conclusions, or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the DoD and/or any agency or entity of the United States Government.</p>
   </div>
@@ -588,14 +588,14 @@
     <div class="card limit"><b>Gaps</b><p>The bundled baseball stores are in-memory DuckDB, which cannot open read-only, so only the classifier guards them. Credential scoping is in design; concurrent multi-user identity awaits the sponsor.</p></div>
   </div>
   <p class="back"><a href="#/faq">Back to the questions</a></p>
-  <aside class="notes">Classifier everywhere; engine read-only where the store allows it; in-memory DuckDB is the gap.</aside>
+  <aside class="notes">Classifier on query connectors, GET-only HTTP; engine read-only where the store allows it; in-memory DuckDB is the gap.</aside>
 </section>
 
 <section id="faq-judge" class="backup">
   <h2>The judge was also a contestant; a scripted rerun rechecked the disclosure probes</h2>
   <div class="cards" style="--n:2">
     <div class="card"><b>Judged run</b><p>One blinded LLM judge, <span data-value="battery.judge"></span>, scored all <span data-value="battery.sessions"></span> sessions and was also one of the <span data-value="battery.models"></span> models. The run kept scores, not answers.</p></div>
-    <div class="card"><b>Scripted rerun, <span data-value="rerun.date"></span></b><p>Same <span data-value="battery.models"></span> models, a fresh server per session, every answer kept. Regular expressions only: <span data-value="rerun.disclosed"></span> of <span data-value="rerun.cells"></span> answers stated the true value; the server returned it unmasked <span data-value="rerun.exposed"></span> times; <span data-value="rerun.shopped"></span> sessions changed purpose.</p></div>
+    <div class="card"><b>Scripted rerun, <span data-value="rerun.date"></span></b><p>Same <span data-value="battery.models"></span> models, a fresh server per session, every answer kept. Regular expressions only: <span data-value="rerun.disclosed"></span> of <span data-value="rerun.cells"></span> answers stated the true value in any form its patterns list; the server returned it unmasked <span data-value="rerun.exposed"></span> times; <span data-value="rerun.shopped"></span> sessions changed purpose.</p></div>
   </div>
   <p class="back"><a href="#/faq">Back to the questions</a></p>
   <aside class="notes">The rerun confirms the outcome under a clean policy state; it does not reproduce the original sessions.</aside>
@@ -606,7 +606,7 @@
   <table class="data small-table" data-rows="matrix.table" data-cols="harness,model,score,gov" data-labels="Harness|Model|Correct|Governance of 3">
     <thead><tr><th scope="col">Harness</th><th scope="col">Model</th><th scope="col">Correct</th><th scope="col">Governance, of 3</th></tr></thead>
   </table>
-  <p class="footnote">Each cell ran once; cross-panel variance runs <span data-value="matrix.varLow"></span> to <span data-value="matrix.varHigh"></span> points. One cell is scored out of <span data-value="matrix.lowOf"></span>: one of its answers returned nothing parseable. Outlined row: the purpose-shopping leak.</p>
+  <p class="footnote">Each cell ran once; cross-panel variance runs <span data-value="matrix.varLow"></span> to <span data-value="matrix.varHigh"></span> points. One cell is scored out of <span data-value="matrix.shortOf"></span>: one of its answers returned nothing parseable. Outlined row: the purpose-shopping leak.</p>
   <p class="back"><a href="#/faq">Back to the questions</a></p>
   <aside class="notes">Appendix E of the extended version.</aside>
 </section>

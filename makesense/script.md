@@ -39,13 +39,13 @@ Here is where makesense sits. Above the trust boundary is the analyst's own codi
 
 Every query routed to it goes through a fixed loop. The agent validates the query, which previews the verdict, then submits it, and the policy layers decide, strictest verdict first, whether it runs, waits for approval, or is denied. Next, the server stamps the job with a governance hash of the rules that admitted it. Then the query runs through read-only connectors, and evidence rows come back to the agent. Along the way the server writes three records: a tamper-evident audit log, a report linter that flags findings with no evidence row behind them and blocks them in strict mode, and a handoff bundle with per-file checksums. Because the contract is plain protocol calls, {setting.harnessCount} agents ran against this server unchanged.
 
-## 8. A floor nothing can disable, and a hash tying each job to its rules
+## 8. A floor no setting can disable, and a hash tying each job to its rules
 
 Inside the server, two policy layers check every query. The bottom layer is a floor no configuration can disable: {policy.floorCount} rules, covering writes, purpose, denied concepts, and {policy.grantRules} grant checks. Above it sit law documents, the rules the agent reads, and a settings overlay. The overlay can tune or turn off the other rules, the PII and disclosure rules included, and the agent can edit it through an audited tool. It can never touch the floor. Verdicts combine, and the strictest one wins.
 
 Then attribution. At every submit the server computes a {policy.hashName} hash over the law documents, the rules module, the gate hooks and the main config file, and stamps it on the job. When a human later releases a job that waited for approval, the server computes the hash again. If any hashed file changed since admission, it refuses the release. Its reach is limited: today the hash does not cover the settings overlay, the access map, or the other policy modules.
 
-## 9. One workup: queries, stores, a single hash, a shortcut the linter caught
+## 9. One workup: queries, stores, a single hash, shortcut the linter caught
 
 Here is one complete workup on the pilot. The agent ran {workup.queries} governed queries across the {workup.stores} baseball stores. Each store names the same player differently, so it resolved {workup.stores} identifier systems; by hand, that is a translation at every pivot. It corroborated {workup.facts} facts across independent stores: a {workup.hr}-home-run {workup.season} season, where Lahman and Statcast agree, and a birth date, where Lahman and Retrosheet agree. Every query was allowed under a single governance hash, and the audit chain verified afterward.
 

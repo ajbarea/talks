@@ -365,3 +365,7 @@ table.data tr.leak-row { outline: 3px solid var(--risk); outline-offset: -3px; }
 .closing .disclaimer { right: 8px; font-size: 0.64em; line-height: 1.3; }
 .cells10 figcaption { margin-top: 8px; font-size: 0.66em; font-weight: 600; color: var(--ours-ink); }
 .phone .arch-fig .t-boundary { font-size: 26px; }
+.arch-fig .t-sub { font-size: 26px; fill: var(--muted); }
+.phone .arch-fig .t-small { font-size: 24px; }
+.backup .footnote { position: static; margin-top: 12px; }
+#faq-matrix .small-table th, #faq-matrix .small-table td { padding-top: 3px; padding-bottom: 3px; }

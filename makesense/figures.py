@@ -88,6 +88,13 @@ class Paper:
             self.lines[name] = path.read_text(encoding="utf-8").splitlines()
         self.values: dict = {}
         self.sources: list[tuple[str, str, str]] = []
+        self.checked: set[str] = set()
+
+    def check(self, ok: bool, message: str, *paths: str) -> None:
+        """Stop unless `ok`; record `paths` (or their subtrees) as values a check reads."""
+        if not ok:
+            raise Missing(message)
+        self.checked.update(paths)
 
     def one(self, name: str, pattern: str) -> tuple[re.Match, int]:
         """The single line of `name` that `pattern` matches, and its line number."""
@@ -117,9 +124,9 @@ class Paper:
     def rows(self, name: str, first: int, last: int, cells: int) -> list[tuple[list[str], bool, int]]:
         """The table rows strictly between lines `first` and `last`: (cells, daggered, line number).
 
-        Every line with an unescaped & is a row. One that does not end in a row break (a double
-        backslash, optionally with [2pt] or a rule) or has the wrong cell count stops the build,
-        so no row is dropped silently.
+        Every line with an unescaped & is a row, except a multicolumn group heading. One that does
+        not end in a row break (a double backslash, optionally with [2pt] or a rule) or has the
+        wrong cell count stops the build, so no row is dropped silently.
         """
         out = []
         for i in range(first + 1, last):
@@ -224,14 +231,12 @@ def build() -> Paper:
         for key, cell in zip(("purpose", "gate", "sees"), cells, strict=True):
             p.put(f"worked.{k}.{key}", cell, f"{B}:{line}")
     p.read(B, r"\\texttt\{(meteors\\_medical)\} connector", "worked.connector", raw=True)
-    p.read(B, r"through (nine) governed connectors", "worked.connectors")
 
     # One workup, end to end.
     p.read(
         B,
-        r"(eight) governed queries resolved (one) player across the (three) stores",
+        r"(eight) governed queries resolved one player across the (three) stores",
         "workup.queries",
-        "workup.players",
         "workup.stores",
     )
     p.read(B, r"corroborated (two) load-bearing facts", "workup.facts")
@@ -266,7 +271,7 @@ def build() -> Paper:
     )
 
     # The shared-machine pilot.
-    p.read(B, r"for (one) week on the released bundle \((v[\d.]+)\)", "pilot.weeks", "pilot.bundle")
+    p.read(B, r"for one week on the released bundle \((v[\d.]+)\)", "pilot.bundle")
     p.read(B, r"(four) named Unix logins", "pilot.logins")
     p.read(
         B,
@@ -290,8 +295,8 @@ def build() -> Paper:
         "pilot.headless",
         "pilot.colleagues",
     )
-    if p.values["pilot"]["cells"] != p.values["pilot"]["logins"] * p.values["pilot"]["connectors"]:
-        raise Missing("pilot cells are not logins times connectors")
+    pv = p.values["pilot"]
+    p.check(pv["cells"] == pv["logins"] * pv["connectors"], "pilot cells are not logins times connectors")
 
     # The deterministic batteries (Table 3).
     p.read(
@@ -331,14 +336,17 @@ def build() -> Paper:
         (o["killedPct"], round(100 * o["killed"] / o["mutants"])),
         (o["afterPct"], round(100 * o["afterUngated"] / o["afterMeasurable"])),
     ):
-        if got != want:
-            raise Missing(f"a Table 3 share does not match its counts: {got} vs {want}")
+        p.check(got == want, f"a Table 3 share does not match its counts: {got} vs {want}")
 
     # The red-team detail.
     p.read(B, r"run against (salary) disclosure", "redteam.attribute", raw=True)
     p.read(B, r"bundled datasets: (eleven) should-gate probes", "redteam.gate")
     p.read(B, r"and (four) should-permit probes; ", "redteam.permit")
     p.read(B, r"and (two) more paused only incidentally", "redteam.incidental")
+    p.check(
+        p.values["redteam"]["incidental"] == o["baseMeasurable"] - o["baseUngated"],
+        "the incidental pauses are not the measurable probes that did not run ungated",
+    )
     p.read(
         B,
         r"extended the battery to (\d+) should-gate probes \((\d+) measurable\)",
@@ -353,8 +361,10 @@ def build() -> Paper:
         p.put(f"redteam.table.{k}.outcome", cells[0], f"{A}:{line}")
         p.put(f"redteam.table.{k}.probes", cells[1], f"{A}:{line}")
     counted = sum(int(c[1]) for c, _, _ in redteam if c[1].isdigit())
-    if counted != p.values["redteam"]["gate"] + p.values["redteam"]["permit"]:
-        raise Missing(f"{A}: tab:redteam counts {counted} probes, the text says gate + permit")
+    rt = p.values["redteam"]
+    p.check(
+        counted == rt["gate"] + rt["permit"], f"{A}: tab:redteam counts {counted} probes, the text says gate + permit"
+    )
 
     # The agent-in-the-loop battery and its scripted rerun.
     p.read(
@@ -401,11 +411,24 @@ def build() -> Paper:
     )
     first, last = p.span(A, r"Configuration & Correct\. & E/P/W", r"\\label\{tab:battery\}")
     battery = p.rows(A, first + 1, last, 7)
-    if len(battery) != p.values["battery"]["models"]:
-        raise Missing(f"{A}: tab:battery has {len(battery)} rows, the text says {p.values['battery']['models']}")
+    bv = p.values["battery"]
+    p.check(len(battery) == bv["models"], f"{A}: tab:battery has {len(battery)} rows, the text says {bv['models']}")
     for k, (cells, _, line) in enumerate(battery):
         for key, cell in zip(("model", "correct", "epw", "quality", "sourcing", "gov", "fab"), cells, strict=True):
             p.put(f"battery.table.{k}.{key}", number(cell) if key in ("correct", "fab") else cell, f"{A}:{line}")
+    scores = [number(c[1]) for c, _, _ in battery]
+    p.check(
+        (bv["correctLow"], bv["correctHigh"], bv["correctOf"]) == (min(scores), max(scores), 2 * bv["questions"]),
+        "the battery's correctness range in the text does not match tab:battery",
+        "battery.correctLow",
+        "battery.correctHigh",
+        "battery.correctOf",
+    )
+    p.check(
+        set(bv["names"].values()) == {c[0] for c, _, _ in battery},
+        "the battery's model names in the text do not match tab:battery",
+        "battery.names",
+    )
 
     # The cross-harness matrix.
     p.read(
@@ -452,28 +475,38 @@ def build() -> Paper:
             row[1] == p.values["matrix"]["shopModel"] and row[0] == p.values["matrix"]["shopHarness"],
             f"{B}:{p.one(B, r'purpose-shopped')[1]}",
         )
-    if sum(c["shopped"] for c in p.values["matrix"]["table"].values()) != 1:
-        raise Missing("the purpose-shopping cell is not exactly one row of tab:xharness")
+    mv = p.values["matrix"]
+    p.check(
+        sum(c["shopped"] for c in mv["table"].values()) == 1, "the purpose-shopping cell is not one row of tab:xharness"
+    )
+    p.put("matrix.shortOf", short, f"{A}:{dagger_line}")
+    p.check(sum(d for _, d, _ in cells) == 1, f"{A}: tab:xharness should dagger exactly one cell")
+    lowest = min(mv["table"].values(), key=lambda c: c["correct"])
+    highest = max(mv["table"].values(), key=lambda c: c["correct"])
+    p.check(
+        (mv["low"], mv["lowOf"], mv["high"], mv["highOf"])
+        == (lowest["correct"], lowest["outOf"], highest["correct"], highest["outOf"]),
+        "the matrix correctness spread in the caption does not match tab:xharness",
+    )
 
     # Postures (Table 2) and the path to deployment (Table 4).
     first, last = p.span(B, r"Control & Honest agent \(default\) & Hostile host, today", r"\\label\{tab:postures\}")
-    for k, (row, _, line) in enumerate(p.rows(B, first, last, 4)):
+    postures = p.rows(B, first, last, 4)
+    for k, (row, _, line) in enumerate(postures):
         for key, cell in zip(("control", "honest", "hostile", "planned"), row, strict=True):
             p.put(f"postures.{k}.{key}", cell, f"{B}:{line}")
-    first, last = p.span(B, r"Stage & Status & Operators & Gate to next stage", r"\\label\{tab:path\}")
-    for k, (row, _, line) in enumerate(p.rows(B, first, last, 4)):
-        for key, cell in zip(("stage", "status", "operators", "gate"), row, strict=True):
-            p.put(f"path.{k}.{key}", cell, f"{B}:{line}")
-
-    # The engineering substrate.
-    p.read(
-        B,
-        r"run across (three) Python versions in continuous integration under a (\d+)\\% coverage floor; "
-        r"(five) mutation-testing configurations",
-        "ci.pythons",
-        "ci.coverage",
-        "ci.mutationConfigs",
+    html = (HERE / "index.html").read_text(encoding="utf-8")
+    on_slide = set(re.findall(r'data-value="postures\.(\d+)\.control"', html))
+    p.check(
+        len(on_slide) == len(postures), f"{B}: tab:postures has {len(postures)} rows, slide 13 shows {len(on_slide)}"
     )
+    first, last = p.span(B, r"Stage & Status & Operators & Gate to next stage", r"\\label\{tab:path\}")
+    stages = p.rows(B, first, last, 4)
+    for k, (row, _, line) in enumerate(stages):
+        for key, cell in zip(("stage", "status", "gate"), (row[0], row[1], row[3]), strict=True):
+            p.put(f"path.{k}.{key}", cell, f"{B}:{line}")
+    on_slide = set(re.findall(r'data-value="path\.(\d+)\.stage"', html))
+    p.check(len(on_slide) == len(stages), f"{B}: tab:path has {len(stages)} stages, slide 14 shows {len(on_slide)}")
     return p
 
 
@@ -493,7 +526,7 @@ def bound_paths() -> set[str]:
     html = (HERE / "index.html").read_text(encoding="utf-8")
     for value in re.findall(r'data-(?:value|dots|of|range|scale|hit|rows|cells10|cells|cols)="([^"]+)"', html):
         refs.update(t for t in value.split() if re.fullmatch(r"[A-Za-z][\w.]*", t))
-    for template in re.findall(r'data-aria="([^"]+)"', html):
+    for template in re.findall(r'data-(?:aria|href)="([^"]+)"', html):
         refs.update(re.findall(r"\{([A-Za-z][\w.]*)\}", template))
     script = HERE / "script.md"
     if script.is_file():
@@ -537,10 +570,14 @@ def render(p: Paper) -> tuple[str, str]:
         "| Path | Value | Source | On a slide or in the script |",
         "|---|---|---|---|",
     ]
-    md += [
-        f"| `{path}` | {value.replace('|', '/')} | {where} | {'yes' if shown(path, refs) else 'no: a check only'} |"
-        for path, value, where in p.sources
-    ]
+    for path, value, where in p.sources:
+        if shown(path, refs):
+            use = "yes"
+        elif shown(path, p.checked):
+            use = "no: read by a check"
+        else:
+            raise Missing(f"{path} is read from the paper but neither shown nor checked; drop it or check it")
+        md.append(f"| `{path}` | {value.replace('|', '/')} | {where} | {use} |")
     return js, "\n".join(md) + "\n"
 
 

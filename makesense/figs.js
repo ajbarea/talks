@@ -121,6 +121,13 @@
       return String(v);
     });
     if (missing) fail(`data-aria on ${node.className || node.tagName} names a path with no data`);
-    node.setAttribute("aria-label", text);
+    else node.setAttribute("aria-label", text);
+  }
+
+  // data-href="https://{paper.doi}": a link whose target comes from the same data as its text.
+  for (const node of document.querySelectorAll("[data-href]")) {
+    const href = node.dataset.href.replace(/\{([\w.]+)\}/g, (_, path) => String(get(path)));
+    if (href.includes("undefined")) fail(`data-href ${node.dataset.href} names a path with no data`);
+    else node.setAttribute("href", href);
   }
 })();

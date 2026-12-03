@@ -120,3 +120,64 @@ def test_every_bound_path_is_in_the_committed_data() -> None:
     missing = sorted(r for r in refs if not _resolves(data, r))
     assert not missing, missing
     assert len(refs) > 100, len(refs)
+
+
+# Script headings that differ from their slide's title on purpose: the title slide (the paper's
+# name), the agenda (shortened), and a title whose figures read badly as a heading.
+HEADINGS_THAT_DIFFER = {1, 2, 11}
+
+
+def _talk_titles() -> list[str]:
+    html = (DECK / "index.html").read_text(encoding="utf-8")
+    talk = html.split('<section id="faq"', 1)[0]
+    titles = []
+    for section in re.findall(r"<section\b.*?</section>", talk, re.S):
+        heading = re.search(r"<h[12]>(.*?)</h[12]>", section, re.S).group(1)
+        heading = re.sub(r'<span data-value="[^"]*"></span>', "", heading)
+        titles.append(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", heading)).strip())
+    return titles
+
+
+def test_each_script_heading_matches_its_slide_title() -> None:
+    """A title narrowed on the slide must be narrowed in the script the presenter reads too."""
+    script = (DECK / "script.md").read_text(encoding="utf-8")
+    headings = re.findall(r"^## (\d+)\. (.+)$", script, re.M)
+    titles = _talk_titles()
+    assert len(headings) == len(titles)
+    for (n, heading), title in zip(headings, titles, strict=True):
+        if int(n) not in HEADINGS_THAT_DIFFER:
+            assert heading == title, (n, heading, title)
+
+
+_PAPER_DIR = Path(__file__).resolve().parents[1].parent / "scads-makesense"
+
+
+def _paper_copy(tmp_path: Path, figures) -> Path:
+    if not figures.PAPER.is_dir():
+        pytest.skip("needs a scads-makesense checkout (set MAKESENSE)")
+    target = tmp_path / "paper"
+    target.mkdir()
+    for name in ("barea.tex", "appendices.tex"):
+        (target / name).write_text((figures.PAPER / name).read_text(encoding="utf-8"), encoding="utf-8")
+    return target
+
+
+@pytest.mark.parametrize(
+    ("name", "old", "new", "reason"),
+    [
+        ("appendices.tex", "Haiku 4.5 & 46 &", "Haiku 4.5 & 45 &", "correctness range"),
+        ("appendices.tex", "OpenCode & GPT-5.5 & 56 &", "OpenCode & GPT-5.5 & 56$^{\\dagger}$ &", "dagger exactly one"),
+        ("appendices.tex", "Fable 5 & 57 & 27/3/0", "Fable 6 & 57 & 27/3/0", "model names"),
+        ("barea.tex", "Red team: baseline & 6/8", "Red team: baseline & 5/8", "Table 3 share"),
+        ("barea.tex", "and two more paused only incidentally", "and three more paused only incidentally", "incidental"),
+    ],
+)
+def test_a_paper_edit_the_slides_would_misreport_stops_the_build(tmp_path, name, old, new, reason) -> None:
+    figures = _figures()
+    paper = _paper_copy(tmp_path, figures)
+    text = (paper / name).read_text(encoding="utf-8")
+    assert text.count(old) == 1, old
+    (paper / name).write_text(text.replace(old, new), encoding="utf-8")
+    figures.PAPER = paper
+    with pytest.raises(figures.Missing, match=reason):
+        figures.build()

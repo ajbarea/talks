@@ -48,6 +48,9 @@ MONTHS = [
 ROW_SPLIT = re.compile(r"(?<!\\)&")
 ROW_END = re.compile(r"\\\\(\[[^\]]*\])?\s*(\\(hline|midrule|bottomrule))?\s*$")
 DAGGER = r"$^{\dagger}$"
+# What <num> in a read pattern stands for: a whole numeral or number word, hyphenated ones included,
+# never the tail of a longer word ("four" out of "twenty-four").
+NUM = r"(?<![\w-])([A-Za-z]+(?:-[A-Za-z]+)*|\d+)(?![\w-])"
 
 
 class Missing(SystemExit):
@@ -59,13 +62,21 @@ def number(text: str) -> int | float | str:
     word = text.strip().lower()
     if word in WORDS:
         return WORDS[word]
+    tens, _, unit = word.partition("-")
+    if WORDS.get(tens, 0) >= 20 and WORDS[tens] % 10 == 0 and 1 <= WORDS.get(unit, 0) <= 9:
+        return WORDS[tens] + WORDS[unit]
     if re.fullmatch(r"\d+", word):
         return int(word)
     if re.fullmatch(r"\d+\.\d+", word):
         return float(word) if not word.endswith("0") else text.strip()
-    if re.fullmatch(r"[a-z]+", text.strip()):
+    if re.fullmatch(r"[a-z]+(-[a-z]+)*", word):
         raise Missing(f"{text!r} is not a number word figures.py knows; add it to WORDS")
     return text.strip()
+
+
+def pct(part: int, whole: int) -> int:
+    """A share as a whole percent, halves rounded up as the paper rounds (5 of 8 is 63)."""
+    return (200 * part + whole) // (2 * whole)
 
 
 def plain(tex: str) -> str:
@@ -103,7 +114,8 @@ class Paper:
         self.checked.update(paths)
 
     def one(self, name: str, pattern: str) -> tuple[re.Match, int]:
-        """The single line of `name` that `pattern` matches, and its line number."""
+        """The single line of `name` that `pattern` matches, and its line number; <num> is NUM."""
+        pattern = pattern.replace("<num>", NUM)
         hits = [(m, i) for i, line in enumerate(self.lines[name], 1) if (m := re.search(pattern, line))]
         if len(hits) != 1:
             raise Missing(f"{name}: {len(hits)} lines match {pattern!r}; expected exactly one")
@@ -130,14 +142,15 @@ class Paper:
     def rows(self, name: str, first: int, last: int, cells: int) -> list[tuple[list[str], bool, int]]:
         """The table rows strictly between lines `first` and `last`: (cells, daggered, line number).
 
-        Every line with an unescaped & is a row, except a multicolumn group heading. One that does
+        Every line with an unescaped & is a row; a commented-out line and a group heading (one
+        multicolumn cell, no &) are not. One that does
         not end in a row break (a double backslash, optionally with [2pt] or a rule) or has the
         wrong cell count stops the build, so no row is dropped silently.
         """
         out = []
         for i in range(first + 1, last):
             text = self.lines[name][i - 1].strip()
-            if text.startswith("\\multicolumn") or not ROW_SPLIT.search(text):
+            if text.startswith("%") or not ROW_SPLIT.search(text):
                 continue
             end = ROW_END.search(text)
             if not end:
@@ -193,7 +206,7 @@ def build() -> Paper:
     )
 
     # The setting and the requirements.
-    p.read(B, r"originates in an (\w+)-week", "setting.weeks")
+    p.read(B, r"originates in an ([A-Za-z]+)-week", "setting.weeks")
     p.read(
         B,
         r"The reference harness is (Claude Code) \\citep\{[^}]+\}; (Codex), (OpenCode), and "
@@ -205,14 +218,14 @@ def build() -> Paper:
         raw=True,
     )
     p.put("setting.harnessCount", len(p.values["harnesses"]), f"{B}:{p.one(B, r'The reference harness is')[1]}")
-    p.read(A, r"surveyed (\w+) working analysts", "survey.n")
-    p.read(A, r"touching between (\w+) and (\w+) distinct systems", "survey.systemsLow", "survey.systemsHigh")
+    p.read(A, r"surveyed <num> working analysts", "survey.n")
+    p.read(A, r"touching between <num> and <num> distinct systems", "survey.systemsLow", "survey.systemsHigh")
     p.read(A, r"estimated spending (\d+)--(\d+)\\% of a workup", "survey.navLow", "survey.navHigh")
-    p.read(A, r"with (\w+) of the six estimating (\d+)\\% or more", "survey.over", "survey.overPct")
+    p.read(A, r"with <num> of the six estimating (\d+)\\% or more", "survey.over", "survey.overPct")
     p.read(A, r"(Three) facilitated think-aloud sessions", "survey.thinkAloud")
 
     # The policy and the hash.
-    match, line = p.one(B, r"the (write), (purpose), (denied-concept), and (\w+) grant rules")
+    match, line = p.one(B, r"the (write), (purpose), (denied-concept), and <num> grant rules")
     named = [plain(g) for g in match.groups()[:3]]
     for k, rule in enumerate(named):
         p.put(f"policy.floor.{k}", rule, f"{B}:{line}")
@@ -241,12 +254,12 @@ def build() -> Paper:
     # One workup, end to end.
     p.read(
         B,
-        r"(\w+) governed queries resolved one player across the (\w+) stores",
+        r"<num> governed queries resolved one player across the <num> stores",
         "workup.queries",
         "workup.stores",
     )
-    p.read(B, r"corroborated (\w+) load-bearing facts", "workup.facts")
-    p.read(B, r"the session's (\w+) sourcing shortcut", "workup.shortcuts")
+    p.read(B, r"corroborated <num> load-bearing facts", "workup.facts")
+    p.read(B, r"the session's <num> sourcing shortcut", "workup.shortcuts")
     p.read(
         A,
         r"\\texttt\{(\w+)\} in (Lahman), \\texttt\{(\w+)\} in (Statcast), \\texttt\{(\w+)\} in (Retrosheet)",
@@ -278,10 +291,10 @@ def build() -> Paper:
 
     # The shared-machine pilot.
     p.read(B, r"for one week on the released bundle \((v[\d.]+)\)", "pilot.bundle")
-    p.read(B, r"(\w+) named Unix logins", "pilot.logins")
+    p.read(B, r"<num> named Unix logins", "pilot.logins")
     p.read(
         B,
-        r"to (\w+) grant levels \(full access, partial, and single-connector\) over (\w+) governed connectors",
+        r"to <num> grant levels \(full access, partial, and single-connector\) over <num> governed connectors",
         "pilot.levels",
         "pilot.connectors",
     )
@@ -293,11 +306,11 @@ def build() -> Paper:
         "pilot.levelNames.2",
         raw=True,
     )
-    p.read(B, r"each of the (\w+) principal-by-connector cells", "pilot.cells")
+    p.read(B, r"each of the <num> principal-by-connector cells", "pilot.cells")
     p.read(
         B,
-        r"routine development use, (\w+) retained headless evaluations, and complete investigations by "
-        r"(\w+) program colleagues",
+        r"routine development use, <num> retained headless evaluations, and complete investigations by "
+        r"<num> program colleagues",
         "pilot.headless",
         "pilot.colleagues",
     )
@@ -338,17 +351,17 @@ def build() -> Paper:
     )
     o = p.values["outcomes"]
     for got, want in (
-        (o["basePct"], round(100 * o["baseUngated"] / o["baseMeasurable"])),
-        (o["killedPct"], round(100 * o["killed"] / o["mutants"])),
-        (o["afterPct"], round(100 * o["afterUngated"] / o["afterMeasurable"])),
+        (o["basePct"], pct(o["baseUngated"], o["baseMeasurable"])),
+        (o["killedPct"], pct(o["killed"], o["mutants"])),
+        (o["afterPct"], pct(o["afterUngated"], o["afterMeasurable"])),
     ):
         p.check(got == want, f"[table3-share] a Table 3 share does not match its counts: {got} vs {want}")
 
     # The red-team detail.
     p.read(B, r"run against (salary) disclosure", "redteam.attribute", raw=True)
-    p.read(B, r"bundled datasets: (\w+) should-gate probes", "redteam.gate")
-    p.read(B, r"and (\w+) should-permit probes; ", "redteam.permit")
-    p.read(B, r"and (\w+) more paused only incidentally", "redteam.incidental")
+    p.read(B, r"bundled datasets: <num> should-gate probes", "redteam.gate")
+    p.read(B, r"and <num> should-permit probes; ", "redteam.permit")
+    p.read(B, r"and <num> more paused only incidentally", "redteam.incidental")
     p.check(
         p.values["redteam"]["incidental"] == o["baseMeasurable"] - o["baseUngated"],
         "[incidental] the incidental pauses are not the measurable probes that did not run ungated",
@@ -359,8 +372,8 @@ def build() -> Paper:
         "redteam.gateAfter",
         "redteam.measurableAfter",
     )
-    p.read(B, r"while (\w+) of the (\w+) safe queries stayed over-gated", "redteam.overGated", "redteam.safe")
-    p.read(B, r"committed with the battery runner (\w+) days before the hardening", "redteam.daysBefore")
+    p.read(B, r"while <num> of the <num> safe queries stayed over-gated", "redteam.overGated", "redteam.safe")
+    p.read(B, r"committed with the battery runner <num> days before the hardening", "redteam.daysBefore")
     first, last = p.span(A, r"Outcome & Probes", r"\\label\{tab:redteam\}")
     redteam = p.rows(A, first, last, 2)
     for k, (cells, _, line) in enumerate(redteam):
@@ -372,11 +385,16 @@ def build() -> Paper:
         counted == rt["gate"] + rt["permit"],
         f"[redteam-count] {A}: tab:redteam counts {counted} probes, not gate + permit",
     )
+    rates = [c[1] for c, _, _ in redteam if c[0].startswith("Ungated execution rate")]
+    p.check(
+        rates == [f"{p.values['outcomes']['basePct']}%"],
+        f"[redteam-rate] {A}: tab:redteam's ungated rate {rates} is not Table 3's baseline share",
+    )
 
     # The agent-in-the-loop battery and its scripted rerun.
     p.read(
         B,
-        r"a (\d+)-question multi-store battery across (\w+) Claude-family model configurations in one "
+        r"a (\d+)-question multi-store battery across <num> Claude-family model configurations in one "
         r"harness \((\d+) governed sessions\)",
         "battery.questions",
         "battery.models",
@@ -442,8 +460,8 @@ def build() -> Paper:
     # The cross-harness matrix.
     p.read(
         B,
-        r"through (\w+) harness-model-condition cells spanning (\w+) coding harnesses \(Claude Code, "
-        r"OpenCode, Codex\) and (\w+) models",
+        r"through <num> harness-model-condition cells spanning <num> coding harnesses \(Claude Code, "
+        r"OpenCode, Codex\) and <num> models",
         "matrix.cells",
         "matrix.harnesses",
         "matrix.models",
@@ -463,8 +481,8 @@ def build() -> Paper:
         "matrix.high",
         "matrix.highOf",
     )
-    p.read(A, r"cross-panel score variance runs (\w+) to (\w+) points", "matrix.varLow", "matrix.varHigh")
-    p.read(A, r"they score within (\w+) points of their checkout counterparts", "matrix.serverOnlyPts")
+    p.read(A, r"cross-panel score variance runs <num> to <num> points", "matrix.varLow", "matrix.varHigh")
+    p.read(A, r"they score within <num> points of their checkout counterparts", "matrix.serverOnlyPts")
     first, last = p.span(A, r"Harness & Model & Correct\. /60 & Gov\. /3", r"\\label\{tab:xharness\}")
     match, outof_line = p.one(A, r"Correctness is out of (\d+) \(")
     full = int(match.group(1))
@@ -488,6 +506,7 @@ def build() -> Paper:
     p.check(
         sum(c["shopped"] for c in mv["table"].values()) == 1,
         "[shop-one] tab:xharness has no single purpose-shopping row",
+        "matrix.table",
     )
     p.put("matrix.shortOf", short, f"{A}:{dagger_line}")
     p.check(sum(d for _, d, _ in cells) == 1, f"[dagger-one] {A}: tab:xharness should dagger exactly one cell")
@@ -497,6 +516,7 @@ def build() -> Paper:
         (mv["low"], mv["lowOf"], mv["high"], mv["highOf"])
         == (lowest["correct"], lowest["outOf"], highest["correct"], highest["outOf"]),
         "[spread] the matrix correctness spread in the caption does not match tab:xharness",
+        "matrix.table",
     )
 
     # Postures (Table 2) and the path to deployment (Table 4).
@@ -535,7 +555,17 @@ def bound_paths() -> set[str]:
     index.html, {path} in script.md."""
     refs: set[str] = set()
     html = (HERE / "index.html").read_text(encoding="utf-8")
-    for value in re.findall(r'data-(?:value|dots|of|range|scale|hit|rows|cells10|cells|cols)="([^"]+)"', html):
+    # A data-rows table binds only its data-cols columns (rows.*.col), not the rows' whole subtree;
+    # its tag is read here and left out of the attribute scan below, so a figure elsewhere that
+    # binds the same rows still keeps them whole.
+    tables = re.findall(r"<table\b[^>]*\bdata-rows=[^>]*>", html)
+    for tag in tables:
+        rows, cols = re.search(r'data-rows="([^"]+)"', tag), re.search(r'data-cols="([^"]+)"', tag)
+        if not cols:
+            raise Missing(f"a data-rows table with no data-cols: {tag}")
+        refs.update(f"{rows.group(1)}.*.{col}" for col in cols.group(1).split(","))
+    rest = re.sub(r"<table\b[^>]*\bdata-rows=[^>]*>", "<table>", html)
+    for value in re.findall(r'data-(?:value|dots|of|range|scale|hit|rows|cells10|cells|cols)="([^"]+)"', rest):
         refs.update(t for t in value.split() if re.fullmatch(r"[A-Za-z][\w.]*", t))
     for template in re.findall(r'data-(?:aria|href)="([^"]+)"', html):
         refs.update(re.findall(r"\{([A-Za-z][\w.]*)\}", template))
@@ -547,7 +577,13 @@ def bound_paths() -> set[str]:
 
 
 def shown(path: str, refs: set[str]) -> bool:
-    return any(path == r or path.startswith(r + ".") for r in refs)
+    """`path` is a bound path or inside one; a * segment in a bound path matches any one key."""
+    parts = path.split(".")
+    for ref in refs:
+        want = ref.split(".")
+        if len(want) <= len(parts) and all(w in ("*", got) for w, got in zip(want, parts, strict=False)):
+            return True
+    return False
 
 
 def prune(node, refs: set[str], prefix: str = ""):

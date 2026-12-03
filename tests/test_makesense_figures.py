@@ -74,8 +74,38 @@ def test_a_number_word_it_does_not_know_stops_the_build() -> None:
     assert figures.number("twelve") == 12
     assert figures.number("41") == 41
     assert figures.number("Fable 5") == "Fable 5"
-    with pytest.raises(figures.Missing, match="not a number word"):
-        figures.number("sixteen")
+    assert figures.number("Twenty-four") == 24
+    for unknown in ("sixteen", "Fourteen", "twenty-ten", "forty-two"):
+        with pytest.raises(figures.Missing, match="not a number word"):
+            figures.number(unknown)
+
+
+def test_a_number_pattern_reads_the_whole_number_word() -> None:
+    figures = _figures()
+    paper = _paper(figures, ["so twenty-four governed queries ran", "and 12 more"])
+    paper.read("appendices.tex", r"<num> governed queries", "q")
+    paper.read("appendices.tex", r"and <num> more", "m")
+    assert paper.values == {"q": 24, "m": 12}
+
+
+def test_a_share_rounds_halves_up_as_the_paper_does() -> None:
+    figures = _figures()
+    assert [figures.pct(5, 8), figures.pct(6, 8), figures.pct(450, 541), figures.pct(1, 3)] == [63, 75, 83, 33]
+
+
+def test_rows_skips_a_commented_out_row() -> None:
+    figures = _figures()
+    table = TABLE[:4] + [r"% Codex & GPT-5.5 & 57 & 2.67 \\"] + TABLE[4:]
+    assert len(_paper(figures, table).rows("appendices.tex", 1, len(table), 4)) == 3
+
+
+def test_a_table_binds_only_its_columns_and_a_star_matches_one_key() -> None:
+    figures = _figures()
+    refs = {"t.*.x"}
+    assert figures.shown("t.0.x", refs) and figures.shown("t.11.x", refs)
+    assert not figures.shown("t.0.y", refs) and not figures.shown("t", refs)
+    values = {"t": {"0": {"x": 1, "y": 2}}}
+    assert figures.to_lists(figures.prune(values, refs)) == {"t": [{"x": 1}]}
 
 
 def test_one_requires_exactly_one_matching_line() -> None:
@@ -97,9 +127,14 @@ def _data() -> dict:
     return json.loads(re.search(r"window\.DECK_DATA = (\{.*\});", text, re.S).group(1))
 
 
-def _resolves(data: dict, path: str) -> bool:
+def _resolves(data: object, path: str) -> bool:
+    """`path` names a value in `data`; a * segment (a table column) must resolve in every row."""
     node: object = data
-    for key in path.split("."):
+    keys = path.split(".")
+    for n, key in enumerate(keys):
+        if key == "*":
+            rest = ".".join(keys[n + 1 :])
+            return isinstance(node, list) and bool(node) and all(_resolves(row, rest) for row in node)
         if isinstance(node, list) and key.isdigit() and int(key) < len(node):
             node = node[int(key)]
         elif isinstance(node, dict) and key in node:
@@ -173,7 +208,8 @@ EDITS = {
         "each of the eleven principal-by-connector cells",
     ),
     "table3-share": (B, r"Red team: baseline & 6/8 ungated", r"Red team: baseline & 5/8 ungated"),
-    "incidental": (B, r"Red team: baseline & 6/8 ungated (75\%)", r"Red team: baseline & 5/8 ungated (62\%)"),
+    "incidental": (B, r"Red team: baseline & 6/8 ungated (75\%)", r"Red team: baseline & 5/8 ungated (63\%)"),
+    "redteam-rate": (A, r"validate layer) & 75\%", r"validate layer) & 74\%"),
     "redteam-count": (A, r"Executed ungated (leak) & 6", r"Executed ungated (leak) & 5"),
     "battery-rows": (
         B,

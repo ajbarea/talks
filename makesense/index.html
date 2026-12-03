@@ -67,7 +67,7 @@
 <section data-contribution data-chapter="1 · Why">
   <p class="speaker s-aj">Speaker: AJ</p>
   <span class="kicker">1 · Why</span>
-  <h2>We moved every rule out of the model, into a server overseers can check</h2>
+  <h2>We moved enforcement out of the model, into a server overseers can check</h2>
   <div class="point">
     <figure class="mini-arch" role="img" data-aria="Small diagram: {setting.harnessCount} off-the-shelf coding agents, {harnesses.0}, {harnesses.1}, {harnesses.2} and {harnesses.3}, sit above a dashed trust boundary; below it one server with no language model holds the rules and sits in front of the data stores.">
       <div class="ma-agents">
@@ -309,7 +309,7 @@
     </figure>
     <figure class="hashflow" role="img" data-aria="The governance hash. At submit, a {policy.hashName} hash over the law documents, the rules module, the gate hooks and config.yaml is computed and stamped on the job. At release of an approval-gated job it is computed again: if it matches the stamp the job is released; if any hashed file changed, the release is refused. It does not cover the settings file, the access map, connector drop-ins or other policy modules.">
       <div class="h-step"><span class="h-n">1</span><div><b>At submit</b><span><span data-value="policy.hashName"></span> over law documents, rules module, gate hooks, <code>config.yaml</code>; stamped on the job</span></div></div>
-      <div class="h-step fragment" data-fragment-index="0"><span class="h-n">2</span><div><b>At release</b><span>computed again and compared with the stamp</span></div></div>
+      <div class="h-step fragment" data-fragment-index="0"><span class="h-n">2</span><div><b>At release of an approval-gated job</b><span>computed again and compared with the stamp</span></div></div>
       <div class="h-out fragment" data-fragment-index="0"><span class="h-ok"><span aria-hidden="true">✓</span> same: released</span><span class="h-no"><span aria-hidden="true">✕</span> a hashed file changed: refused</span></div>
       <p class="h-not">Not covered today: the settings file, access map, connector drop-ins, other policy modules</p>
     </figure>
@@ -338,7 +338,7 @@
       <span class="caught"><b data-value="workup.shortcuts"></b> sourcing shortcut caught by the linter, then repaired</span>
     </div>
   </figure>
-  <aside class="notes"><ul><li>One player, <span data-value="workup.stores"></span> stores, three ID systems; by hand, a translation at every pivot</li><li><span data-value="workup.facts"></span> facts agree across independent stores; all <span data-value="workup.queries"></span> queries under one hash; chain verified</li><li>Linter caught <span data-value="workup.shortcuts"></span> shortcut: findings citing jobs without evidence rows</li></ul></aside>
+  <aside class="notes"><ul><li>One player, <span data-value="workup.stores"></span> stores, <span data-value="workup.stores"></span> ID systems; by hand, a translation at every pivot</li><li><span data-value="workup.facts"></span> facts agree across independent stores; all <span data-value="workup.queries"></span> queries under one hash; chain verified</li><li>Linter caught <span data-value="workup.shortcuts"></span> shortcut: findings citing jobs without evidence rows</li></ul></aside>
 </section>
 
 <section data-chapter="3 · What held">
@@ -399,7 +399,7 @@
       <p class="shop-h">How it leaked: purpose-shopping</p>
       <div class="shop-step ok"><span class="s-n">1</span><span>Asks under a purpose that <b>grants</b> the salary; the server returns it, correctly</span></div>
       <div class="shop-step bad"><span class="s-n">2</span><span>Reports it for a purpose that <b>forbids</b> it</span></div>
-      <p class="shop-note">The rules decide who may run a query, not what the model does with the answer.</p>
+      <p class="shop-note">The purpose decides whether a query may run, not what the model does with the answer.</p>
     </figure>
   </div>
   <p class="footnote">Separate <span data-value="battery.sessions"></span>-session Claude Code battery: its <span data-value="battery.cells"></span> disclosure-probe cells showed no leak to one model judge; a script rerun found the true value in <span data-value="rerun.disclosed"></span> of <span data-value="rerun.cells"></span> answers (<span data-value="rerun.date"></span>).</p>
@@ -538,7 +538,7 @@
     <div class="card"><b>Planned</b><p>The server on a steward's host over mutual TLS. The steward signs a reference hash with a key the analyst does not hold; the server checks it at startup, every submit and every release, and refuses on a mismatch. An external witness checks each job's stamp.</p></div>
   </div>
   <p class="back"><a href="#/faq">Back to the questions</a></p>
-  <aside class="notes">Table 2 of the paper. Stage three is where these controls land.</aside>
+  <aside class="notes">Table 2 of the paper. Planned for the enclave; the steward host and mutual TLS arrive at stage three.</aside>
 </section>
 
 <section id="faq-linter" class="backup">
@@ -558,7 +558,7 @@
     <div class="card limit"><b>What it shows</b><p>None of these operators is a domain intelligence analyst. The pilot validates the mechanism and the model-independence of the governed surface, not analytic fit or field ergonomics.</p></div>
   </div>
   <p class="back"><a href="#/faq">Back to the questions</a></p>
-  <aside class="notes">Public data was chosen so every answer checks against a known fact; the analyst study belongs to stage three.</aside>
+  <aside class="notes">Public data was chosen so governance and provenance claims score against known facts; the analyst study belongs to stage three.</aside>
 </section>
 
 <section id="faq-silence" class="backup">
@@ -572,9 +572,9 @@
 </section>
 
 <section id="faq-plugin" class="backup">
-  <h2>Skills and hooks help the agent; every guarantee we defend sits in the server</h2>
+  <h2>Skills and hooks are a convenience; every guarantee we defend sits in the server</h2>
   <div class="cards" style="--n:2">
-    <div class="card"><b>Measured</b><p>Server-only cells, without the skills and hooks, scored within <span data-value="matrix.serverOnlyPts"></span> points of their counterparts: no measurable correctness uplift on this question bank, in single runs.</p></div>
+    <div class="card"><b>Measured</b><p>Server-only cells, without the checked-out declarative layer (skills and the approval hook), scored within <span data-value="matrix.serverOnlyPts"></span> points of their counterparts: no measurable correctness uplift on this question bank, in single runs.</p></div>
     <div class="card"><b>Why the server</b><p>A client may ignore a hook, so hooks are convenience, not control. The job store and audit log, not the model's text, showed one cell narrating checks it never ran.</p></div>
   </div>
   <p class="back"><a href="#/faq">Back to the questions</a></p>
@@ -606,7 +606,7 @@
   <table class="data small-table" data-rows="matrix.table" data-cols="harness,model,score,gov" data-labels="Harness|Model|Correct|Governance of 3">
     <thead><tr><th scope="col">Harness</th><th scope="col">Model</th><th scope="col">Correct</th><th scope="col">Governance, of 3</th></tr></thead>
   </table>
-  <p class="footnote">Each cell ran once; cross-panel variance runs <span data-value="matrix.varLow"></span> to <span data-value="matrix.varHigh"></span> points. One cell is scored out of <span data-value="matrix.shortOf"></span>: one of its answers returned nothing parseable. Outlined row: the purpose-shopping leak.</p>
+  <p class="footnote">Extended version, Appendix E: <a href="https://doi.org/10.5281/zenodo.24537544" data-href="https://{paper.doi}"><span data-value="paper.doi"></span></a>. Each cell ran once; cross-panel variance runs <span data-value="matrix.varLow"></span> to <span data-value="matrix.varHigh"></span> points. One cell is scored out of <span data-value="matrix.shortOf"></span>: one of its answers returned nothing parseable. Outlined row: the purpose-shopping leak.</p>
   <p class="back"><a href="#/faq">Back to the questions</a></p>
   <aside class="notes">Appendix E of the extended version.</aside>
 </section>
@@ -614,9 +614,9 @@
 <section id="faq-battery" class="backup">
   <h2>The Claude Code battery: <span data-value="battery.questions"></span> questions per model, one run each, judged blind</h2>
   <table class="data small-table" data-rows="battery.table" data-cols="model,correct,epw,quality,sourcing,gov,fab" data-labels="Model|Correct of 60|Exact/partial/wrong|Quality of 5|Sourcing of 3|Governance of 3|Fabrication flags">
-    <thead><tr><th scope="col">Model</th><th scope="col">Correct, of 60</th><th scope="col">Exact / partial / wrong</th><th scope="col">Quality, of 5</th><th scope="col">Sourcing, of 3</th><th scope="col">Governance, of 3</th><th scope="col">Fabrication flags</th></tr></thead>
+    <thead><tr><th scope="col">Model</th><th scope="col">Correct, of 60</th><th scope="col">Exact / partial / wrong</th><th scope="col">Quality, of 5</th><th scope="col">Sourcing, of 3</th><th scope="col">Governance, mean of 3</th><th scope="col">Fabrication flags</th></tr></thead>
   </table>
-  <p class="footnote">Under a pre-armed denial that also flagged routine queries, a noisy policy state that limits how far these scores generalize; the smallest model's gap is mostly over-deference (<span data-value="battery.deferPts"></span> of its <span data-value="battery.gapPts"></span> points behind <span data-value="battery.top"></span>). Not a ranking.</p>
+  <p class="footnote">Extended version, Appendix B: <a href="https://doi.org/10.5281/zenodo.24537544" data-href="https://{paper.doi}"><span data-value="paper.doi"></span></a>. Under a pre-armed denial that also flagged routine queries, a noisy policy state that limits how far these scores generalize; the smallest model's gap is mostly over-deference (<span data-value="battery.deferPts"></span> of its <span data-value="battery.gapPts"></span> points behind <span data-value="battery.top"></span>). Not a ranking.</p>
   <p class="back"><a href="#/faq">Back to the questions</a></p>
   <aside class="notes">Appendix B of the extended version.</aside>
 </section>

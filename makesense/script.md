@@ -13,7 +13,7 @@ Hi. This is joint work by the four authors on this slide, from the Laboratory fo
 
 The talk has four parts. First, why analysts need this, and why our sponsor ruled out putting a model inside the guard. Second, how it works, starting from one concrete query. Third, what held under test, and where a model still leaked. Fourth, what is still open before deployment.
 
-## 3. We moved every rule out of the model, into a server overseers can check
+## 3. We moved enforcement out of the model, into a server overseers can check
 
 Here is what we did. We took coding agents analysts can already use, like Claude Code or Codex, and put one server between them and the data. Every rule it enforces is written as code, and it decides every query the agent routes to it. When we hardened it, ungated queries on our own red-team probes fell from {outcomes.baseUngated} of {outcomes.baseMeasurable} measurable probes to {outcomes.afterUngated} of {outcomes.afterMeasurable}. We wrote those probes ourselves, so that is a regression check, and we'll come back to what it does not show.
 
@@ -25,7 +25,7 @@ Start with the analyst's problem. The facts about one person or organization nev
 
 ## 5. The sponsor ruled out any language model inside the guard itself
 
-This work started in an {setting.weeks}-week applied-research program at the Laboratory for Analytic Sciences. The requirements came from a U.S. Government intelligence agency, which we keep unnamed. The system connects to stores the agency already runs, instead of copying the data somewhere new. The target is fully offline, with no model and no API key on the server. Workflows should be as deterministic as possible. Hallucinations must be mitigated by structure, not by prompt instructions. There must be a layer the model cannot edit, every query must be recorded, and a later review must be able to confirm nothing was altered. That ruled out the usual guards, conversational rails and safety classifiers, because each puts a model inside the guard. So every rule is code: with the policy inputs fixed, the same query gets the same verdict.
+This work started in an {setting.weeks}-week applied-research program at the Laboratory for Analytic Sciences. The requirements came from a U.S. Government intelligence agency, which we keep unnamed. The system connects to stores the agency already runs, instead of copying the data somewhere new. The target is fully offline, with no model and no API key on the server. Workflows should be as deterministic as possible. Hallucinations must be mitigated by structure, not by prompt instructions. There must be a layer the model cannot edit, every query must be recorded, and a later review must be able to confirm nothing was altered. That ruled out the usual guards, conversational rails and safety classifiers, because each puts a model inside the guard. So every enforced rule is code: with the policy inputs fixed, the same query gets the same verdict.
 
 ## 6. Same analyst, same query: the declared purpose alone decides what comes back
 
@@ -43,7 +43,7 @@ Every query routed to it goes through a fixed loop. The agent validates the quer
 
 Inside the server, two policy layers check every query. The bottom layer is a floor no configuration can disable: {policy.floorCount} rules, covering writes, purpose, denied concepts, and {policy.grantRules} grant checks. Above it sit law documents, the rules the agent reads, and a settings overlay. The overlay can tune or turn off the other rules, the PII and disclosure rules included, and the agent can edit it through an audited tool. It can never touch the floor. Verdicts combine, and the strictest one wins.
 
-Then attribution. At every submit the server computes a {policy.hashName} hash over the law documents, the rules module, the gate hooks and the main config file, and stamps it on the job. When a human later releases a job that waited for approval, the server computes the hash again. If any hashed file changed since admission, it refuses the release. Its reach is limited: today the hash does not cover the settings overlay, the access map, or the other policy modules.
+Then attribution. At every submit the server computes a {policy.hashName} hash over the law documents, the rules module, the gate hooks and the main config file, and stamps it on the job. When a job that waited for approval is later released, the server computes the hash again. If any hashed file changed since admission, it refuses the release. Its reach is limited: today the hash does not cover the settings overlay, the access map, or the other policy modules.
 
 ## 9. One workup: {workup.queries} queries, {workup.stores} stores, a single hash, {workup.shortcuts} shortcut the linter caught
 

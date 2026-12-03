@@ -12,12 +12,16 @@ Branch makesense-iaai27. New talk `makesense/` (15 min + 5 Q&A assumed; AAAI-27 
 
 ## Review
 - ✅ Round 1 (/code-review medium + Opus claims auditor + Opus elenchus reader): fixed in d3a9dee.
-- ✅ Round 2: fixes in cc534be + 0433a4f (check ids with tripping edits, \w+ number words, script headings carry the titles' numbers, linter wording).
-- 📋 Round 3: fresh /code-review medium + independent Opus claims reader on the whole deck vs the paper.
+- ✅ Round 2: fixes in cc534be + 0433a4f.
+- ✅ Round 3 (code-review medium: 10, Opus claims reader: 1 Should-fix "every rule" + minors): fixed in 660fbf1, 612766b.
+- ✅ Round 4 (code-review medium + Opus verifier): no Blocking/Should-fix; minors fixed in 60e0c32 and the next commit.
+- 📋 Final verify pass: fresh Opus reader on the post-round-4 commits.
 
 ## Deferred-findings ledger
-- wrong-altitude: bound_paths/prune now exists in three talks' figures.py; a shared scripts/ helper is future work (no issue yet).
+- wrong-altitude: bound_paths/prune is in three talks' figures.py; a shared scripts/ helper is future work (no issue yet). Same for the path walk in figs.js get / tests _resolves.
 - public-release-before-sponsor-review: every claim comes from the public, LAS-cleared paper; LAS slide review is AJ's step before Montreal (needs-you).
+- Paper is final (camera-ready accepted 12-01), so these latent checks are not added: slide 6 lane marks and slide 14 "we are here" by position; slide 13 "None holds" typed over postures.*.hostile; backup headers' typed denominators; [spread] compares raw counts as the caption does; a decimal ending in 0 stays a string; "the two added probes" typed; unhyphenated "twenty four" would read 4.
+- Local `make check` without scads-makesense stops at figures (CI skips): same design as federated-agents' SPHRAGIS.
 - Not a finding: "Elasticsearch" on slide 7 comes from the paper's Figure 1 (figures/figure1.tex).
 
 ## Next

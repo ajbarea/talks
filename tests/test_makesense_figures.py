@@ -210,6 +210,10 @@ EDITS = {
     "table3-share": (B, r"Red team: baseline & 6/8 ungated", r"Red team: baseline & 5/8 ungated"),
     "incidental": (B, r"Red team: baseline & 6/8 ungated (75\%)", r"Red team: baseline & 5/8 ungated (63\%)"),
     "redteam-rate": (A, r"validate layer) & 75\%", r"validate layer) & 74\%"),
+    # A check with several parts gets one edit per part, keyed [id]:part.
+    "table3-share:killed": (B, r"450/541 mutants killed (83\%)", r"450/541 mutants killed (84\%)"),
+    "table3-share:after": (B, r"0/10 ungated (0\%)", r"0/10 ungated (1\%)"),
+    "battery-range:of": (B, "correctness ranged from 46 to 57 of 60", "correctness ranged from 46 to 57 of 58"),
     "redteam-count": (A, r"Executed ungated (leak) & 6", r"Executed ungated (leak) & 5"),
     "battery-rows": (
         B,
@@ -230,7 +234,8 @@ def test_every_check_has_an_edit_that_trips_it() -> None:
     """A check with no case here is a check nothing proves can fail."""
     source = (DECK / "figures.py").read_text(encoding="utf-8")
     ids = set(re.findall(r'f?"\[([a-z0-9-]+)\] ', source))
-    assert ids == set(EDITS) | {"unshown"}, ids ^ (set(EDITS) | {"unshown"})
+    cased = {key.split(":")[0] for key in EDITS} | {"unshown"}
+    assert ids == cased, ids ^ cased
 
 
 @pytest.mark.parametrize("check_id", sorted(EDITS))
@@ -243,7 +248,7 @@ def test_an_edit_the_slides_would_misreport_trips_its_check(tmp_path, check_id) 
     assert text.count(old) == 1, old
     target.write_text(text.replace(old, new), encoding="utf-8")
     figures.PAPER, figures.HERE = paper, deck
-    with pytest.raises(figures.Missing, match=re.escape(f"[{check_id}] ")):
+    with pytest.raises(figures.Missing, match=re.escape(f"[{check_id.split(':')[0]}] ")):
         figures.build()
 
 
@@ -279,3 +284,26 @@ def test_a_table_mark_column_is_bound_and_ships() -> None:
     assert 'data-mark="shopped"' in html
     assert "matrix.table.*.shopped" in figures.bound_paths()
     assert all(isinstance(row["shopped"], bool) for row in _data()["matrix"]["table"])
+
+
+def test_a_number_pattern_never_reads_the_tail_of_a_longer_numeral() -> None:
+    figures = _figures()
+    for line in ("ran 1,012 governed queries", "ran 0.12 governed queries"):
+        with pytest.raises(figures.Missing, match="0 lines match"):
+            _paper(figures, [line]).read("appendices.tex", r"<num> governed queries", "q")
+
+
+def test_bound_paths_binds_a_tables_declared_columns_only(tmp_path) -> None:
+    figures = _figures()
+    figures.HERE = tmp_path
+    page = tmp_path / "index.html"
+    page.write_text(
+        '<table data-rows="t" data-cols="a,b" data-mark="m"></table><ul data-cells10="u"></ul>'
+        '<table data-rows="u" data-cols="c"></table>',
+        encoding="utf-8",
+    )
+    refs = figures.bound_paths()
+    assert {"t.*.a", "t.*.b", "t.*.m", "u", "u.*.c"} <= refs and "t" not in refs
+    page.write_text('<table data-rows="t"></table>', encoding="utf-8")
+    with pytest.raises(figures.Missing, match="no data-cols"):
+        figures.bound_paths()

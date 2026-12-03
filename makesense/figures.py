@@ -49,8 +49,8 @@ ROW_SPLIT = re.compile(r"(?<!\\)&")
 ROW_END = re.compile(r"\\\\(\[[^\]]*\])?\s*(\\(hline|midrule|bottomrule))?\s*$")
 DAGGER = r"$^{\dagger}$"
 # What <num> in a read pattern stands for: a whole numeral or number word, hyphenated ones included,
-# never the tail of a longer word ("four" out of "twenty-four").
-NUM = r"(?<![\w-])([A-Za-z]+(?:-[A-Za-z]+)*|\d+)(?![\w-])"
+# never the tail of a longer one ("four" out of "twenty-four", "12" out of "1,012" or "0.12").
+NUM = r"(?<![\w.,-])([A-Za-z]+(?:-[A-Za-z]+)*|\d+)(?![\w-]|[.,]\d)"
 
 
 class Missing(SystemExit):

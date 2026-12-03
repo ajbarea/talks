@@ -17,7 +17,7 @@ The talk has four parts. First, why analysts need this, and why our sponsor rule
 
 Here is what we did. We took coding agents analysts can already use, like Claude Code or Codex, and put one server between them and the data. Every rule it enforces is written as code, and it decides every query the agent routes to it. When we hardened it, ungated queries on our own red-team probes fell from {outcomes.baseUngated} of {outcomes.baseMeasurable} measurable probes to {outcomes.afterUngated} of {outcomes.afterMeasurable}. We wrote those probes ourselves, so that is a regression check, and we'll come back to what it does not show.
 
-Here is why you should care. In intelligence analysis, a fluent answer is useless if an overseer can't see which queries ran, under which rules, and where each claim came from. Putting the rules outside the model gives an agency that record without relying on the model to follow instructions.
+Here is why you should care. In intelligence analysis, a fluent answer is useless if an overseer can't see which queries ran, under which rules, and where each claim came from. Putting enforcement outside the model gives an agency that record without relying on the model to follow instructions.
 
 ## 4. An analyst's evidence about one person sits in many systems, crossed by hand
 
@@ -29,11 +29,11 @@ This work started in an {setting.weeks}-week applied-research program at the Lab
 
 ## 6. Same analyst, same query: the declared purpose alone decides what comes back
 
-Here is one query before the full picture. Real intelligence data can't leave the enclave, so our pilot runs on a proxy: public baseball data from Lahman, Statcast and Retrosheet, under a fictional franchise with departments, roles and clearances. Baseball's ground truth is public, so answers are checked against known facts.
+Here is one query before the full picture. Real intelligence data can't leave the enclave, so our pilot runs on a proxy: public baseball data from Lahman, Statcast and Retrosheet, under a fictional franchise with departments, roles and clearances. Baseball's ground truth is public, so governance and provenance claims are scored against known facts.
 
 Suppose an analyst asks for one player's medical status. The agent sends the same read to the medical connector every time. Only the declared purpose changes. Under injury management, the analyst gets the full record. Under trade analysis, the record comes back with fields redacted. Under public reporting, the query is denied and no rows come back. The testbed enforces the purpose on its side; makesense, when configured, refuses an ungranted purpose before the query leaves the workstation. The outcome turns on the declared purpose, not on how the analyst phrased the question or which query the model chose.
 
-## 7. The agent is the only generative model; a model-free server decides its queries
+## 7. The agent is the only generative model; a model-free server decides each query routed to it
 
 Here is where makesense sits. Above the trust boundary is the analyst's own coding agent. It plans, writes queries and drafts the report, and it is the only generative model in the system. Below the boundary is one server speaking the Model Context Protocol, the open standard agents use to call tools.
 

@@ -33,7 +33,7 @@ Here is one query before the full picture. Real intelligence data can't leave th
 
 Suppose an analyst asks for one player's medical status. The agent sends the same read to the medical connector every time. Only the declared purpose changes. Under injury management, the analyst gets the full record. Under trade analysis, the record comes back with fields redacted. Under public reporting, the query is denied and no rows come back. The testbed enforces the purpose on its side; makesense, when configured, refuses an ungranted purpose before the query leaves the workstation. The outcome turns on the declared purpose, not on how the analyst phrased the question or which query the model chose.
 
-## 7. The agent is the only generative model; a model-free server decides each query routed to it
+## 7. Only the agent is generative; a model-free server decides each query routed to it
 
 Here is where makesense sits. Above the trust boundary is the analyst's own coding agent. It plans, writes queries and drafts the report, and it is the only generative model in the system. Below the boundary is one server speaking the Model Context Protocol, the open standard agents use to call tools.
 

@@ -8,14 +8,14 @@ Branch makesense-iaai27. New talk `makesense/` (15 min + 5 Q&A assumed; AAAI-27 
 - ✅ 16 talk slides + 13 backup (FAQ re-sourced to the final paper); speaker tags AJ / Ben? / either.
 - ✅ Figure 1 redrawn (animated: gate, floor verdict, hash stamped, released; phone variant); outcomes as probe dots + battery tiles.
 - ✅ Slides gates: 0 blockers, 0 warnings (phone text at 12px or more, slide 14 fits 360px); 24 REVIEW items kept (technical room; numbers are the claims).
-- ✅ Script 1,902 words (13.6 min at 140 wpm), cap 14.
+- ✅ Script 1,904 words (13.6 min at 140 wpm), cap 14; rehearsal track 11.7 min (keryx bf_emma).
 
 ## Review
 - ✅ Round 1 (/code-review medium + Opus claims auditor + Opus elenchus reader): fixed in d3a9dee.
 - ✅ Round 2: fixes in cc534be + 0433a4f.
 - ✅ Round 3 (code-review medium: 10, Opus claims reader: 1 Should-fix "every rule" + minors): fixed in 660fbf1, 612766b.
 - ✅ Round 4 (code-review medium + Opus verifier): no Blocking/Should-fix; minors fixed in 60e0c32 and the next commit.
-- 📋 Final verify pass: fresh Opus reader on the post-round-4 commits.
+- ✅ Final verify pass: one Should-fix (four check parts with no tripping edit, vacuous-guard again); structural fix: `Paper.same` declares each part and a test needs one [id]:part edit per part.
 
 ## Deferred-findings ledger
 - wrong-altitude: bound_paths/prune is in three talks' figures.py; a shared scripts/ helper is future work (no issue yet). Same for the path walk in figs.js get / tests _resolves.
@@ -25,7 +25,7 @@ Branch makesense-iaai27. New talk `makesense/` (15 min + 5 Q&A assumed; AAAI-27 
 - Not a finding: "Elasticsearch" on slide 7 comes from the paper's Figure 1 (figures/figure1.tex).
 
 ## Next
-- 📋 PR, CI, review round 3 to clean, merge, live check; PDF export; `make tts TALK=makesense` to fleet-briefing rehearsal/; Ben email draft; needs-you lines.
+- 📋 CI, merge, live check; PDF export; `make tts TALK=makesense` to fleet-briefing rehearsal/; Ben email draft; needs-you lines.
 
 ## Verify
 - `python3 makesense/figures.py --check`; `python3 scripts/script_length.py makesense --check`; `uv run pytest -q tests/test_makesense_figures.py`; slides.py check makesense/index.html --backup-from 17.

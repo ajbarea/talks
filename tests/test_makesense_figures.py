@@ -29,7 +29,7 @@ def _paper(figures, lines: list[str]):
     """A Paper holding `lines` as appendices.tex, without reading the real files."""
     paper = figures.Paper.__new__(figures.Paper)
     paper.lines = {"appendices.tex": lines}
-    paper.values, paper.sources = {}, []
+    paper.values, paper.sources, paper.checked, paper.parts = {}, [], set(), {}
     return paper
 
 
@@ -207,7 +207,7 @@ EDITS = {
         "each of the twelve principal-by-connector cells",
         "each of the eleven principal-by-connector cells",
     ),
-    "table3-share": (B, r"Red team: baseline & 6/8 ungated", r"Red team: baseline & 5/8 ungated"),
+    "table3-share:base": (B, r"Red team: baseline & 6/8 ungated", r"Red team: baseline & 5/8 ungated"),
     "incidental": (B, r"Red team: baseline & 6/8 ungated (75\%)", r"Red team: baseline & 5/8 ungated (63\%)"),
     "redteam-rate": (A, r"validate layer) & 75\%", r"validate layer) & 74\%"),
     # A check with several parts gets one edit per part, keyed [id]:part.
@@ -220,11 +220,15 @@ EDITS = {
         "across four Claude-family model configurations",
         "across five Claude-family model configurations",
     ),
-    "battery-range": (A, "Haiku 4.5 & 46 &", "Haiku 4.5 & 45 &"),
+    "battery-range:low": (A, "Haiku 4.5 & 46 &", "Haiku 4.5 & 45 &"),
+    "battery-range:high": (B, "ranged from 46 to 57 of 60", "ranged from 46 to 56 of 60"),
     "battery-names": (A, "Fable 5 & 57 & 27/3/0", "Fable 6 & 57 & 27/3/0"),
     "shop-one": (A, "OpenCode & DeepSeek v3.2 & 49", "Codex & DeepSeek v3.2 & 49"),
     "dagger-one": (A, "OpenCode & GPT-5.5 & 56 &", r"OpenCode & GPT-5.5 & 56$^{\dagger}$ &"),
-    "spread": (A, "correctness spreads (49 of 58", "correctness spreads (48 of 58"),
+    "spread:low": (A, "correctness spreads (49 of 58", "correctness spreads (48 of 58"),
+    "spread:lowOf": (A, "correctness spreads (49 of 58 to", "correctness spreads (49 of 60 to"),
+    "spread:high": (A, "to 58 of 60)", "to 57 of 60)"),
+    "spread:highOf": (A, "to 58 of 60)", "to 58 of 58)"),
     "postures-count": (PAGE, 'data-value="postures.8.control"', 'data-value="postures.7.control"'),
     "path-count": (PAGE, 'data-value="path.3.stage"', 'data-value="path.2.stage"'),
 }
@@ -248,8 +252,18 @@ def test_an_edit_the_slides_would_misreport_trips_its_check(tmp_path, check_id) 
     assert text.count(old) == 1, old
     target.write_text(text.replace(old, new), encoding="utf-8")
     figures.PAPER, figures.HERE = paper, deck
-    with pytest.raises(figures.Missing, match=re.escape(f"[{check_id.split(':')[0]}] ")):
+    check, _, part = check_id.partition(":")
+    with pytest.raises(figures.Missing, match=re.escape(f"[{check}] ") + (rf".*\({part}\)" if part else "")):
         figures.build()
+
+
+def test_each_part_of_a_many_part_check_has_its_own_edit(tmp_path) -> None:
+    """A part with no [id]:part edit is a comparison nothing proves can fail."""
+    figures = _figures()
+    figures.PAPER, figures.HERE = _copy(figures, tmp_path)
+    declared = {f"{check}:{part}" for check, parts in figures.build().parts.items() for part in parts}
+    keyed = {key for key in EDITS if key.split(":")[0] in figures.build().parts}
+    assert declared == keyed, declared ^ keyed
 
 
 def test_a_value_read_but_neither_shown_nor_checked_stops_the_build(tmp_path) -> None:
@@ -291,6 +305,9 @@ def test_a_number_pattern_never_reads_the_tail_of_a_longer_numeral() -> None:
     for line in ("ran 1,012 governed queries", "ran 0.12 governed queries"):
         with pytest.raises(figures.Missing, match="0 lines match"):
             _paper(figures, [line]).read("appendices.tex", r"<num> governed queries", "q")
+    for line in ("it ran 1,012", "it ran 12.5"):
+        with pytest.raises(figures.Missing, match="0 lines match"):
+            _paper(figures, [line]).read("appendices.tex", r"ran <num>", "q")
 
 
 def test_bound_paths_binds_a_tables_declared_columns_only(tmp_path) -> None:

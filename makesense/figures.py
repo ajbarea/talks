@@ -100,6 +100,7 @@ class Paper:
         self.values: dict = {}
         self.sources: list[tuple[str, str, str]] = []
         self.checked: set[str] = set()
+        self.parts: dict[str, tuple[str, ...]] = {}
 
     def check(self, ok: bool, message: str, *paths: str) -> None:
         """Stop unless `ok`; record `paths` (or their subtrees) as values a check reads.
@@ -112,6 +113,13 @@ class Paper:
         if not ok:
             raise Missing(message)
         self.checked.update(paths)
+
+    def same(self, message: str, pairs: dict[str, tuple], *paths: str) -> None:
+        """`check` that each named part's two values are equal. The parts are recorded, and
+        tests/test_makesense_figures.py needs one [id]:part edit per part, so no part goes untested."""
+        self.parts[message[1 : message.index("]")]] = tuple(pairs)
+        wrong = [name for name, (got, want) in pairs.items() if got != want]
+        self.check(not wrong, f"{message} ({', '.join(wrong)})", *paths)
 
     def one(self, name: str, pattern: str) -> tuple[re.Match, int]:
         """The single line of `name` that `pattern` matches, and its line number; <num> is NUM."""
@@ -350,12 +358,14 @@ def build() -> Paper:
         "outcomes.killedPct",
     )
     o = p.values["outcomes"]
-    for got, want in (
-        (o["basePct"], pct(o["baseUngated"], o["baseMeasurable"])),
-        (o["killedPct"], pct(o["killed"], o["mutants"])),
-        (o["afterPct"], pct(o["afterUngated"], o["afterMeasurable"])),
-    ):
-        p.check(got == want, f"[table3-share] a Table 3 share does not match its counts: {got} vs {want}")
+    p.same(
+        "[table3-share] a Table 3 share does not match its counts",
+        {
+            "base": (o["basePct"], pct(o["baseUngated"], o["baseMeasurable"])),
+            "killed": (o["killedPct"], pct(o["killed"], o["mutants"])),
+            "after": (o["afterPct"], pct(o["afterUngated"], o["afterMeasurable"])),
+        },
+    )
 
     # The red-team detail.
     p.read(B, r"run against (salary) disclosure", "redteam.attribute", raw=True)
@@ -444,9 +454,13 @@ def build() -> Paper:
         for key, cell in zip(("model", "correct", "epw", "quality", "sourcing", "gov", "fab"), cells, strict=True):
             p.put(f"battery.table.{k}.{key}", number(cell) if key in ("correct", "fab") else cell, f"{A}:{line}")
     scores = [number(c[1]) for c, _, _ in battery]
-    p.check(
-        (bv["correctLow"], bv["correctHigh"], bv["correctOf"]) == (min(scores), max(scores), 2 * bv["questions"]),
+    p.same(
         "[battery-range] the battery's correctness range in the text does not match tab:battery",
+        {
+            "low": (bv["correctLow"], min(scores)),
+            "high": (bv["correctHigh"], max(scores)),
+            "of": (bv["correctOf"], 2 * bv["questions"]),
+        },
         "battery.correctLow",
         "battery.correctHigh",
         "battery.correctOf",
@@ -512,10 +526,14 @@ def build() -> Paper:
     p.check(sum(d for _, d, _ in cells) == 1, f"[dagger-one] {A}: tab:xharness should dagger exactly one cell")
     lowest = min(mv["table"].values(), key=lambda c: c["correct"])
     highest = max(mv["table"].values(), key=lambda c: c["correct"])
-    p.check(
-        (mv["low"], mv["lowOf"], mv["high"], mv["highOf"])
-        == (lowest["correct"], lowest["outOf"], highest["correct"], highest["outOf"]),
+    p.same(
         "[spread] the matrix correctness spread in the caption does not match tab:xharness",
+        {
+            "low": (mv["low"], lowest["correct"]),
+            "lowOf": (mv["lowOf"], lowest["outOf"]),
+            "high": (mv["high"], highest["correct"]),
+            "highOf": (mv["highOf"], highest["outOf"]),
+        },
         "matrix.table",
     )
 

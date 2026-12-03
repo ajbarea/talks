@@ -176,7 +176,7 @@
 <section data-chapter="2 · How it works">
   <p class="speaker s-aj">Speaker: AJ</p>
   <span class="kicker">2 · How it works</span>
-  <h2>The agent is the only generative model; a model-free server decides each query routed to it</h2>
+  <h2>Only the agent is generative; a model-free server decides each query routed to it</h2>
   <figure class="arch-fig">
     <svg data-only="desktop" viewBox="0 0 1220 470" role="img" data-aria="Architecture. Left, above a dashed trust boundary: the analyst's coding agent, such as {harnesses.0}, {harnesses.1}, {harnesses.2} or {harnesses.3}, the only generative model. Middle: the makesense server, with no language model. A query passes the validate and submit gate, then the policy layers, whose strictest verdict wins, then is stamped with a {policy.hashName} governance hash, then goes through read-only connectors to the self-hosted stores; evidence rows come back to the agent. Read-only checks and a need-to-know access map sit inside the server. The server writes three records: a tamper-evident audit log, a report linter that flags findings whose numbers or names appear in no retrieved row and blocks them in strict mode, and a handoff bundle with checksums.">
       <defs>

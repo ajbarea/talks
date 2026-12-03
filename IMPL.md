@@ -16,6 +16,7 @@ Branch makesense-iaai27. New talk `makesense/` (15 min + 5 Q&A assumed; AAAI-27 
 - ✅ Round 3 (code-review medium: 10, Opus claims reader: 1 Should-fix "every rule" + minors): fixed in 660fbf1, 612766b.
 - ✅ Round 4 (code-review medium + Opus verifier): no Blocking/Should-fix; minors fixed in 60e0c32 and the next commit.
 - ✅ Final verify pass: one Should-fix (four check parts with no tripping edit, vacuous-guard again); structural fix: `Paper.same` declares each part and a test needs one [id]:part edit per part.
+- ✅ Verify of aa0362b: coverage test passed with no parts recorded; now asserts the three many-part checks are declared (mutation: dropping part recording goes red). Loop closed at the round ceiling.
 
 ## Deferred-findings ledger
 - wrong-altitude: bound_paths/prune is in three talks' figures.py; a shared scripts/ helper is future work (no issue yet). Same for the path walk in figs.js get / tests _resolves.

@@ -261,8 +261,10 @@ def test_each_part_of_a_many_part_check_has_its_own_edit(tmp_path) -> None:
     """A part with no [id]:part edit is a comparison nothing proves can fail."""
     figures = _figures()
     figures.PAPER, figures.HERE = _copy(figures, tmp_path)
-    declared = {f"{check}:{part}" for check, parts in figures.build().parts.items() for part in parts}
-    keyed = {key for key in EDITS if key.split(":")[0] in figures.build().parts}
+    parts = figures.build().parts
+    assert {"table3-share", "battery-range", "spread"} <= set(parts), parts
+    declared = {f"{check}:{part}" for check, names in parts.items() for part in names}
+    keyed = {key for key in EDITS if key.split(":")[0] in parts}
     assert declared == keyed, declared ^ keyed
 
 

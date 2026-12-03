@@ -34,6 +34,7 @@ CAP_MINUTES = {
     "checking-the-checker": 7,
     "federated-agents-step-one": 10,
     "qfl-privacy": 10,  # read aloud; the lab demo adds about 2 minutes in a 13-14 minute slot
+    "makesense": 14,  # IAAI-27 oral; slot assumed 15 + 5 minutes (makesense/README.md)
 }
 # Tags that end a word even with no space around them; inline ones such as <b> do not.
 BREAKS = {"br", "p", "li", "ul", "ol", "div", "section", "aside", "td", "tr"}

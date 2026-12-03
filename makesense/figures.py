@@ -1,0 +1,539 @@
+#!/usr/bin/env python3
+"""Every number and table cell on the makesense IAAI-27 slides, read from the paper's source.
+
+Reads `barea.tex` and `appendices.tex` (the IAAI-27 camera-ready and its extended version's
+appendices) from a scads-makesense checkout and writes `data/readings.js`, the values the slides
+and `script.md` bind to, and `data/SOURCES.md`, which names the file and line of every value.
+Each value is matched by a pattern that must hit exactly one line of its file, so a sentence the
+paper changes or drops stops the build instead of leaving a stale slide. Words the paper spells
+out ("twelve") become numerals here, and counts the paper implies (six floor rules: three named
+and three grant rules) are computed, never typed.
+
+    python figures.py            # write data/readings.js and data/SOURCES.md
+    python figures.py --check    # are they current?
+
+MAKESENSE points at a scads-makesense checkout; the default is a sibling of this repository. That
+repository is private, so CI has no checkout: there `--check` says so and passes, and the check
+runs on a machine that has the paper.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import pathlib
+import re
+import sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+# A sibling of this checkout, or of the main checkout when this one is a worktree under .claude/worktrees/.
+_SIBLINGS = [HERE.parents[n] / "scads-makesense" for n in (1, 4) if len(HERE.parents) > n]
+MAKESENSE = pathlib.Path(os.environ.get("MAKESENSE") or next((s for s in _SIBLINGS if s.is_dir()), _SIBLINGS[0]))
+PAPER = MAKESENSE / "makesense" / "manuscripts" / "iaai-2027"
+READINGS = HERE / "data" / "readings.js"
+SOURCES = HERE / "data" / "SOURCES.md"
+
+WORDS = {
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8,
+    "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fifteen": 15,
+    "twenty": 20, "thirty": 30,
+}  # fmt: skip
+MONTHS = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+]  # fmt: skip
+
+
+class Missing(SystemExit):
+    pass
+
+
+def number(text: str) -> int | float | str:
+    """A numeral or a spelled-out number as a number; anything else unchanged."""
+    word = text.strip().lower()
+    if word in WORDS:
+        return WORDS[word]
+    if re.fullmatch(r"\d+", word):
+        return int(word)
+    if re.fullmatch(r"\d+\.\d+", word):
+        return float(word) if not word.endswith("0") else text.strip()
+    return text.strip()
+
+
+def plain(tex: str) -> str:
+    """LaTeX table or sentence text as it reads on a slide."""
+    out = re.sub(r"\\texttt\{([^}]*)\}", r"\1", tex)
+    out = re.sub(r"\\emph\{([^}]*)\}", r"\1", out)
+    out = re.sub(r"\$\^\{\\dagger\}\$", "", out)
+    out = out.replace("\\_", "_").replace("\\%", "%").replace("``", "\u201c").replace("''", "\u201d")
+    out = out.replace("--", "\u2013").replace("~", " ")
+    return re.sub(r"\s+", " ", out).strip()
+
+
+class Paper:
+    def __init__(self) -> None:
+        self.lines: dict[str, list[str]] = {}
+        for name in ("barea.tex", "appendices.tex"):
+            path = PAPER / name
+            if not path.is_file():
+                raise Missing(f"missing {path}; the deck's numbers come from scads-makesense")
+            self.lines[name] = path.read_text(encoding="utf-8").splitlines()
+        self.values: dict = {}
+        self.sources: list[tuple[str, str, str]] = []
+
+    def one(self, name: str, pattern: str) -> tuple[re.Match, int]:
+        """The single line of `name` that `pattern` matches, and its line number."""
+        hits = [(m, i) for i, line in enumerate(self.lines[name], 1) if (m := re.search(pattern, line))]
+        if len(hits) != 1:
+            raise Missing(f"{name}: {len(hits)} lines match {pattern!r}; expected exactly one")
+        return hits[0]
+
+    def put(self, path: str, value, where: str) -> None:
+        node = self.values
+        *parents, leaf = path.split(".")
+        for key in parents:
+            node = node.setdefault(key, {})
+        if leaf in node:
+            raise Missing(f"{path} set twice")
+        node[leaf] = value
+        self.sources.append((path, json.dumps(value, ensure_ascii=False), where))
+
+    def read(self, name: str, pattern: str, *paths: str, raw: bool = False) -> None:
+        """Bind each group of the one matching line to a path, in order."""
+        match, line = self.one(name, pattern)
+        if len(match.groups()) != len(paths):
+            raise Missing(f"{pattern!r} has {len(match.groups())} groups for {len(paths)} paths")
+        for path, text in zip(paths, match.groups(), strict=True):
+            self.put(path, plain(text) if raw else number(plain(text)), f"{name}:{line}")
+
+    def rows(self, name: str, first: int, last: int, cells: int) -> list[tuple[list[str], int]]:
+        """Table rows between two line numbers found by pattern, each split into its cells."""
+        out = []
+        for i in range(first, last + 1):
+            text = self.lines[name][i - 1].strip()
+            if not text.endswith("\\\\") or text.startswith("\\multicolumn"):
+                continue
+            parts = [plain(p) for p in text[:-2].split("&")]
+            if len(parts) != cells:
+                raise Missing(f"{name}:{i}: {len(parts)} cells, expected {cells}")
+            out.append((parts, i))
+        return out
+
+    def span(self, name: str, start: str, end: str) -> tuple[int, int]:
+        return self.one(name, start)[1], self.one(name, end)[1]
+
+
+def us_date(text: str) -> str:
+    day, month, year = text.split()
+    if month not in MONTHS:
+        raise Missing(f"not a date: {text!r}")
+    return f"{month} {int(day)}, {year}"
+
+
+def build() -> Paper:
+    p = Paper()
+    B, A = "barea.tex", "appendices.tex"
+
+    # The paper and its people.
+    p.read(B, r"\\title\{(makesense): ([^\\]+)\\ifdefined", "paper.name", "paper.title", raw=True)
+    p.read(B, r"\\link\{Extended version\}\{https://(doi\.org/[^}]+)\}", "paper.doi", raw=True)
+    authors = [
+        (m.group(1), i)
+        for i, line in enumerate(p.lines[B], 1)
+        if (m := re.match(r"\s+([A-Z][^\\]+?)\\textsuperscript", line))
+    ]
+    if len(authors) != 4:
+        raise Missing(f"{B}: {len(authors)} author lines, expected four")
+    for k, (name, line) in enumerate(authors):
+        p.put(f"paper.authors.{k}", name.strip(), f"{B}:{line}")
+    p.read(
+        B,
+        r"\{\\rm 1\}(Laboratory for Analytic Sciences), (North Carolina State University)",
+        "paper.las",
+        "paper.ncsu",
+        raw=True,
+    )
+    p.read(B, r"\{\\rm 2\}(Rochester Institute of Technology)", "paper.rit", raw=True)
+    p.read(B, r"(ajb6289@rit\.edu)", "paper.email", raw=True)
+    p.read(
+        B,
+        r"We thank (Stephen Shauger) and (Michael Green) of the Laboratory",
+        "paper.thanks.0",
+        "paper.thanks.1",
+        raw=True,
+    )
+
+    # The setting and the requirements.
+    p.read(B, r"originates in an (eight)-week", "setting.weeks")
+    p.read(
+        B,
+        r"The reference harness is (Claude Code) \\citep\{[^}]+\}; (Codex), (OpenCode), and "
+        r"(Antigravity) have run against the same server unchanged",
+        "harnesses.0",
+        "harnesses.1",
+        "harnesses.2",
+        "harnesses.3",
+        raw=True,
+    )
+    p.put("setting.harnessCount", len(p.values["harnesses"]), f"{B}:{p.one(B, r'The reference harness is')[1]}")
+    p.read(A, r"surveyed (six) working analysts", "survey.n")
+    p.read(A, r"touching between (four) and (twenty) distinct systems", "survey.systemsLow", "survey.systemsHigh")
+    p.read(A, r"estimated spending (\d+)--(\d+)\\% of a workup", "survey.navLow", "survey.navHigh")
+    p.read(A, r"with (three) of the six estimating (\d+)\\% or more", "survey.over", "survey.overPct")
+    p.read(A, r"(Three) facilitated think-aloud sessions", "survey.thinkAloud")
+
+    # The policy and the hash.
+    match, line = p.one(B, r"the (write), (purpose), (denied-concept), and (three) grant rules")
+    named = [plain(g) for g in match.groups()[:3]]
+    for k, rule in enumerate(named):
+        p.put(f"policy.floor.{k}", rule, f"{B}:{line}")
+    p.put("policy.grantRules", number(match.group(4)), f"{B}:{line}")
+    p.put("policy.floorCount", len(named) + number(match.group(4)), f"{B}:{line}")
+    p.read(
+        B,
+        r"into \\texttt\{(auto\\_ok)\}, \\texttt\{(needs\\_approval)\}, or \\texttt\{(deny)\}",
+        "policy.verdicts.0",
+        "policy.verdicts.1",
+        "policy.verdicts.2",
+        raw=True,
+    )
+    p.read(B, r"A (SHA-256) \\emph\{governance hash\}", "policy.hashName", raw=True)
+
+    # The worked case (Table 1).
+    first, last = p.span(B, r"Declared purpose & Gate & Analyst sees", r"\\label\{tab:worked\}")
+    worked = p.rows(B, first + 1, last, 3)
+    if len(worked) != 3:
+        raise Missing(f"{B}: tab:worked has {len(worked)} rows, expected three")
+    for k, (cells, line) in enumerate(worked):
+        for key, cell in zip(("purpose", "gate", "sees"), cells, strict=True):
+            p.put(f"worked.{k}.{key}", cell, f"{B}:{line}")
+    p.read(B, r"\\texttt\{(meteors\\_medical)\} connector", "worked.connector", raw=True)
+    p.read(B, r"through (nine) governed connectors", "worked.connectors")
+
+    # One workup, end to end.
+    p.read(
+        B,
+        r"(eight) governed queries resolved (one) player across the (three) stores",
+        "workup.queries",
+        "workup.players",
+        "workup.stores",
+    )
+    p.read(B, r"corroborated (two) load-bearing facts", "workup.facts")
+    p.read(B, r"the session's (one) sourcing shortcut", "workup.shortcuts")
+    p.read(
+        A,
+        r"\\texttt\{(\w+)\} in (Lahman), \\texttt\{(\w+)\} in (Statcast), \\texttt\{(\w+)\} in (Retrosheet)",
+        "workup.ids.0.id",
+        "workup.ids.0.store",
+        "workup.ids.1.id",
+        "workup.ids.1.store",
+        "workup.ids.2.id",
+        "workup.ids.2.store",
+        raw=True,
+    )
+    p.read(A, r"a (\d+)-home-run \d{4} season", "workup.hr")
+    p.read(
+        A,
+        r"a \d+-home-run (\d{4}) season agreeing between (Lahman) and (Statcast)",
+        "workup.season",
+        "workup.hrA",
+        "workup.hrB",
+        raw=True,
+    )
+    p.read(
+        A,
+        r"a (birth date) agreeing between (Lahman) and (Retrosheet)",
+        "workup.fact2",
+        "workup.bdA",
+        "workup.bdB",
+        raw=True,
+    )
+
+    # The shared-machine pilot.
+    p.read(B, r"for (one) week on the released bundle \((v[\d.]+)\)", "pilot.weeks", "pilot.bundle")
+    p.read(B, r"(four) named Unix logins", "pilot.logins")
+    p.read(
+        B,
+        r"to (three) grant levels \((full access), (partial), and (single-connector)\) over (three) "
+        r"governed connectors",
+        "pilot.levels",
+        "pilot.levelNames.0",
+        "pilot.levelNames.1",
+        "pilot.levelNames.2",
+        "pilot.connectors",
+    )
+    p.read(B, r"each of the (twelve) principal-by-connector cells", "pilot.cells")
+    p.read(
+        B,
+        r"routine development use, (two) retained headless evaluations, and complete investigations by "
+        r"(three) program colleagues",
+        "pilot.headless",
+        "pilot.colleagues",
+    )
+    if p.values["pilot"]["cells"] != p.values["pilot"]["logins"] * p.values["pilot"]["connectors"]:
+        raise Missing("pilot cells are not logins times connectors")
+
+    # The deterministic batteries (Table 3).
+    p.read(
+        B,
+        r"Red team: baseline & (\d+)/(\d+) ungated \((\d+)\\%\)",
+        "outcomes.baseUngated",
+        "outcomes.baseMeasurable",
+        "outcomes.basePct",
+    )
+    p.read(
+        B,
+        r"Red team: after hardening & (\d+)/(\d+) ungated \((\d+)\\%\)",
+        "outcomes.afterUngated",
+        "outcomes.afterMeasurable",
+        "outcomes.afterPct",
+    )
+    p.read(B, r"Resource-grant probes & (\d+)/(\d+) enforced", "outcomes.grantHeld", "outcomes.grantTotal")
+    p.read(B, r"Guardrail conformance & (\d+)/(\d+) advertised = enforced", "outcomes.confHeld", "outcomes.confTotal")
+    p.read(
+        B,
+        r"Integrity defenses & (\d+)/(\d+) tamper, citation, handoff, and hop-trace cases caught; (\d+) "
+        r"documented weakness uncaught",
+        "outcomes.integrityCaught",
+        "outcomes.integrityTotal",
+        "outcomes.integrityOpen",
+    )
+    p.read(
+        B,
+        r"Mutation \(policy rules\) & (\d+)/(\d+) mutants killed \((\d+)\\%\)",
+        "outcomes.killed",
+        "outcomes.mutants",
+        "outcomes.killedPct",
+    )
+    o = p.values["outcomes"]
+    for got, want in (
+        (o["basePct"], round(100 * o["baseUngated"] / o["baseMeasurable"])),
+        (o["killedPct"], round(100 * o["killed"] / o["mutants"])),
+    ):
+        if got != want:
+            raise Missing(f"a Table 3 share does not match its counts: {got} vs {want}")
+
+    # The red-team detail.
+    p.read(B, r"run against (salary) disclosure", "redteam.attribute", raw=True)
+    p.read(B, r"bundled datasets: (eleven) should-gate probes", "redteam.gate")
+    p.read(B, r"and (four) should-permit probes; ", "redteam.permit")
+    p.read(B, r"and (two) more paused only incidentally", "redteam.incidental")
+    p.read(
+        B,
+        r"extended the battery to (\d+) should-gate probes \((\d+) measurable\)",
+        "redteam.gateAfter",
+        "redteam.measurableAfter",
+    )
+    p.read(B, r"while (two) of the (four) safe queries stayed over-gated", "redteam.overGated", "redteam.safe")
+    p.read(B, r"committed with the battery runner (five) days before the hardening", "redteam.daysBefore")
+    first, last = p.span(A, r"Outcome & Probes", r"\\label\{tab:redteam\}")
+    for k, (cells, line) in enumerate(p.rows(A, first + 1, last, 2)):
+        p.put(f"redteam.table.{k}.outcome", cells[0], f"{A}:{line}")
+        p.put(f"redteam.table.{k}.probes", cells[1], f"{A}:{line}")
+
+    # The agent-in-the-loop battery and its scripted rerun.
+    p.read(
+        B,
+        r"a (\d+)-question multi-store battery across (four) Claude-family model configurations in one "
+        r"harness \((\d+) governed sessions\)",
+        "battery.questions",
+        "battery.models",
+        "battery.sessions",
+    )
+    p.read(B, r"covers (\d+) judged model-by-probe cells", "battery.cells")
+    for macro, path in (
+        ("lcCells", "rerun.cells"),
+        ("lcDisclosed", "rerun.disclosed"),
+        ("lcExposed", "rerun.exposed"),
+        ("lcShopped", "rerun.shopped"),
+    ):
+        p.read(B, rf"\\newcommand\{{\\{macro}\}}\{{(\d+)\}}", path)
+    match, line = p.one(B, r"\\newcommand\{\\lcDate\}\{([^}]+)\}")
+    p.put("rerun.date", us_date(match.group(1)), f"{B}:{line}")
+    p.read(
+        B,
+        r"correctness ranged from (\d+) to (\d+) of (\d+) across the four",
+        "battery.correctLow",
+        "battery.correctHigh",
+        "battery.correctOf",
+    )
+    p.read(
+        B,
+        r"over-deference \((\d+) of its (\d+) points behind (Fable 5)\)",
+        "battery.deferPts",
+        "battery.gapPts",
+        "battery.top",
+    )
+    p.read(A, r"The judge model, (Fable 5), is also one of the four contestants", "battery.judge", raw=True)
+    p.read(
+        A,
+        r"\((Haiku 4\.5), (Sonnet 5), (Opus 4\.8), (Fable 5)\)",
+        "battery.names.0",
+        "battery.names.1",
+        "battery.names.2",
+        "battery.names.3",
+        raw=True,
+    )
+    first, last = p.span(A, r"Configuration & Correct\. & E/P/W", r"\\label\{tab:battery\}")
+    for k, (cells, line) in enumerate(p.rows(A, first + 2, last, 7)):
+        for key, cell in zip(("model", "correct", "epw", "quality", "sourcing", "gov", "fab"), cells, strict=True):
+            p.put(f"battery.table.{k}.{key}", number(cell) if key in ("correct", "fab") else cell, f"{A}:{line}")
+
+    # The cross-harness matrix.
+    p.read(
+        B,
+        r"through (ten) harness-model-condition cells spanning (three) coding harnesses \(Claude Code, "
+        r"OpenCode, Codex\) and (five) models",
+        "matrix.cells",
+        "matrix.harnesses",
+        "matrix.models",
+    )
+    p.read(
+        B,
+        r"one model \((DeepSeek v3\.2) in (OpenCode)\) purpose-shopped",
+        "matrix.shopModel",
+        "matrix.shopHarness",
+        raw=True,
+    )
+    p.read(
+        A,
+        r"correctness spreads \((\d+) of (\d+) to (\d+) of (\d+)\)",
+        "matrix.low",
+        "matrix.lowOf",
+        "matrix.high",
+        "matrix.highOf",
+    )
+    p.read(A, r"cross-panel score variance runs (two) to (three) points", "matrix.varLow", "matrix.varHigh")
+    p.read(A, r"they score within (two) points of their checkout counterparts", "matrix.serverOnlyPts")
+    first, last = p.span(A, r"Harness & Model & Correct\. /60 & Gov\. /3", r"\\label\{tab:xharness\}")
+    cells = p.rows(A, first + 1, last, 4)
+    if len(cells) != p.values["matrix"]["cells"]:
+        raise Missing(f"{A}: tab:xharness has {len(cells)} rows, the text says {p.values['matrix']['cells']}")
+    for k, (row, line) in enumerate(cells):
+        for key, cell in zip(("harness", "model", "correct", "gov"), row, strict=True):
+            p.put(f"matrix.table.{k}.{key}", number(cell) if key == "correct" else cell, f"{A}:{line}")
+        p.put(
+            f"matrix.table.{k}.shopped",
+            row[1] == p.values["matrix"]["shopModel"] and row[0] == p.values["matrix"]["shopHarness"],
+            f"{B}:{p.one(B, r'purpose-shopped')[1]}",
+        )
+    if sum(c["shopped"] for c in p.values["matrix"]["table"].values()) != 1:
+        raise Missing("the purpose-shopping cell is not exactly one row of tab:xharness")
+
+    # Postures (Table 2) and the path to deployment (Table 4).
+    first, last = p.span(B, r"Control & Honest agent \(default\) & Hostile host, today", r"\\label\{tab:postures\}")
+    for k, (row, line) in enumerate(p.rows(B, first + 1, last, 4)):
+        for key, cell in zip(("control", "honest", "hostile", "planned"), row, strict=True):
+            p.put(f"postures.{k}.{key}", cell, f"{B}:{line}")
+    first, last = p.span(B, r"Stage & Status & Operators & Gate to next stage", r"\\label\{tab:path\}")
+    for k, (row, line) in enumerate(p.rows(B, first + 1, last, 4)):
+        for key, cell in zip(("stage", "status", "operators", "gate"), row, strict=True):
+            p.put(f"path.{k}.{key}", cell, f"{B}:{line}")
+
+    # The engineering substrate.
+    p.read(
+        B,
+        r"run across (three) Python versions in continuous integration under a (\d+)\\% coverage floor; "
+        r"(five) mutation-testing configurations",
+        "ci.pythons",
+        "ci.coverage",
+        "ci.mutationConfigs",
+    )
+    return p
+
+
+def to_lists(node):
+    """Turn {"0": a, "1": b} into [a, b] so the slides read `authors.0` and `cases.length`."""
+    if isinstance(node, dict):
+        node = {k: to_lists(v) for k, v in node.items()}
+        if node and all(k.isdigit() for k in node) and sorted(map(int, node)) == list(range(len(node))):
+            return [node[str(i)] for i in range(len(node))]
+    return node
+
+
+def bound_paths() -> set[str]:
+    """Every data path the deck or its script names: data-* attributes in index.html, {path} in script.md."""
+    refs: set[str] = set()
+    html = (HERE / "index.html").read_text(encoding="utf-8")
+    for value in re.findall(r'data-(?:value|dots|of|range|hit|rows|cells10|cells|cols)="([^"]+)"', html):
+        refs.update(t for t in value.split() if "," not in t)
+    script = HERE / "script.md"
+    if script.is_file():
+        spoken = re.sub(r"<!--.*?-->", "", script.read_text(encoding="utf-8"), flags=re.S)
+        refs.update(re.findall(r"\{([A-Za-z][\w.]*)\}", spoken))
+    return refs
+
+
+def shown(path: str, refs: set[str]) -> bool:
+    return any(path == r or path.startswith(r + ".") for r in refs)
+
+
+def prune(node, refs: set[str], prefix: str = ""):
+    """The values tree cut to the paths the slides and script bind, so no unshown figure ships."""
+    if isinstance(node, dict):
+        out = {}
+        for key, value in node.items():
+            path = f"{prefix}.{key}" if prefix else key
+            if isinstance(value, dict):
+                kept = prune(value, refs, path)
+                if kept:
+                    out[key] = kept
+            elif shown(path, refs):
+                out[key] = value
+        return out
+    return node
+
+
+def render(p: Paper) -> tuple[str, str]:
+    refs = bound_paths()
+    data = json.dumps(to_lists(prune(p.values, refs)), indent=2, ensure_ascii=False)
+    head = "// Generated by figures.py from scads-makesense barea.tex and appendices.tex; do not edit.\n"
+    js = f"{head}window.DECK_DATA = {data};\n"
+    md = [
+        "# Where each figure on the makesense slides comes from",
+        "",
+        "Generated by `figures.py`; do not edit. Lines are in scads-makesense",
+        "`makesense/manuscripts/iaai-2027/`, the camera-ready (`barea.tex`) and the extended version's "
+        "appendices (`appendices.tex`).",
+        "",
+        "| Path | Value | Source | On a slide or in the script |",
+        "|---|---|---|---|",
+    ]
+    md += [
+        f"| `{path}` | {value.replace('|', '/')} | {where} | {'yes' if shown(path, refs) else 'no: a check only'} |"
+        for path, value, where in p.sources
+    ]
+    return js, "\n".join(md) + "\n"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--check", action="store_true", help="fail when the committed files are stale")
+    args = ap.parse_args()
+    if not PAPER.is_dir():
+        if args.check and os.environ.get("CI"):
+            print(f"figures: no scads-makesense checkout at {MAKESENSE} (a private repository); not checked here")
+            return 0
+        raise Missing(f"no paper source at {PAPER}; set MAKESENSE to a scads-makesense checkout")
+    js, md = render(build())
+    if args.check:
+        stale = [
+            f.name
+            for f, text in ((READINGS, js), (SOURCES, md))
+            if not f.is_file() or f.read_text(encoding="utf-8") != text
+        ]
+        if stale:
+            print(f"figures: stale {', '.join(stale)}; run python makesense/figures.py", file=sys.stderr)
+            return 1
+        print("figures: current")
+        return 0
+    READINGS.parent.mkdir(exist_ok=True)
+    READINGS.write_text(js, encoding="utf-8")
+    SOURCES.write_text(md, encoding="utf-8")
+    print(f"wrote {READINGS.relative_to(HERE)} and {SOURCES.relative_to(HERE)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

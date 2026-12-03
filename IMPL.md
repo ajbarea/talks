@@ -1,3 +1,20 @@
+# IMPL: makesense IAAI-27 oral talk deck, 2026-12-02
+
+Branch makesense-iaai27. New talk `makesense/` (15 min + 5 Q&A assumed; no AAAI-27 presenter instructions posted 12-02).
+
+## Done
+- ✅ `figures.py` reads every number from scads-makesense `barea.tex` + `appendices.tex` (one-line match or fail) into `data/readings.js`; `data/SOURCES.md` gives file:line per value; CI skips (private repo).
+- ✅ 16 talk slides + 13 backup (FAQ from fleet-briefing questions.md, re-sourced to the final paper); speaker tags AJ / Ben? / either.
+- ✅ Figure 1 redrawn (animated: gate, floor verdict, hash stamped, released; phone variant); outcomes as probe dots + battery tiles.
+- ✅ Palette teal/lavender/orange/yellow scored (worst pair 15.2); slides gates 0 blockers; script 1,867 words (13.3 min), cap 14.
+
+## Next
+- 📋 /techne:elenchus: /code-review medium + independent Opus claims reader, until clean.
+- 📋 PR, CI, merge, live check; PDF export; `make tts TALK=makesense` to fleet-briefing rehearsal/; Ben email draft; needs-you lines.
+
+## Verify
+- `python3 makesense/figures.py --check`; `python3 scripts/script_length.py makesense --check`; slides.py check makesense/index.html.
+
 # IMPL: QFL talk fits the Dec 10 slot and ends on the lab, 2026-11-24
 
 Branch qfl-quality, issue #166, PR #167 (assigned ajbarea).

@@ -1,27 +1,30 @@
-# IMPL: makesense IAAI-27 oral talk deck, 2026-12-02
+# IMPL: makesense IAAI-27 oral talk deck, 2026-12-03
 
-Branch makesense-iaai27. New talk `makesense/` (15 min + 5 Q&A assumed; no AAAI-27 presenter instructions posted 12-02).
+Branch makesense-iaai27. New talk `makesense/` (15 min + 5 Q&A assumed; AAAI-27 and IAAI-27 pages rechecked 12-03: still no presenter instructions, template or slot length).
 
 ## Done
 - ✅ `figures.py` reads every number from scads-makesense `barea.tex` + `appendices.tex` (one-line match or fail) into `data/readings.js`; `data/SOURCES.md` gives file:line per value; CI skips (private repo).
-- ✅ 16 talk slides + 13 backup (FAQ from fleet-briefing questions.md, re-sourced to the final paper); speaker tags AJ / Ben? / either.
+- ✅ Each figures check has an [id] and a paper or slide edit in the tests that trips it; a value read but neither shown nor checked stops the build.
+- ✅ 16 talk slides + 13 backup (FAQ re-sourced to the final paper); speaker tags AJ / Ben? / either.
 - ✅ Figure 1 redrawn (animated: gate, floor verdict, hash stamped, released; phone variant); outcomes as probe dots + battery tiles.
-- ✅ Palette teal/lavender/orange/yellow scored (worst pair 15.2); slides gates 0 blockers; script 1,867 words (13.3 min), cap 14.
+- ✅ Slides gates: 0 blockers, 0 warnings (phone text at 12px or more, slide 14 fits 360px); 24 REVIEW items kept (technical room; numbers are the claims).
+- ✅ Script 1,902 words (13.6 min at 140 wpm), cap 14.
 
 ## Review
-- ✅ Round 1 (/code-review medium + Opus claims auditor + Opus elenchus reader): 3 Blocking claim wordings, qualifiers, dropped-row parser, dagger denominator, typed aria labels, no CI test; all fixed in d3a9dee.
-- 📋 Round 2: fresh Opus reader verifies the fixes.
+- ✅ Round 1 (/code-review medium + Opus claims auditor + Opus elenchus reader): fixed in d3a9dee.
+- ✅ Round 2: fixes in cc534be + 0433a4f (check ids with tripping edits, \w+ number words, script headings carry the titles' numbers, linter wording).
+- 📋 Round 3: fresh /code-review medium + independent Opus claims reader on the whole deck vs the paper.
 
 ## Deferred-findings ledger
 - wrong-altitude: bound_paths/prune now exists in three talks' figures.py; a shared scripts/ helper is future work (no issue yet).
-- new: public-release-before-sponsor-review: the brief asks for the deck on the public site now; every claim comes from the public, LAS-cleared paper; LAS slide review is AJ's decision before Montreal (needs-you).
-- Not a finding: "Elasticsearch" on slide 7 comes from the paper's Figure 1 (figures/figure1.tex), not the body text.
+- public-release-before-sponsor-review: every claim comes from the public, LAS-cleared paper; LAS slide review is AJ's step before Montreal (needs-you).
+- Not a finding: "Elasticsearch" on slide 7 comes from the paper's Figure 1 (figures/figure1.tex).
 
 ## Next
-- 📋 PR, CI, merge, live check; PDF export; `make tts TALK=makesense` to fleet-briefing rehearsal/; Ben email draft; needs-you lines.
+- 📋 PR, CI, review round 3 to clean, merge, live check; PDF export; `make tts TALK=makesense` to fleet-briefing rehearsal/; Ben email draft; needs-you lines.
 
 ## Verify
-- `python3 makesense/figures.py --check`; `python3 scripts/script_length.py makesense --check`; slides.py check makesense/index.html.
+- `python3 makesense/figures.py --check`; `python3 scripts/script_length.py makesense --check`; `uv run pytest -q tests/test_makesense_figures.py`; slides.py check makesense/index.html --backup-from 17.
 
 # IMPL: QFL talk fits the Dec 10 slot and ends on the lab, 2026-11-24
 

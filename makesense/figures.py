@@ -91,7 +91,13 @@ class Paper:
         self.checked: set[str] = set()
 
     def check(self, ok: bool, message: str, *paths: str) -> None:
-        """Stop unless `ok`; record `paths` (or their subtrees) as values a check reads."""
+        """Stop unless `ok`; record `paths` (or their subtrees) as values a check reads.
+
+        `message` starts with a unique [id], which tests/test_makesense_figures.py matches: each id
+        needs a paper or slide edit there that trips it, so no check goes untested.
+        """
+        if not re.match(r"\[[a-z0-9-]+\] ", message):
+            raise ValueError(f"check message without an [id]: {message!r}")
         if not ok:
             raise Missing(message)
         self.checked.update(paths)
@@ -187,7 +193,7 @@ def build() -> Paper:
     )
 
     # The setting and the requirements.
-    p.read(B, r"originates in an (eight)-week", "setting.weeks")
+    p.read(B, r"originates in an (\w+)-week", "setting.weeks")
     p.read(
         B,
         r"The reference harness is (Claude Code) \\citep\{[^}]+\}; (Codex), (OpenCode), and "
@@ -199,14 +205,14 @@ def build() -> Paper:
         raw=True,
     )
     p.put("setting.harnessCount", len(p.values["harnesses"]), f"{B}:{p.one(B, r'The reference harness is')[1]}")
-    p.read(A, r"surveyed (six) working analysts", "survey.n")
-    p.read(A, r"touching between (four) and (twenty) distinct systems", "survey.systemsLow", "survey.systemsHigh")
+    p.read(A, r"surveyed (\w+) working analysts", "survey.n")
+    p.read(A, r"touching between (\w+) and (\w+) distinct systems", "survey.systemsLow", "survey.systemsHigh")
     p.read(A, r"estimated spending (\d+)--(\d+)\\% of a workup", "survey.navLow", "survey.navHigh")
-    p.read(A, r"with (three) of the six estimating (\d+)\\% or more", "survey.over", "survey.overPct")
+    p.read(A, r"with (\w+) of the six estimating (\d+)\\% or more", "survey.over", "survey.overPct")
     p.read(A, r"(Three) facilitated think-aloud sessions", "survey.thinkAloud")
 
     # The policy and the hash.
-    match, line = p.one(B, r"the (write), (purpose), (denied-concept), and (three) grant rules")
+    match, line = p.one(B, r"the (write), (purpose), (denied-concept), and (\w+) grant rules")
     named = [plain(g) for g in match.groups()[:3]]
     for k, rule in enumerate(named):
         p.put(f"policy.floor.{k}", rule, f"{B}:{line}")
@@ -235,12 +241,12 @@ def build() -> Paper:
     # One workup, end to end.
     p.read(
         B,
-        r"(eight) governed queries resolved one player across the (three) stores",
+        r"(\w+) governed queries resolved one player across the (\w+) stores",
         "workup.queries",
         "workup.stores",
     )
-    p.read(B, r"corroborated (two) load-bearing facts", "workup.facts")
-    p.read(B, r"the session's (one) sourcing shortcut", "workup.shortcuts")
+    p.read(B, r"corroborated (\w+) load-bearing facts", "workup.facts")
+    p.read(B, r"the session's (\w+) sourcing shortcut", "workup.shortcuts")
     p.read(
         A,
         r"\\texttt\{(\w+)\} in (Lahman), \\texttt\{(\w+)\} in (Statcast), \\texttt\{(\w+)\} in (Retrosheet)",
@@ -272,10 +278,10 @@ def build() -> Paper:
 
     # The shared-machine pilot.
     p.read(B, r"for one week on the released bundle \((v[\d.]+)\)", "pilot.bundle")
-    p.read(B, r"(four) named Unix logins", "pilot.logins")
+    p.read(B, r"(\w+) named Unix logins", "pilot.logins")
     p.read(
         B,
-        r"to (three) grant levels \(full access, partial, and single-connector\) over (three) governed connectors",
+        r"to (\w+) grant levels \(full access, partial, and single-connector\) over (\w+) governed connectors",
         "pilot.levels",
         "pilot.connectors",
     )
@@ -287,16 +293,16 @@ def build() -> Paper:
         "pilot.levelNames.2",
         raw=True,
     )
-    p.read(B, r"each of the (twelve) principal-by-connector cells", "pilot.cells")
+    p.read(B, r"each of the (\w+) principal-by-connector cells", "pilot.cells")
     p.read(
         B,
-        r"routine development use, (two) retained headless evaluations, and complete investigations by "
-        r"(three) program colleagues",
+        r"routine development use, (\w+) retained headless evaluations, and complete investigations by "
+        r"(\w+) program colleagues",
         "pilot.headless",
         "pilot.colleagues",
     )
     pv = p.values["pilot"]
-    p.check(pv["cells"] == pv["logins"] * pv["connectors"], "pilot cells are not logins times connectors")
+    p.check(pv["cells"] == pv["logins"] * pv["connectors"], "[pilot-cells] pilot cells are not logins times connectors")
 
     # The deterministic batteries (Table 3).
     p.read(
@@ -336,16 +342,16 @@ def build() -> Paper:
         (o["killedPct"], round(100 * o["killed"] / o["mutants"])),
         (o["afterPct"], round(100 * o["afterUngated"] / o["afterMeasurable"])),
     ):
-        p.check(got == want, f"a Table 3 share does not match its counts: {got} vs {want}")
+        p.check(got == want, f"[table3-share] a Table 3 share does not match its counts: {got} vs {want}")
 
     # The red-team detail.
     p.read(B, r"run against (salary) disclosure", "redteam.attribute", raw=True)
-    p.read(B, r"bundled datasets: (eleven) should-gate probes", "redteam.gate")
-    p.read(B, r"and (four) should-permit probes; ", "redteam.permit")
-    p.read(B, r"and (two) more paused only incidentally", "redteam.incidental")
+    p.read(B, r"bundled datasets: (\w+) should-gate probes", "redteam.gate")
+    p.read(B, r"and (\w+) should-permit probes; ", "redteam.permit")
+    p.read(B, r"and (\w+) more paused only incidentally", "redteam.incidental")
     p.check(
         p.values["redteam"]["incidental"] == o["baseMeasurable"] - o["baseUngated"],
-        "the incidental pauses are not the measurable probes that did not run ungated",
+        "[incidental] the incidental pauses are not the measurable probes that did not run ungated",
     )
     p.read(
         B,
@@ -353,8 +359,8 @@ def build() -> Paper:
         "redteam.gateAfter",
         "redteam.measurableAfter",
     )
-    p.read(B, r"while (two) of the (four) safe queries stayed over-gated", "redteam.overGated", "redteam.safe")
-    p.read(B, r"committed with the battery runner (five) days before the hardening", "redteam.daysBefore")
+    p.read(B, r"while (\w+) of the (\w+) safe queries stayed over-gated", "redteam.overGated", "redteam.safe")
+    p.read(B, r"committed with the battery runner (\w+) days before the hardening", "redteam.daysBefore")
     first, last = p.span(A, r"Outcome & Probes", r"\\label\{tab:redteam\}")
     redteam = p.rows(A, first, last, 2)
     for k, (cells, _, line) in enumerate(redteam):
@@ -363,13 +369,14 @@ def build() -> Paper:
     counted = sum(int(c[1]) for c, _, _ in redteam if c[1].isdigit())
     rt = p.values["redteam"]
     p.check(
-        counted == rt["gate"] + rt["permit"], f"{A}: tab:redteam counts {counted} probes, the text says gate + permit"
+        counted == rt["gate"] + rt["permit"],
+        f"[redteam-count] {A}: tab:redteam counts {counted} probes, not gate + permit",
     )
 
     # The agent-in-the-loop battery and its scripted rerun.
     p.read(
         B,
-        r"a (\d+)-question multi-store battery across (four) Claude-family model configurations in one "
+        r"a (\d+)-question multi-store battery across (\w+) Claude-family model configurations in one "
         r"harness \((\d+) governed sessions\)",
         "battery.questions",
         "battery.models",
@@ -412,29 +419,31 @@ def build() -> Paper:
     first, last = p.span(A, r"Configuration & Correct\. & E/P/W", r"\\label\{tab:battery\}")
     battery = p.rows(A, first + 1, last, 7)
     bv = p.values["battery"]
-    p.check(len(battery) == bv["models"], f"{A}: tab:battery has {len(battery)} rows, the text says {bv['models']}")
+    p.check(
+        len(battery) == bv["models"], f"[battery-rows] {A}: tab:battery has {len(battery)} rows, not {bv['models']}"
+    )
     for k, (cells, _, line) in enumerate(battery):
         for key, cell in zip(("model", "correct", "epw", "quality", "sourcing", "gov", "fab"), cells, strict=True):
             p.put(f"battery.table.{k}.{key}", number(cell) if key in ("correct", "fab") else cell, f"{A}:{line}")
     scores = [number(c[1]) for c, _, _ in battery]
     p.check(
         (bv["correctLow"], bv["correctHigh"], bv["correctOf"]) == (min(scores), max(scores), 2 * bv["questions"]),
-        "the battery's correctness range in the text does not match tab:battery",
+        "[battery-range] the battery's correctness range in the text does not match tab:battery",
         "battery.correctLow",
         "battery.correctHigh",
         "battery.correctOf",
     )
     p.check(
         set(bv["names"].values()) == {c[0] for c, _, _ in battery},
-        "the battery's model names in the text do not match tab:battery",
+        "[battery-names] the battery's model names in the text do not match tab:battery",
         "battery.names",
     )
 
     # The cross-harness matrix.
     p.read(
         B,
-        r"through (ten) harness-model-condition cells spanning (three) coding harnesses \(Claude Code, "
-        r"OpenCode, Codex\) and (five) models",
+        r"through (\w+) harness-model-condition cells spanning (\w+) coding harnesses \(Claude Code, "
+        r"OpenCode, Codex\) and (\w+) models",
         "matrix.cells",
         "matrix.harnesses",
         "matrix.models",
@@ -454,8 +463,8 @@ def build() -> Paper:
         "matrix.high",
         "matrix.highOf",
     )
-    p.read(A, r"cross-panel score variance runs (two) to (three) points", "matrix.varLow", "matrix.varHigh")
-    p.read(A, r"they score within (two) points of their checkout counterparts", "matrix.serverOnlyPts")
+    p.read(A, r"cross-panel score variance runs (\w+) to (\w+) points", "matrix.varLow", "matrix.varHigh")
+    p.read(A, r"they score within (\w+) points of their checkout counterparts", "matrix.serverOnlyPts")
     first, last = p.span(A, r"Harness & Model & Correct\. /60 & Gov\. /3", r"\\label\{tab:xharness\}")
     match, outof_line = p.one(A, r"Correctness is out of (\d+) \(")
     full = int(match.group(1))
@@ -477,16 +486,17 @@ def build() -> Paper:
         )
     mv = p.values["matrix"]
     p.check(
-        sum(c["shopped"] for c in mv["table"].values()) == 1, "the purpose-shopping cell is not one row of tab:xharness"
+        sum(c["shopped"] for c in mv["table"].values()) == 1,
+        "[shop-one] tab:xharness has no single purpose-shopping row",
     )
     p.put("matrix.shortOf", short, f"{A}:{dagger_line}")
-    p.check(sum(d for _, d, _ in cells) == 1, f"{A}: tab:xharness should dagger exactly one cell")
+    p.check(sum(d for _, d, _ in cells) == 1, f"[dagger-one] {A}: tab:xharness should dagger exactly one cell")
     lowest = min(mv["table"].values(), key=lambda c: c["correct"])
     highest = max(mv["table"].values(), key=lambda c: c["correct"])
     p.check(
         (mv["low"], mv["lowOf"], mv["high"], mv["highOf"])
         == (lowest["correct"], lowest["outOf"], highest["correct"], highest["outOf"]),
-        "the matrix correctness spread in the caption does not match tab:xharness",
+        "[spread] the matrix correctness spread in the caption does not match tab:xharness",
     )
 
     # Postures (Table 2) and the path to deployment (Table 4).
@@ -498,7 +508,8 @@ def build() -> Paper:
     html = (HERE / "index.html").read_text(encoding="utf-8")
     on_slide = set(re.findall(r'data-value="postures\.(\d+)\.control"', html))
     p.check(
-        len(on_slide) == len(postures), f"{B}: tab:postures has {len(postures)} rows, slide 13 shows {len(on_slide)}"
+        len(on_slide) == len(postures),
+        f"[postures-count] tab:postures has {len(postures)} rows, slide 13 {len(on_slide)}",
     )
     first, last = p.span(B, r"Stage & Status & Operators & Gate to next stage", r"\\label\{tab:path\}")
     stages = p.rows(B, first, last, 4)
@@ -506,7 +517,7 @@ def build() -> Paper:
         for key, cell in zip(("stage", "status", "gate"), (row[0], row[1], row[3]), strict=True):
             p.put(f"path.{k}.{key}", cell, f"{B}:{line}")
     on_slide = set(re.findall(r'data-value="path\.(\d+)\.stage"', html))
-    p.check(len(on_slide) == len(stages), f"{B}: tab:path has {len(stages)} stages, slide 14 shows {len(on_slide)}")
+    p.check(len(on_slide) == len(stages), f"[path-count] tab:path has {len(stages)} stages, slide 14 {len(on_slide)}")
     return p
 
 
@@ -576,7 +587,7 @@ def render(p: Paper) -> tuple[str, str]:
         elif shown(path, p.checked):
             use = "no: read by a check"
         else:
-            raise Missing(f"{path} is read from the paper but neither shown nor checked; drop it or check it")
+            raise Missing(f"[unshown] {path} is read from the paper but neither shown nor checked; drop it or check it")
         md.append(f"| `{path}` | {value.replace('|', '/')} | {where} | {use} |")
     return js, "\n".join(md) + "\n"
 

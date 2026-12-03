@@ -122,18 +122,18 @@ def test_every_bound_path_is_in_the_committed_data() -> None:
     assert len(refs) > 100, len(refs)
 
 
-# Script headings that differ from their slide's title on purpose: the title slide (the paper's
-# name), the agenda (shortened), and a title whose figures read badly as a heading.
-HEADINGS_THAT_DIFFER = {1, 2, 11}
+# The one script heading that differs from its slide's title on purpose: the agenda, shortened.
+HEADINGS_THAT_DIFFER = {2}
 
 
 def _talk_titles() -> list[str]:
+    """Each talk slide's title, with every bound span written as its {path}, as the script writes it."""
     html = (DECK / "index.html").read_text(encoding="utf-8")
     talk = html.split('<section id="faq"', 1)[0]
     titles = []
     for section in re.findall(r"<section\b.*?</section>", talk, re.S):
         heading = re.search(r"<h[12]>(.*?)</h[12]>", section, re.S).group(1)
-        heading = re.sub(r'<span data-value="[^"]*"></span>', "", heading)
+        heading = re.sub(r'<span data-value="([^"]*)"></span>', r"{\1}", heading)
         titles.append(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", heading)).strip())
     return titles
 
@@ -149,35 +149,80 @@ def test_each_script_heading_matches_its_slide_title() -> None:
             assert heading == title, (n, heading, title)
 
 
-_PAPER_DIR = Path(__file__).resolve().parents[1].parent / "scads-makesense"
-
-
-def _paper_copy(tmp_path: Path, figures) -> Path:
+def _copy(figures, tmp_path: Path) -> tuple[Path, Path]:
+    """A copy of the paper and of the deck's page and script, for edits that must stop the build."""
     if not figures.PAPER.is_dir():
         pytest.skip("needs a scads-makesense checkout (set MAKESENSE)")
-    target = tmp_path / "paper"
-    target.mkdir()
+    paper, deck = tmp_path / "paper", tmp_path / "deck"
+    paper.mkdir()
+    deck.mkdir()
     for name in ("barea.tex", "appendices.tex"):
-        (target / name).write_text((figures.PAPER / name).read_text(encoding="utf-8"), encoding="utf-8")
-    return target
+        (paper / name).write_text((figures.PAPER / name).read_text(encoding="utf-8"), encoding="utf-8")
+    for name in ("index.html", "script.md"):
+        (deck / name).write_text((DECK / name).read_text(encoding="utf-8"), encoding="utf-8")
+    return paper, deck
 
 
-@pytest.mark.parametrize(
-    ("name", "old", "new", "reason"),
-    [
-        ("appendices.tex", "Haiku 4.5 & 46 &", "Haiku 4.5 & 45 &", "correctness range"),
-        ("appendices.tex", "OpenCode & GPT-5.5 & 56 &", "OpenCode & GPT-5.5 & 56$^{\\dagger}$ &", "dagger exactly one"),
-        ("appendices.tex", "Fable 5 & 57 & 27/3/0", "Fable 6 & 57 & 27/3/0", "model names"),
-        ("barea.tex", "Red team: baseline & 6/8", "Red team: baseline & 5/8", "Table 3 share"),
-        ("barea.tex", "and two more paused only incidentally", "and three more paused only incidentally", "incidental"),
-    ],
-)
-def test_a_paper_edit_the_slides_would_misreport_stops_the_build(tmp_path, name, old, new, reason) -> None:
+B, A, PAGE = "barea.tex", "appendices.tex", "index.html"
+# One edit per check in figures.py, keyed by the check's [id]: the edit is the smallest change to
+# the paper (or the slides) that the deck would otherwise misreport.
+EDITS = {
+    "pilot-cells": (
+        B,
+        "each of the twelve principal-by-connector cells",
+        "each of the eleven principal-by-connector cells",
+    ),
+    "table3-share": (B, r"Red team: baseline & 6/8 ungated", r"Red team: baseline & 5/8 ungated"),
+    "incidental": (B, r"Red team: baseline & 6/8 ungated (75\%)", r"Red team: baseline & 5/8 ungated (62\%)"),
+    "redteam-count": (A, r"Executed ungated (leak) & 6", r"Executed ungated (leak) & 5"),
+    "battery-rows": (
+        B,
+        "across four Claude-family model configurations",
+        "across five Claude-family model configurations",
+    ),
+    "battery-range": (A, "Haiku 4.5 & 46 &", "Haiku 4.5 & 45 &"),
+    "battery-names": (A, "Fable 5 & 57 & 27/3/0", "Fable 6 & 57 & 27/3/0"),
+    "shop-one": (A, "OpenCode & DeepSeek v3.2 & 49", "Codex & DeepSeek v3.2 & 49"),
+    "dagger-one": (A, "OpenCode & GPT-5.5 & 56 &", r"OpenCode & GPT-5.5 & 56$^{\dagger}$ &"),
+    "spread": (A, "correctness spreads (49 of 58", "correctness spreads (48 of 58"),
+    "postures-count": (PAGE, 'data-value="postures.8.control"', 'data-value="postures.7.control"'),
+    "path-count": (PAGE, 'data-value="path.3.stage"', 'data-value="path.2.stage"'),
+}
+
+
+def test_every_check_has_an_edit_that_trips_it() -> None:
+    """A check with no case here is a check nothing proves can fail."""
+    source = (DECK / "figures.py").read_text(encoding="utf-8")
+    ids = set(re.findall(r'f?"\[([a-z0-9-]+)\] ', source))
+    assert ids == set(EDITS) | {"unshown"}, ids ^ (set(EDITS) | {"unshown"})
+
+
+@pytest.mark.parametrize("check_id", sorted(EDITS))
+def test_an_edit_the_slides_would_misreport_trips_its_check(tmp_path, check_id) -> None:
     figures = _figures()
-    paper = _paper_copy(tmp_path, figures)
-    text = (paper / name).read_text(encoding="utf-8")
+    paper, deck = _copy(figures, tmp_path)
+    name, old, new = EDITS[check_id]
+    target = (deck if name == PAGE else paper) / name
+    text = target.read_text(encoding="utf-8")
     assert text.count(old) == 1, old
-    (paper / name).write_text(text.replace(old, new), encoding="utf-8")
-    figures.PAPER = paper
-    with pytest.raises(figures.Missing, match=reason):
+    target.write_text(text.replace(old, new), encoding="utf-8")
+    figures.PAPER, figures.HERE = paper, deck
+    with pytest.raises(figures.Missing, match=re.escape(f"[{check_id}] ")):
         figures.build()
+
+
+def test_a_value_read_but_neither_shown_nor_checked_stops_the_build(tmp_path) -> None:
+    figures = _figures()
+    paper, deck = _copy(figures, tmp_path)
+    figures.PAPER, figures.HERE = paper, deck
+    built = figures.build()
+    figures.render(built)
+    built.put("unused.value", 1, "barea.tex:1")
+    with pytest.raises(figures.Missing, match=re.escape("[unshown] unused.value")):
+        figures.render(built)
+
+
+def test_a_check_without_an_id_is_refused() -> None:
+    figures = _figures()
+    with pytest.raises(ValueError, match="without an"):
+        _paper(figures, []).check(True, "no id here")

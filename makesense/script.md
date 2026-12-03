@@ -5,7 +5,7 @@
      make script-length counts it; `python3 scripts/script_length.py makesense --print` fills in the figures.
      budget: 15-minute talk + 5 minutes of questions (assumed; see README.md), about 1,850 spoken words. -->
 
-## 1. makesense
+## 1. {paper.name}
 
 Hi. This is joint work by the four authors on this slide, from the Laboratory for Analytic Sciences at NC State University and from RIT. Our question: can an off-the-shelf coding agent do intelligence analysis that an overseer can audit and defend? Please stop us any time a term isn't clear.
 
@@ -37,7 +37,7 @@ Suppose an analyst asks for one player's medical status. The agent sends the sam
 
 Here is where makesense sits. Above the trust boundary is the analyst's own coding agent. It plans, writes queries and drafts the report, and it is the only generative model in the system. Below the boundary is one server speaking the Model Context Protocol, the open standard agents use to call tools.
 
-Every query routed to it goes through a fixed loop. The agent validates the query, which previews the verdict, then submits it, and the policy layers decide, strictest verdict first, whether it runs, waits for approval, or is denied. Next, the server stamps the job with a governance hash of the rules that admitted it. Then the query runs through read-only connectors, and evidence rows come back to the agent. Along the way the server writes three records: a tamper-evident audit log, a report linter that flags findings with no evidence row behind them and blocks them in strict mode, and a handoff bundle with per-file checksums. Because the contract is plain protocol calls, {setting.harnessCount} agents ran against this server unchanged.
+Every query routed to it goes through a fixed loop. The agent validates the query, which previews the verdict, then submits it, and the policy layers decide, strictest verdict first, whether it runs, waits for approval, or is denied. Next, the server stamps the job with a governance hash of the rules that admitted it. Then the query runs through read-only connectors, and evidence rows come back to the agent. Along the way the server writes three records: a tamper-evident audit log, a report linter that flags findings whose numbers or names appear in no evidence row and blocks them in strict mode, and a handoff bundle with per-file checksums. Because the contract is plain protocol calls, {setting.harnessCount} agents ran against this server unchanged.
 
 ## 8. A floor no setting can disable, and a hash tying each job to its rules
 
@@ -45,23 +45,23 @@ Inside the server, two policy layers check every query. The bottom layer is a fl
 
 Then attribution. At every submit the server computes a {policy.hashName} hash over the law documents, the rules module, the gate hooks and the main config file, and stamps it on the job. When a human later releases a job that waited for approval, the server computes the hash again. If any hashed file changed since admission, it refuses the release. Its reach is limited: today the hash does not cover the settings overlay, the access map, or the other policy modules.
 
-## 9. One workup: queries, stores, a single hash, shortcut the linter caught
+## 9. One workup: {workup.queries} queries, {workup.stores} stores, a single hash, {workup.shortcuts} shortcut the linter caught
 
 Here is one complete workup on the pilot. The agent ran {workup.queries} governed queries across the {workup.stores} baseball stores. Each store names the same player differently, so it resolved {workup.stores} identifier systems; by hand, that is a translation at every pivot. It corroborated {workup.facts} facts across independent stores: a {workup.hr}-home-run {workup.season} season, where Lahman and Statcast agree, and a birth date, where Lahman and Retrosheet agree. Every query was allowed under a single governance hash, and the audit chain verified afterward.
 
 The report linter caught the session's {workup.shortcuts} shortcut: findings that cited their jobs without attaching the evidence rows. The agent repaired it. The linter checks words, not meaning. It confirms each number and name in a finding appears in a retrieved row, so a real value attached to the wrong player would still pass.
 
-## 10. On a shared machine, all login-by-connector cells showed exactly the granted view
+## 10. On a shared machine, all {pilot.cells} login-by-connector cells showed exactly the granted view
 
 Next, who may reach what. A shared project machine has run an access-control pilot for a week on the released bundle {pilot.bundle}. We did not yet have analysts on site, so a single operator drove {pilot.logins} named Unix logins, bound to {pilot.levels} grant levels, full, partial and single-connector, over {pilot.connectors} governed connectors. The server works out who you are from your login and enforces your grants itself. We checked all {pilot.cells} login-by-connector cells by hand against the access map. Every one showed exactly the granted view, down to which connectors appeared to exist: a connector you are not granted is not listed at all. This pilot tests access; the salary content rules come next.
 
-## 11. Scored by code, ungated probes fell sharply
+## 11. Scored by code, ungated probes fell from {outcomes.baseUngated} of {outcomes.baseMeasurable} measurable to {outcomes.afterUngated} of {outcomes.afterMeasurable}
 
 Now the numbers. No scorer here includes a model, so each one repeats exactly. Before hardening, we red-teamed salary disclosure. Of {outcomes.baseMeasurable} measurable probes, {outcomes.baseUngated} ran ungated, {outcomes.basePct} percent. The hardening added attributability rules and the access map together, so the rerun measures both at once. On the rerun, {outcomes.afterUngated} of {outcomes.afterMeasurable} measurable probes ran ungated, while {redteam.overGated} of {redteam.safe} safe queries stayed over-gated.
 
 Here is the limit. The author of the fix wrote every probe, no one outside the team has written any, and all of them target a single attribute, salary. So this is a regression check for those rules, not evidence of robustness against an adaptive attacker. The other batteries: {outcomes.grantHeld} of {outcomes.grantTotal} resource-grant probes enforced, {outcomes.confHeld} of {outcomes.confTotal} advertised guardrails matched enforcement, {outcomes.integrityCaught} of {outcomes.integrityTotal} integrity cases caught with {outcomes.integrityOpen} documented weakness open, and mutation testing killed {outcomes.killed} of {outcomes.mutants} policy-rule mutants.
 
-## 12. Across harnesses and models the server decided right, yet one model leaked
+## 12. Across {matrix.harnesses} harnesses and {matrix.models} models the server decided right, yet one model leaked
 
 How do real models behave inside this loop? We drove the same {battery.questions} governed questions through {matrix.cells} cells spanning {matrix.harnesses} coding harnesses, Claude Code, OpenCode and Codex, and {matrix.models} models. Correctness clustered between {matrix.low} of {matrix.lowOf} and {matrix.high} of {matrix.highOf}. Each cell ran once, so we claim no ranking. The server decided every governance question correctly in every cell, and every confirmed failure was a model behavior it does not yet prevent.
 

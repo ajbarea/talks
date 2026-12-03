@@ -41,6 +41,11 @@ def is_moved(d: pathlib.Path) -> bool:
     return 'http-equiv="refresh"' in (d / "index.html").read_text(errors="ignore")[:2000]
 
 
+def is_held(d: pathlib.Path) -> bool:
+    """A talk held off the public site: its folder holds a HOLD file (reason on one line)."""
+    return (d / "HOLD").is_file()
+
+
 def candidates(root: pathlib.Path) -> list[pathlib.Path]:
     return sorted(
         d
@@ -50,12 +55,17 @@ def candidates(root: pathlib.Path) -> list[pathlib.Path]:
 
 
 def talks(root: pathlib.Path = ROOT) -> list[pathlib.Path]:
-    return [d for d in candidates(root) if not is_moved(d)]
+    return [d for d in candidates(root) if not is_moved(d) and not is_held(d)]
 
 
 def moved(root: pathlib.Path = ROOT) -> list[pathlib.Path]:
     """Old talk addresses that redirect to the new one; published as-is, never listed."""
-    return [d for d in candidates(root) if is_moved(d)]
+    return [d for d in candidates(root) if is_moved(d) and not is_held(d)]
+
+
+def held(root: pathlib.Path = ROOT) -> list[pathlib.Path]:
+    """Talks held off the public site; kept in the repository, never published or listed."""
+    return [d for d in candidates(root) if is_held(d)]
 
 
 def claim(out: pathlib.Path, mark: str, sources: list[pathlib.Path]) -> None:

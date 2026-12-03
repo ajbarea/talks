@@ -448,3 +448,49 @@ def test_every_external_chip_opens_in_a_new_tab_and_says_so(site, repo: Path, tm
         assert "opens in a new tab" in chip
     downloads = re.findall(r'<a class="chip action-btn" href="(?!https)[^>]*>', index)
     assert downloads and all("_blank" not in d for d in downloads)
+
+
+def test_a_held_talk_is_absent_from_site_and_index_until_released(site, repo: Path, tmp_path: Path) -> None:
+    (repo / "beta-talk" / "HOLD").write_text("pending review\n")
+    assert [t.name for t in site.talks(repo)] == ["alpha-talk"]
+    assert [t.name for t in site.held(repo)] == ["beta-talk"]
+    out = tmp_path / "out"
+    # No export is required for a held talk.
+    assert site.build(out, repo, _exports(tmp_path, "alpha-talk")) == ["alpha-talk"]
+    assert not (out / "beta-talk").exists()
+    assert 'href="beta-talk/"' not in (out / "index.html").read_text()
+
+    (repo / "beta-talk" / "HOLD").unlink()
+    assert [t.name for t in site.talks(repo)] == ["alpha-talk", "beta-talk"]
+    assert site.held(repo) == []
+    exports2 = tmp_path / "exports2"
+    for name in ("alpha-talk", "beta-talk"):
+        (exports2 / name).mkdir(parents=True)
+        (exports2 / name / f"{name}.pptx").write_bytes(b"x")
+        (exports2 / name / f"{name}.pdf").write_bytes(b"x")
+        (exports2 / name / "thumb.webp").write_bytes(b"webp")
+    assert site.build(out, repo, exports2) == ["alpha-talk", "beta-talk"]
+    assert (out / "beta-talk" / "index.html").is_file()
+    assert 'href="beta-talk/"' in (out / "index.html").read_text()
+
+
+def test_a_held_moved_talk_is_not_published(site, repo: Path, tmp_path: Path) -> None:
+    (repo / "old-talk").mkdir()
+    (repo / "old-talk" / "index.html").write_text('<meta http-equiv="refresh" content="0; url=../alpha-talk/">')
+    (repo / "old-talk" / "HOLD").write_text("held redirect\n")
+    assert [d.name for d in site.held(repo)] == ["old-talk"]
+    assert site.moved(repo) == []
+    assert [t.name for t in site.talks(repo)] == ["alpha-talk", "beta-talk"]
+    out = tmp_path / "out"
+    site.build(out, repo)
+    assert not (out / "old-talk").exists()
+    assert "old-talk/" not in (out / "index.html").read_text()
+
+
+def test_makesense_is_held_off_the_real_site(site, tmp_path: Path) -> None:
+    assert "makesense" in [d.name for d in site.held()]
+    assert "makesense" not in [t.name for t in site.talks()]
+    out = tmp_path / "site"
+    site.build(out)
+    assert not (out / "makesense").exists()
+    assert "makesense/" not in (out / "index.html").read_text()

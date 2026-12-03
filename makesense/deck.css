@@ -172,7 +172,7 @@
 /* ----------------------------------------------------------- architecture -- */
 .arch-fig { margin: 0; }
 .arch-fig svg { width: 100%; height: auto; display: block; max-height: 470px; }
-.phone .arch-fig svg { max-height: 760px; }
+.phone .arch-fig svg { max-height: 745px; }
 .arch-fig text { font-family: var(--sans); fill: var(--ink); }
 .arch-fig .agent { fill: var(--neutral-tint); stroke: var(--neutral-line); stroke-width: 3; }
 .arch-fig .server { fill: var(--card); stroke: var(--ours-line); stroke-width: 5; }
@@ -351,7 +351,7 @@ table.data tr.leak-row { outline: 3px solid var(--risk); outline-offset: -3px; }
 .phone table.small-table, .phone .small-table tbody, .phone .small-table tr { display: block; width: auto; }
 .phone .small-table { font-size: 0.66em; }
 .phone .small-table thead { display: none; }
-.phone .small-table tr { padding: 4px 0; border-bottom: 1px solid var(--line); }
+.phone .small-table tr { padding: 2px 0; border-bottom: 1px solid var(--line); }
 .phone .small-table th, .phone .small-table td { display: inline; padding: 0; border: 0; }
 .phone .small-table td[data-label]::before { content: " · " attr(data-label) ": "; font-weight: 700; color: var(--label); }
 .phone .small-table caption { display: block; }

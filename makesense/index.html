@@ -178,7 +178,7 @@
   <span class="kicker">2 · How it works</span>
   <h2>Only the agent is generative; a deterministic server decides each query routed to it</h2>
   <figure class="arch-fig">
-    <svg data-only="desktop" viewBox="0 0 1220 470" role="img" data-aria="Architecture. Left, above a dashed trust boundary: the analyst's coding agent, such as {harnesses.0}, {harnesses.1}, {harnesses.2} or {harnesses.3}, the only generative model. Middle: the makesense server, with no language model. A query passes the validate and submit gate, then the policy layers, whose strictest verdict wins, then is stamped with a {policy.hashName} governance hash, then goes through read-only connectors to the self-hosted stores; evidence rows come back to the agent. Read-only checks and a need-to-know access map sit inside the server. The server produces three defensibility artifacts: a tamper-evident audit log, a report linter that flags findings whose numbers or names appear in no retrieved row and blocks them in strict mode, and a handoff bundle with checksums.">
+    <svg data-only="desktop" viewBox="0 0 1220 470" role="img" data-aria="Architecture. Left of a dashed trust boundary: the analyst's coding agent, such as {harnesses.0}, {harnesses.1}, {harnesses.2} or {harnesses.3}, the only generative model. Middle: the makesense server, with no language model. A query passes the validate and submit gate, then the policy layers, whose strictest verdict wins, then is stamped with a {policy.hashName} governance hash, then goes through read-only connectors to the self-hosted stores; evidence rows come back to the agent. Read-only checks and a need-to-know access map sit inside the server. The server produces three defensibility artifacts: a tamper-evident audit log, a report linter that flags findings whose numbers or names appear in no retrieved row and blocks them in strict mode, and a handoff bundle with checksums.">
       <defs>
         <marker id="a-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head" d="M0,0 L10,5 L0,10 z"/></marker>
         <marker id="a-ours" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head-ours" d="M0,0 L10,5 L0,10 z"/></marker>
@@ -531,7 +531,7 @@
     <div class="card"><b>Planned, not built</b><p>The server records each purpose a session used on a connector with sensitive fields. A query under a second purpose pauses until the analyst clicks approve in a dialog naming both, recorded in the audit chain. The matrix's leak would have paused. Shopping across sessions stays open.</p></div>
   </div>
   <p class="back"><a href="#/faq">Back to the questions</a></p>
-  <aside class="notes">Purpose governs access, not use. The planned pause would have stopped the matrix's leak at its second purpose; across sessions it is open.</aside>
+  <aside class="notes">Purpose governs access, not use. The planned pause would have paused the matrix's leak at its second purpose, for the analyst to approve or not; across sessions it is open.</aside>
 </section>
 
 <section id="faq-hostile" class="backup">
@@ -575,7 +575,7 @@
 </section>
 
 <section id="faq-plugin" class="backup">
-  <h2>Skills showed no measured uplift and hooks are a convenience; every guarantee sits in the server</h2>
+  <h2>Skills showed no measurable correctness uplift; hooks are convenience; the guarantees sit in the server</h2>
   <div class="cards" style="--n:2">
     <div class="card"><b>Measured</b><p>Server-only cells, without the checked-out declarative layer, scored within <span data-value="matrix.serverOnlyPts"></span> points of their counterparts: no measurable correctness uplift on this question bank, in single runs.</p></div>
     <div class="card"><b>Why the server</b><p>A client may ignore a hook, so hooks are convenience, not control. One cell narrated checks it never ran; the team caught it in the server's job and audit records, not the model's text.</p></div>

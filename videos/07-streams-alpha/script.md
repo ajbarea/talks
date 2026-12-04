@@ -61,7 +61,7 @@ Sources (cited here, never voiced):
 * **Avatar (Wardrobe & Physicality):** Relaxed-fit heavyweight charcoal crew-neck t-shirt, no logos, no jewelry. Seated. At 0:49, raises both eyebrows and nods once.
 * **Visual Overlay:** Three counters fade in over the lower third: '202 commits', '31 PRs opened', '42 merged'.
 * **Spoken Script:**
-  "In the last twenty-four hours, this fleet made 202 commits, opened 31 pull requests and merged 42 of them. Every one went through review."
+  "In the last twenty-four hours, this fleet made 202 commits, opened 31 pull requests and merged 42 of them. Each one passed its checks before it merged."
 * **Vocal Direction:** Quietly proud; slow down on the numbers.
 
 ---

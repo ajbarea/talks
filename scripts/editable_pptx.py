@@ -42,8 +42,7 @@ ALIGN = {"center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT, "end": PP_ALIGN.RIG
 # Runs in the page: list what slide i draws, once SHOW has put it on screen whole.
 # Its header comment is dropped: Playwright reads a string as an expression to return, and a
 # leading comment line would leave it returning nothing.
-READ = (ROOT / "scripts" / "editable_pptx.js").read_text(encoding="utf-8").split("\n(i) =>", 1)
-READ = "(i) =>" + READ[1]
+READ = re.sub(r"\A(?:\s*//[^\n]*\n)+", "", (ROOT / "scripts" / "editable_pptx.js").read_text(encoding="utf-8"))
 SHOW = """(i) => {
   Reveal.slide(i, 0);
   while (Reveal.nextFragment()) {}
@@ -138,17 +137,25 @@ def add_text(slide, it: dict, ground: list[float], jumps: list | None = None) ->
     for side in ("margin_left", "margin_right", "margin_top", "margin_bottom"):
         setattr(tf, side, 0)
     tf.vertical_anchor = MSO_ANCHOR.TOP
-    para = tf.paragraphs[0]
+    align = ALIGN.get(it["align"], PP_ALIGN.LEFT)
+    # As a multiple: Google Slides keeps proportional spacing but not an exact point pitch.
+    # A multiple of 1 is the font's own line height, 1.3 em for Atkinson Hyperlegible.
+    spacing = None
+    if it.get("lh") and it["h"] > it["lh"] * 1.5:
+        spacing = round(it["lh"] / (1.3 * max(x["size"] for x in runs)), 2)
+
+    def paragraph(para):
+        para.alignment = align
+        if spacing:
+            para.line_spacing = spacing
+        return para
+
+    para = paragraph(tf.paragraphs[0])
     first = True
     for r in runs:
         text = r["t"]
         if first:
             text = text.lstrip()
-        para.alignment = ALIGN.get(it["align"], PP_ALIGN.LEFT)
-        if it.get("lh") and it["h"] > it["lh"] * 1.5:
-            # As a multiple: Google Slides keeps proportional spacing but not an exact point pitch.
-            # A multiple of 1 is the font's own line height, 1.3 em for Atkinson Hyperlegible.
-            para.line_spacing = round(it["lh"] / (1.3 * max(x["size"] for x in runs)), 2)
         run = para.add_run()
         run.text = text
         f = run.font
@@ -169,7 +176,7 @@ def add_text(slide, it: dict, ground: list[float], jumps: list | None = None) ->
             jumps.append((slide, run, r["jump"]))
         first = False
         if r.get("br"):
-            para = tf.add_paragraph()
+            para = paragraph(tf.add_paragraph())
             first = True
 
 

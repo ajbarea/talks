@@ -42,9 +42,15 @@
     }
   }
   const visible = (cs) => cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity > 0.05;
+  // Opacity is not inherited, so a part under a transparent wrapper counts the wrapper's too.
+  const opaque = (el) => {
+    let o = 1;
+    for (let a = el; a && a !== s.parentElement; a = a.parentElement) o *= +getComputedStyle(a).opacity;
+    return o > 0.05;
+  };
   const shown = (el) => {
     const r = el.getBoundingClientRect();
-    return visible(getComputedStyle(el)) && r.width > 0 && r.height > 0;
+    return visible(getComputedStyle(el)) && opaque(el) && r.width > 0 && r.height > 0;
   };
   const fam = (cs) => (/mono/i.test(cs.fontFamily) ? 'mono' : 'sans');
   const face = (cs) => cs.fontFamily.split(',')[0].replace(/["']/g, '').trim();
@@ -62,7 +68,9 @@
   const out = {
     bg: rgba(getComputedStyle(s).backgroundColor) || rgba(getComputedStyle(document.body).backgroundColor),
     items: [],
-    notes: (s.querySelector('aside.notes') || {}).innerText || '',
+    // Reveal hides the notes, so innerText gives no line breaks: a list's items each get a line.
+    notes: ((n) => (n ? [...n.querySelectorAll('li')].map((li) => li.textContent.trim()).join('\n')
+      || n.textContent.trim() : ''))(s.querySelector('aside.notes')),
   };
   // A gradient or image fill keeps its first colour, so a striped "redacted" cell stays marked.
   const fillOf = (cs) => rgba(cs.backgroundColor) || rgba((cs.backgroundImage.match(/rgba?\([^)]*\)/) || [])[0]);

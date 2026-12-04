@@ -344,6 +344,11 @@ def test_each_matrix_row_keeps_the_block_heading_above_it() -> None:
     ]
     with pytest.raises(figures.Missing, match="under no block heading"):
         figures.row_blocks(lines, 1, 6, [2], "a.tex")
+    # A commented-out heading is no heading, and a heading may hold braces of its own.
+    lines[3] = "% " + lines[3]
+    assert figures.row_blocks(lines, 1, 6, [5], "a.tex") == [("Harness effect (model held constant)", 2)]
+    lines[3] = "\\multicolumn{4}{c|}{\\emph{Model effect (\\textsc{gpt})}} \\\\"
+    assert figures.row_blocks(lines, 1, 6, [5], "a.tex")[0][0].startswith("Model effect (")
 
 
 def test_the_matrix_slide_groups_rows_by_block() -> None:

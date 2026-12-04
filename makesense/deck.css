@@ -380,8 +380,7 @@ table.data tr.leak-row { outline: 3px solid var(--risk); outline-offset: -3px; }
 
 /* The matrix's comparison blocks: a heading row above each. */
 table.data tr.group-row th { padding-top: 6px; font-style: italic; font-weight: 600; color: var(--label); border-bottom: 1px solid var(--line); }
-/* Three heading rows join its ten: tighter rows, and the source note beside the table, above the back link. */
-#faq-matrix .small-table th, #faq-matrix .small-table td { padding-top: 3px; padding-bottom: 3px; }
+/* Three heading rows join its ten: the source note sits beside the table, above the back link. */
 #faq-matrix .split { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: end; }
 #faq-matrix .split .footnote { margin: 0; }
 .phone #faq-matrix .split { grid-template-columns: 1fr; }

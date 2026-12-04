@@ -570,7 +570,7 @@ def to_lists(node):
     return node
 
 
-HEADING = re.compile(r"\\multicolumn\{\d+\}\{\w+\}\{\\emph\{(.+?)\}\}")
+HEADING = re.compile(r"\\multicolumn\{\d+\}\{[^}]*\}\{\\emph\{(.+)\}\}\s*\\\\")
 
 
 def row_blocks(lines: list[str], first: int, last: int, rows: list[int], name: str) -> list[tuple[str, int]]:
@@ -579,7 +579,11 @@ def row_blocks(lines: list[str], first: int, last: int, rows: list[int], name: s
     The paper weighs only contrasts within a block, so the slide keeps the headings; a row under
     no heading stops the build.
     """
-    headings = [(i, plain(m.group(1))) for i in range(first + 1, last) if (m := HEADING.search(lines[i - 1]))]
+    headings = [
+        (i, plain(m.group(1)))
+        for i in range(first + 1, last)
+        if not lines[i - 1].lstrip().startswith("%") and (m := HEADING.search(lines[i - 1]))
+    ]
     out = []
     for row in rows:
         above = [(i, h) for i, h in headings if i < row]

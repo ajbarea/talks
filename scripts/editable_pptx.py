@@ -6,7 +6,9 @@ This export opens the web deck in Chromium at 1920x1080 with every fragment show
 its end state, reads what each slide draws, and rebuilds it from native parts: every run of text
 becomes a text box at its place and size (font, weight, colour and alignment kept), every filled
 or bordered box a rectangle, every dot an oval, and a figure drawn in SVG its own rectangles,
-lines and text. An SVG with no text (a QR code, a title drawing) goes in as a picture. Each talk
+lines and text. An SVG with no text, or with a part pptx cannot draw natively (a curve, a polygon,
+an image), goes in as a picture, as do images, canvases, videos and embedded pages; what CSS draws
+in ::before and ::after is read like any element. Each talk
 slide's speaker notes hold its script.md section with today's figures; a backup slide's hold its
 short notes.
 
@@ -34,7 +36,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import script_length  # noqa: E402
 
 EMU = 9525  # one CSS pixel of the 1280x720 slide canvas; 1280 of them span 13.333 in
-FONTS = {"mono": "Atkinson Hyperlegible Mono", "sans": "Atkinson Hyperlegible Next"}
+FONTS = {"mono": "Courier New", "sans": "Arial"}  # when the page names no font family
 ALIGN = {"center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT, "end": PP_ALIGN.RIGHT, "justify": PP_ALIGN.JUSTIFY}
 
 # Runs in the page: list what slide i draws, once SHOW has put it on screen whole.
@@ -153,7 +155,7 @@ def add_text(slide, it: dict, ground: list[float], jumps: list | None = None) ->
         f.size = Pt(round(r["size"] * 0.75 * 2) / 2)
         f.bold = r["w"] >= 600
         f.italic = r["i"]
-        f.name = FONTS[r["f"]]
+        f.name = r.get("fn") or FONTS[r["f"]]
         col = rgb(r["c"], ground)
         if col is not None:
             f.color.rgb = col
@@ -213,8 +215,10 @@ def export(talk: str, out: pathlib.Path) -> int:
                 if it["kind"] in ("box", "oval"):
                     add_box(slide, it, ground)
                 elif it["kind"] == "edge" and it["dash"] in ("dashed", "dotted"):
-                    x2, y2 = it["x"] + it["w"], it["y"] + it["h"]
-                    add_line(slide, it["x"], it["y"], x2, y2, it["lw"], rgb(it["c"], ground), it["dash"], False)
+                    # Along the border's centre line: a bar wider than tall is a horizontal rule.
+                    x, y, w, h = it["x"], it["y"], it["w"], it["h"]
+                    ends = (x, y + h / 2, x + w, y + h / 2) if w >= h else (x + w / 2, y, x + w / 2, y + h)
+                    add_line(slide, *ends, it["lw"], rgb(it["c"], ground), it["dash"], False)
                 elif it["kind"] == "edge":  # a one-sided border: a filled bar of its width
                     bar = {
                         "x": it["x"],
@@ -241,9 +245,9 @@ def export(talk: str, out: pathlib.Path) -> int:
                     )
                 elif it["kind"] == "pic":
                     shot = pathlib.Path(tmp) / f"s{i}-{it['shot']}.png"
-                    page.locator(f"section >> nth={i}").locator(f"svg[data-shot='{it['shot']}']").screenshot(
-                        path=str(shot), omit_background=True
-                    )
+                    page.locator(f".reveal .slides > section >> nth={i}").locator(
+                        f"[data-shot='{it['shot']}']"
+                    ).screenshot(path=str(shot), omit_background=True)
                     slide.shapes.add_picture(str(shot), emu(it["x"]), emu(it["y"]), emu(it["w"]), emu(it["h"]))
                 elif it["kind"] == "text":
                     add_text(slide, it, ground, jumps)
@@ -253,6 +257,9 @@ def export(talk: str, out: pathlib.Path) -> int:
     for slide, run, target in jumps:
         if target in ids:
             link_to_slide(slide, run, prs.slides[ids.index(target)])
+        else:
+            print(f"warning: a link to #/{target} names no slide; left as plain text", file=sys.stderr)
+    prs.core_properties.author = prs.core_properties.last_modified_by = ""
     prs.save(out)
     return n
 

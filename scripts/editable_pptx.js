@@ -13,12 +13,41 @@
     return a < 0.05 ? null : [+m[0], +m[1], +m[2], a];
   };
   const skip = (el) => el.closest('aside.notes, .rail, .deck-home, .deck-fullscreen');
+  // What CSS draws in ::before and ::after (a checkbox, a rule under a title, the arrow of a back
+  // link) becomes a real span with the pseudo-element's computed style, so the passes below read
+  // it like any element; the pseudo-element itself is then switched off. counter() is taken as
+  // the item's place among its siblings.
+  const said = (el, content) => [...content.matchAll(/"((?:[^"\\]|\\.)*)"|attr\(([\w-]+)\)|counters?\(/g)]
+    .map((m) => (m[1] !== undefined ? m[1].replace(/\\(.)/g, '$1')
+      : m[2] ? el.getAttribute(m[2]) || ''
+      : String([...el.parentElement.children].filter((c) => c.tagName === el.tagName).indexOf(el) + 1)))
+    .join('');
+  if (!document.getElementById('pptx-pseudo-off')) {
+    const off = document.createElement('style');
+    off.id = 'pptx-pseudo-off';
+    off.textContent = '[data-pptx-before]::before, [data-pptx-after]::after { content: none !important; }';
+    document.head.appendChild(off);
+  }
+  for (const el of [...s.querySelectorAll('*')]) {
+    if (skip(el) || el.closest('svg') || el.hasAttribute('data-pptx-pseudo')) continue;
+    for (const which of ['before', 'after']) {
+      const cs = getComputedStyle(el, '::' + which);
+      if (!cs.content || cs.content === 'none' || cs.content === 'normal' || cs.display === 'none') continue;
+      const span = document.createElement('span');
+      for (const prop of cs) span.style.setProperty(prop, cs.getPropertyValue(prop));
+      span.setAttribute('data-pptx-pseudo', '');
+      span.textContent = said(el, cs.content);
+      el.setAttribute('data-pptx-' + which, '');
+      if (which === 'before') el.prepend(span); else el.append(span);
+    }
+  }
   const visible = (cs) => cs.visibility !== 'hidden' && cs.display !== 'none' && +cs.opacity > 0.05;
   const shown = (el) => {
     const r = el.getBoundingClientRect();
     return visible(getComputedStyle(el)) && r.width > 0 && r.height > 0;
   };
   const fam = (cs) => (/mono/i.test(cs.fontFamily) ? 'mono' : 'sans');
+  const face = (cs) => cs.fontFamily.split(',')[0].replace(/["']/g, '').trim();
   // Shapes stack in document order, as the page paints them; outlines paint over every shape.
   const order = new Map([...s.querySelectorAll('*')].map((el, n) => [el, n]));
   const z = (el) => order.get(el) || 0;
@@ -135,7 +164,7 @@
       if (!runs.length && b.tagName === 'LI') txt = marker(b) + txt.trimStart();
       if (rects.length) prev = rects[rects.length - 1];
       runs.push({t: txt, size: parseFloat(cs.fontSize) * k, sup: !!t.parentElement.closest('sup'),
-        w: +cs.fontWeight, i: cs.fontStyle === 'italic', c: rgba(cs.color), f: fam(cs),
+        w: +cs.fontWeight, i: cs.fontStyle === 'italic', c: rgba(cs.color), f: fam(cs), fn: face(cs),
         u: /underline/.test(cs.textDecorationLine), ...link(t.parentElement.closest('a')), br: brAfter(t, b)});
     }
     if (L > R) continue;
@@ -152,6 +181,12 @@
   const native = (el) => /^(rect|circle|ellipse|line|text|tspan|g|defs|marker|title|desc)$/.test(el.tagName)
     || (el.tagName === 'path' && STRAIGHT.test(el.getAttribute('d') || ''));
   let shots = 0;
+  // Images, canvases, videos and embedded pages go in as pictures of themselves.
+  for (const media of s.querySelectorAll('img, canvas, video, iframe')) {
+    if (skip(media) || !shown(media)) continue;
+    media.setAttribute('data-shot', String(shots));
+    out.items.push({kind: 'pic', ...P(media.getBoundingClientRect()), z: z(media), shot: shots++});
+  }
   for (const svg of s.querySelectorAll('svg')) {
     if (skip(svg) || !shown(svg) || svg.parentElement.closest('svg')) continue;
     const r = P(svg.getBoundingClientRect());
@@ -175,7 +210,7 @@
       const ctm = el.getScreenCTM();
       if (el.tagName === 'text') {
         out.items.push({kind: 'text', ...q, z: 2e6 + z(el), runs: [{t: el.textContent, size: parseFloat(cs.fontSize) * unit,
-          w: +cs.fontWeight, i: cs.fontStyle === 'italic', c: fill, f: fam(cs)}],
+          w: +cs.fontWeight, i: cs.fontStyle === 'italic', c: fill, f: fam(cs), fn: face(cs)}],
           align: cs.textAnchor === 'middle' ? 'center' : cs.textAnchor === 'end' ? 'right' : 'left',
           rot: Math.round(Math.atan2(ctm.b, ctm.a) * 180 / Math.PI), lh: null, one: true});
       } else if (el.tagName === 'line' || el.tagName === 'path') {

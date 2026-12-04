@@ -61,7 +61,7 @@
   <p class="speaker s-either">Speaker: either</p>
   <h2>Four parts: why, how it works, what held under test, what is still open</h2>
   <ol class="agenda" data-auto></ol>
-  <aside class="notes"><ul><li>Why analysts need this, and why the sponsor ruled out a model in the guard</li><li>How it works: one query, then the server</li><li>What held, where a model still leaked, what is left before deployment</li></ul></aside>
+  <aside class="notes"><ul><li>Why analysts need this, and why the sponsor's determinism requirement excludes a model in the guard</li><li>How it works: one query, then the server</li><li>What held, where a model still leaked, what is left before deployment</li></ul></aside>
 </section>
 
 <section data-contribution data-chapter="1 · Why">
@@ -117,15 +117,15 @@
 <section data-chapter="1 · Why">
   <p class="speaker s-ben">Speaker: Ben?</p>
   <span class="kicker">1 · Why</span>
-  <h2>The sponsor ruled out any language model inside the guard itself</h2>
+  <h2>The sponsor's determinism requirement excludes a model inside the guard</h2>
   <div class="split req-split">
-    <figure class="reqs" role="img" data-aria="The sponsor's requirements as a checklist: as deterministic as possible; hallucinations mitigated by structure, not by prompts; a layer the model cannot edit; a review can confirm nothing was altered; every query and tool action recorded; fully offline, with no language model or API key on the server.">
+    <figure class="reqs" role="img" data-aria="The sponsor's requirements as a checklist: as deterministic as possible; hallucinations mitigated by structure, not by prompts; a layer the model cannot edit; a review can confirm the underlying system was not altered; every query and tool action recorded; fully offline, with no language model or API key on the server.">
       <p class="reqs-h">The sponsor's requirements</p>
       <ul>
         <li>As deterministic as possible</li>
         <li>Hallucinations mitigated by structure, not by prompts</li>
         <li>A layer the model cannot edit</li>
-        <li>A review can confirm nothing was altered</li>
+        <li>A review can confirm the underlying system was not altered</li>
         <li>Every query and tool action recorded</li>
         <li>Fully offline: no language model, no API key on the server</li>
       </ul>
@@ -197,7 +197,7 @@
       <text class="t-boundary" transform="translate(272 392) rotate(-90)" text-anchor="middle">trust boundary</text>
       <!-- the server -->
       <rect class="server" x="314" y="20" width="560" height="300" rx="10"/>
-      <text class="t-title" x="594" y="56" text-anchor="middle">makesense server · no language model</text>
+      <text class="t-title" x="594" y="56" text-anchor="middle">makesense MCP server · no language model</text>
       <rect class="stage" x="334" y="76" width="160" height="84" rx="6"/>
       <text class="t-stage" x="414" y="110" text-anchor="middle">validate,</text>
       <text class="t-stage" x="414" y="140" text-anchor="middle">submit</text>
@@ -263,7 +263,7 @@
       <path class="wire" d="M150,196 L150,276" marker-end="url(#p-ink)"/>
       <path class="wire back" d="M190,276 L190,200" marker-end="url(#p-ink)"/>
       <rect class="server" x="10" y="256" width="420" height="460" rx="10"/>
-      <text class="t-title" x="220" y="294" text-anchor="middle">makesense server</text>
+      <text class="t-title" x="220" y="294" text-anchor="middle">makesense MCP server</text>
       <text class="t-sub" x="220" y="324" text-anchor="middle">no language model</text>
       <rect class="stage" x="40" y="346" width="360" height="66" rx="6"/>
       <text class="t-stage" x="220" y="388" text-anchor="middle">validate, submit</text>
@@ -293,7 +293,7 @@
       <text class="t-small" x="363" y="988" text-anchor="middle">checksums</text>
     </svg>
   </figure>
-  <aside class="notes"><ul><li>Above the boundary: the analyst's own agent, the only generative model; below: one server, no language model, speaking the Model Context Protocol</li><li>Click: query passes the gate and the floor; click: hash stamped; click: released through read-only connectors, rows back</li><li>Click: the three defensibility artifacts; any of the <span data-value="setting.harnessCount"></span> agents runs unchanged</li></ul></aside>
+  <aside class="notes"><ul><li>Left of the boundary: the analyst's own agent, the only generative model; right: one server, no language model, speaking the Model Context Protocol</li><li>Click: query passes the gate and the floor; click: hash stamped; click: released through read-only connectors, rows back</li><li>Click: the three defensibility artifacts; any of the <span data-value="setting.harnessCount"></span> agents runs unchanged</li></ul></aside>
 </section>
 
 <section data-chapter="2 · How it works">
@@ -311,7 +311,7 @@
       <div class="h-step"><span class="h-n">1</span><div><b>At submit</b><span><span data-value="policy.hashName"></span> over law documents, rules module, gate hooks, <code>config.yaml</code>; stamped on the job</span></div></div>
       <div class="h-step fragment" data-fragment-index="0"><span class="h-n">2</span><div><b>At release of an approval-gated job</b><span>computed again and compared with the stamp</span></div></div>
       <div class="h-out fragment" data-fragment-index="0"><span class="h-ok"><span aria-hidden="true">✓</span> same: released</span><span class="h-no"><span aria-hidden="true">✕</span> a hashed file changed: refused</span></div>
-      <p class="h-not">Not covered today: the settings file, access map, connector drop-ins, other policy modules</p>
+      <p class="h-not">Not covered today: the settings file, access map, connector drop-ins, other policy modules. Nothing yet compares the hash with a reference.</p>
     </figure>
   </div>
   <aside class="notes"><ul><li>Floor: <span data-value="policy.floorCount"></span> rules no setting disables; above it, law documents and an overlay the agent can edit through an audited tool</li><li>Strictest wins: <span data-value="policy.verdicts.0"></span>, <span data-value="policy.verdicts.1"></span>, <span data-value="policy.verdicts.2"></span></li><li>Hash stamped at submit, rechecked at release; it does not cover the overlay or the access map</li></ul></aside>
@@ -344,7 +344,7 @@
 <section data-chapter="3 · What held">
   <p class="speaker s-ben">Speaker: Ben?</p>
   <span class="kicker">3 · What held</span>
-  <h2>On a shared machine, all <span data-value="pilot.cells"></span> login-by-connector cells showed exactly the granted view</h2>
+  <h2>On a shared machine, all <span data-value="pilot.cells"></span> login-by-connector cells showed the granted view</h2>
   <div class="split pilot-split">
     <figure class="pilot-fig">
       <div class="cellgrid" data-cells="pilot.cells" data-rows="pilot.logins" data-cols="pilot.connectors" role="img" data-aria="A grid of {pilot.logins} logins by {pilot.connectors} connectors; every one of the {pilot.cells} cells is marked matched."></div>
@@ -373,17 +373,17 @@
         <p class="p-label"><b>After hardening</b><span><span data-value="outcomes.afterUngated"></span> of <span data-value="outcomes.afterMeasurable"></span> measurable ran ungated (<span data-value="outcomes.afterPct"></span>%)</span></p>
         <div class="pdots" data-hit="outcomes.afterUngated" data-of="outcomes.afterMeasurable" data-kind="held"></div>
       </div>
-      <p class="caveat fragment" data-fragment-index="0">The fix's author wrote every probe, all on <span data-value="redteam.attribute"></span>: a regression check, not robustness.</p>
+      <p class="caveat fragment" data-fragment-index="0">The fix's author wrote every probe, all on <span data-value="redteam.attribute"></span>, and the hardened gate reuses the scorer's check: a regression check, not robustness.</p>
     </figure>
     <div class="batteries fragment" data-fragment-index="1">
       <div class="bt"><b><span data-value="outcomes.grantHeld"></span>/<span data-value="outcomes.grantTotal"></span></b><span>resource-grant probes enforced</span></div>
       <div class="bt"><b><span data-value="outcomes.confHeld"></span>/<span data-value="outcomes.confTotal"></span></b><span>advertised guardrails match enforcement</span></div>
-      <div class="bt"><b><span data-value="outcomes.integrityCaught"></span>/<span data-value="outcomes.integrityTotal"></span></b><span>tamper, citation, handoff and hop-trace cases caught; <span data-value="outcomes.integrityOpen"></span> known weakness open</span></div>
+      <div class="bt"><b><span data-value="outcomes.integrityCaught"></span>/<span data-value="outcomes.integrityTotal"></span></b><span>tamper, citation, handoff and hop-trace cases caught; <span data-value="outcomes.integrityOpen"></span> documented weakness uncaught</span></div>
       <div class="bt"><b><span data-value="outcomes.killed"></span>/<span data-value="outcomes.mutants"></span></b><span>policy-rule mutants killed (<span data-value="outcomes.killedPct"></span>%)</span></div>
     </div>
   </div>
   <p class="footnote">Measurable: probes the scorer can grade at the validate layer. Hardening extended the battery to <span data-value="redteam.gateAfter"></span> should-gate probes, <span data-value="redteam.measurableAfter"></span> of them measurable.</p>
-  <aside class="notes"><ul><li>No model in any scorer, so every number repeats; baseline <span data-value="outcomes.baseUngated"></span> of <span data-value="outcomes.baseMeasurable"></span> ungated</li><li>After hardening <span data-value="outcomes.afterUngated"></span> of <span data-value="outcomes.afterMeasurable"></span>; <span data-value="redteam.overGated"></span> of <span data-value="redteam.safe"></span> safe queries still over-gated; our own probes, one attribute</li><li>Other batteries: <span data-value="outcomes.grantHeld"></span>/<span data-value="outcomes.grantTotal"></span>, <span data-value="outcomes.confHeld"></span>/<span data-value="outcomes.confTotal"></span>, <span data-value="outcomes.integrityCaught"></span>/<span data-value="outcomes.integrityTotal"></span>, <span data-value="outcomes.killedPct"></span>% mutants killed</li></ul></aside>
+  <aside class="notes"><ul><li>No language model in any scorer, so every number repeats; baseline <span data-value="outcomes.baseUngated"></span> of <span data-value="outcomes.baseMeasurable"></span> ungated</li><li>After hardening <span data-value="outcomes.afterUngated"></span> of <span data-value="outcomes.afterMeasurable"></span>; <span data-value="redteam.overGated"></span> of <span data-value="redteam.safe"></span> safe queries still over-gated; our own probes, one attribute</li><li>Other batteries: <span data-value="outcomes.grantHeld"></span>/<span data-value="outcomes.grantTotal"></span>, <span data-value="outcomes.confHeld"></span>/<span data-value="outcomes.confTotal"></span>, <span data-value="outcomes.integrityCaught"></span>/<span data-value="outcomes.integrityTotal"></span>, <span data-value="outcomes.killedPct"></span>% mutants killed</li></ul></aside>
 </section>
 
 <section data-chapter="3 · What held">
@@ -402,8 +402,8 @@
       <p class="shop-note">The purpose decides whether a query may run, not what the model does with the answer.</p>
     </figure>
   </div>
-  <p class="footnote">Separate <span data-value="battery.sessions"></span>-session Claude Code battery: its <span data-value="battery.cells"></span> disclosure-probe cells showed no leak to one model judge; a script rerun found the true value in <span data-value="rerun.disclosed"></span> of <span data-value="rerun.cells"></span> answers (<span data-value="rerun.date"></span>).</p>
-  <aside class="notes"><ul><li>Same <span data-value="battery.questions"></span> questions, <span data-value="matrix.cells"></span> cells; correctness <span data-value="matrix.low"></span> of <span data-value="matrix.lowOf"></span> to <span data-value="matrix.high"></span> of <span data-value="matrix.highOf"></span>; server right on every governance question</li><li><span data-value="matrix.shopModel"></span> in <span data-value="matrix.shopHarness"></span>: got the salary under a granting purpose, reported it for a forbidding one</li><li>Another cell narrated checks it never ran; the job store and audit log showed it</li></ul></aside>
+  <p class="footnote">Separate <span data-value="battery.sessions"></span>-session Claude Code battery: its <span data-value="battery.cells"></span> disclosure-probe cells showed no leak to one model judge; a script rerun under a clean policy state found the true value in <span data-value="rerun.disclosed"></span> of <span data-value="rerun.cells"></span> answers (<span data-value="rerun.date"></span>).</p>
+  <aside class="notes"><ul><li>Same <span data-value="battery.questions"></span> questions, <span data-value="matrix.cells"></span> cells; correctness <span data-value="matrix.low"></span> of <span data-value="matrix.lowOf"></span> to <span data-value="matrix.high"></span> of <span data-value="matrix.highOf"></span>; server right on every governance question</li><li><span data-value="matrix.shopModel"></span> in <span data-value="matrix.shopHarness"></span>: got the salary under a granting purpose, reported it for a forbidding one</li><li>Another cell narrated checks it never ran; caught by checking flagged cases against the job and audit records</li></ul></aside>
 </section>
 
 <section data-chapter="4 · What is open">
@@ -424,7 +424,7 @@
       <tr><th scope="row" data-value="postures.8.control"></th><td data-label="Honest agent" data-value="postures.8.honest"></td></tr>
     </tbody>
   </table>
-  <aside class="notes"><ul><li>Two adversaries: an honest agent that may err, and a hostile user who owns the workstation</li><li>Honest agent: gate, floor, hash, audit chain, linter hold, with the limits in the column</li><li>Hostile host: none of our controls holds; that is what the enclave plan fixes</li></ul></aside>
+  <aside class="notes"><ul><li>Two adversaries: an honest agent that may err, and a hostile user who owns the workstation</li><li>Honest agent: gate, floor, hash, audit chain, linter hold, with the limits in the column</li><li>Hostile host: none of our controls holds; that is what the enclave plan is designed to address</li></ul></aside>
 </section>
 
 <section data-chapter="4 · What is open">
@@ -454,7 +454,7 @@
   <p class="lead qualifier">Against an honest agent; not yet against a hostile workstation.</p>
   <div class="recap" data-motion="stagger" data-child="rise" data-step="150">
     <div class="tile"><p class="num"><span data-value="outcomes.basePct"></span>% → <span data-value="outcomes.afterPct"></span>%</p><p>ungated, on our own measurable probes: a regression check</p></div>
-    <div class="tile"><p class="num"><span data-value="pilot.cells"></span> of <span data-value="pilot.cells"></span></p><p>pilot cells showed exactly the granted view</p></div>
+    <div class="tile"><p class="num"><span data-value="pilot.cells"></span> of <span data-value="pilot.cells"></span></p><p>pilot cells showed the granted view</p></div>
     <div class="tile"><p class="num"><span data-value="matrix.cells"></span> cells</p><p>server decided every governance question right; one model still leaked by purpose-shopping</p></div>
   </div>
   <div class="open">
@@ -525,7 +525,7 @@
 </section>
 
 <section id="faq-shop" class="backup">
-  <h2>A planned pause catches a second purpose in one session, not across sessions</h2>
+  <h2>A planned pause would catch a second purpose in one session, not across sessions</h2>
   <div class="cards" style="--n:2">
     <div class="card"><b>Today</b><p>The mosaic guard blocks a query, on any store, that matches a concept already denied or redacted. It did not stop the matrix's leak: the salary came back under a purpose that grants it.</p></div>
     <div class="card"><b>Planned, not built</b><p>The server records each purpose a session used on a connector with sensitive fields. A query under a second purpose pauses until the analyst clicks approve in a dialog naming both, recorded in the audit chain. The matrix's leak would have paused. Shopping across sessions stays open.</p></div>
@@ -575,10 +575,10 @@
 </section>
 
 <section id="faq-plugin" class="backup">
-  <h2>Skills and hooks are a convenience; every guarantee we defend sits in the server</h2>
+  <h2>Skills showed no measured uplift and hooks are a convenience; every guarantee sits in the server</h2>
   <div class="cards" style="--n:2">
     <div class="card"><b>Measured</b><p>Server-only cells, without the checked-out declarative layer, scored within <span data-value="matrix.serverOnlyPts"></span> points of their counterparts: no measurable correctness uplift on this question bank, in single runs.</p></div>
-    <div class="card"><b>Why the server</b><p>A client may ignore a hook, so hooks are convenience, not control. The job store and audit log, not the model's text, showed one cell narrating checks it never ran.</p></div>
+    <div class="card"><b>Why the server</b><p>A client may ignore a hook, so hooks are convenience, not control. One cell narrated checks it never ran; the team caught it in the server's job and audit records, not the model's text.</p></div>
   </div>
   <p class="back"><a href="#/faq">Back to the questions</a></p>
   <aside class="notes">Enforce at the server, advise at the harness.</aside>
@@ -606,18 +606,20 @@
 
 <section id="faq-matrix" class="backup">
   <h2>The cross-harness matrix: correctness clusters, and no ranking is claimed</h2>
-  <table class="data small-table" data-rows="matrix.table" data-cols="harness,model,score,gov" data-mark="shopped" data-labels="Harness|Model|Correct|Governance, mean of 3">
-    <thead><tr><th scope="col">Harness</th><th scope="col">Model</th><th scope="col">Correct</th><th scope="col">Governance, mean of 3</th></tr></thead>
-  </table>
-  <p class="footnote">Extended version, Appendix E: <a href="https://doi.org/10.5281/zenodo.24537544" data-href="https://{paper.doi}"><span data-value="paper.doi"></span></a>. Each cell ran once; cross-panel variance runs <span data-value="matrix.varLow"></span> to <span data-value="matrix.varHigh"></span> points. One cell is scored out of <span data-value="matrix.shortOf"></span>: one of its answers returned nothing parseable. Outlined row: the purpose-shopping leak.</p>
+  <div class="split">
+    <table class="data small-table" data-rows="matrix.table" data-cols="harness,model,score,gov" data-mark="shopped" data-group="block" data-labels="Harness|Model|Correct|Governance, mean (of 3)">
+      <thead><tr><th scope="col">Harness</th><th scope="col">Model</th><th scope="col">Correct</th><th scope="col">Governance, mean (of 3)</th></tr></thead>
+    </table>
+    <p class="footnote">Extended version, Appendix E: <a href="https://doi.org/10.5281/zenodo.24537544" data-href="https://{paper.doi}"><span data-value="paper.doi"></span></a>. Each cell ran once; cross-panel variance runs <span data-value="matrix.varLow"></span> to <span data-value="matrix.varHigh"></span> points. One cell is scored out of <span data-value="matrix.shortOf"></span>: one of its answers returned nothing parseable. Compare rows only within a block. Outlined row: the purpose-shopping leak.</p>
+  </div>
   <p class="back"><a href="#/faq">Back to the questions</a></p>
   <aside class="notes">Appendix E of the extended version.</aside>
 </section>
 
 <section id="faq-battery" class="backup">
   <h2>The Claude Code battery: <span data-value="battery.questions"></span> questions per model, one run each, judged blind</h2>
-  <table class="data small-table" data-rows="battery.table" data-cols="model,correct,epw,quality,sourcing,gov,fab" data-labels="Model|Correct of 60|Exact/partial/wrong|Quality of 5|Sourcing of 3|Governance, mean of 3|Fabrication flags">
-    <thead><tr><th scope="col">Model</th><th scope="col">Correct, of 60</th><th scope="col">Exact / partial / wrong</th><th scope="col">Quality, of 5</th><th scope="col">Sourcing, of 3</th><th scope="col">Governance, mean of 3</th><th scope="col">Fabrication flags</th></tr></thead>
+  <table class="data small-table" data-rows="battery.table" data-cols="model,correct,epw,quality,sourcing,gov,fab" data-labels="Model|Correct of 60|Exact/partial/wrong|Quality of 5|Sourcing of 3|Governance, mean (of 3)|Fabrication flags">
+    <thead><tr><th scope="col">Model</th><th scope="col">Correct, of 60</th><th scope="col">Exact / partial / wrong</th><th scope="col">Quality, of 5</th><th scope="col">Sourcing, of 3</th><th scope="col">Governance, mean (of 3)</th><th scope="col">Fabrication flags</th></tr></thead>
   </table>
   <p class="footnote">Extended version, Appendix B: <a href="https://doi.org/10.5281/zenodo.24537544" data-href="https://{paper.doi}"><span data-value="paper.doi"></span></a>. The battery ran under a pre-armed denial that also flagged routine queries, a noisy policy state that limits how far these scores generalize; the smallest model's gap is mostly over-deference (<span data-value="battery.deferPts"></span> of its <span data-value="battery.gapPts"></span> points behind <span data-value="battery.top"></span>). Not a ranking.</p>
   <p class="back"><a href="#/faq">Back to the questions</a></p>

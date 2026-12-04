@@ -18,7 +18,8 @@
   // <table data-rows="matrix.table" data-cols="harness,model,correct,gov">: one row per entry, each
   // cell bound to its path; the head row is written in the page. data-labels names each column for
   // the phone, where a row stacks into labelled lines. data-mark names a true/false column that
-  // outlines its row (the purpose-shopping leak).
+  // outlines its row (the purpose-shopping leak). data-group names a column whose change starts a
+  // heading row spanning the table (the matrix's comparison blocks).
   for (const table of document.querySelectorAll("table[data-rows]")) {
     const rows = get(table.dataset.rows);
     if (!Array.isArray(rows) || !rows.length) {
@@ -28,8 +29,14 @@
     const cols = table.dataset.cols.split(",");
     const labels = (table.dataset.labels || "").split("|");
     const mark = table.dataset.mark;
+    const group = table.dataset.group;
     const body = el("tbody", {}, table);
     rows.forEach((row, i) => {
+      if (group && (i === 0 || row[group] !== rows[i - 1][group])) {
+        if (typeof row[group] !== "string") fail(`${table.dataset.rows}.${i}.${group} is not text`);
+        const head = el("tr", { class: "group-row" }, body);
+        el("th", { colspan: String(cols.length), scope: "colgroup", "data-value": `${table.dataset.rows}.${i}.${group}` }, head);
+      }
       if (mark && typeof row[mark] !== "boolean") fail(`${table.dataset.rows}.${i}.${mark} is not true or false`);
       const tr = el("tr", mark && row[mark] ? { class: "leak-row" } : {}, body);
       cols.forEach((col, j) => {

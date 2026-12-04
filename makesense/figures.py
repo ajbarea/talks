@@ -505,9 +505,11 @@ def build() -> Paper:
     cells = p.rows(A, first, last, 4)
     if len(cells) != p.values["matrix"]["cells"]:
         raise Missing(f"{A}: tab:xharness has {len(cells)} rows, the text says {p.values['matrix']['cells']}")
+    blocks = row_blocks(p.lines[A], first, last, [line for _, _, line in cells], A)
     for k, (row, daggered, line) in enumerate(cells):
         for key, cell in zip(("harness", "model", "correct", "gov"), row, strict=True):
             p.put(f"matrix.table.{k}.{key}", number(cell) if key == "correct" else cell, f"{A}:{line}")
+        p.put(f"matrix.table.{k}.block", blocks[k][0], f"{A}:{blocks[k][1]}")
         out_of = short if daggered else full
         p.put(f"matrix.table.{k}.outOf", out_of, f"{A}:{dagger_line if daggered else outof_line}")
         p.put(f"matrix.table.{k}.score", f"{row[2]} of {out_of}", f"{A}:{line}")
@@ -568,6 +570,25 @@ def to_lists(node):
     return node
 
 
+HEADING = re.compile(r"\\multicolumn\{\d+\}\{\w+\}\{\\emph\{(.+?)\}\}")
+
+
+def row_blocks(lines: list[str], first: int, last: int, rows: list[int], name: str) -> list[tuple[str, int]]:
+    """Each table row's group heading (the emphasized multicolumn line above it) and its line.
+
+    The paper weighs only contrasts within a block, so the slide keeps the headings; a row under
+    no heading stops the build.
+    """
+    headings = [(i, plain(m.group(1))) for i in range(first + 1, last) if (m := HEADING.search(lines[i - 1]))]
+    out = []
+    for row in rows:
+        above = [(i, h) for i, h in headings if i < row]
+        if not above:
+            raise Missing(f"{name}:{row}: a table row under no block heading")
+        out.append((above[-1][1], above[-1][0]))
+    return out
+
+
 def bound_paths() -> set[str]:
     """Every data path the deck or its script names: data-* attributes and data-aria templates in
     index.html, {path} in script.md."""
@@ -582,8 +603,8 @@ def bound_paths() -> set[str]:
         if not cols:
             raise Missing(f"a data-rows table with no data-cols: {tag}")
         refs.update(f"{rows.group(1)}.*.{col}" for col in cols.group(1).split(","))
-        if mark := re.search(r'data-mark="([^"]+)"', tag):
-            refs.add(f"{rows.group(1)}.*.{mark.group(1)}")
+        for extra in re.findall(r'data-(?:mark|group)="([^"]+)"', tag):
+            refs.add(f"{rows.group(1)}.*.{extra}")
     rest = re.sub(r"<table\b[^>]*\bdata-rows=[^>]*>", "<table>", html)
     for value in re.findall(r'data-(?:value|dots|of|range|scale|hit|rows|cells10|cells|cols)="([^"]+)"', rest):
         refs.update(t for t in value.split() if re.fullmatch(r"[A-Za-z][\w.]*", t))

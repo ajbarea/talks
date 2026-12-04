@@ -1,17 +1,18 @@
-# IMPL: makesense deck, independent pass + editable copy for Ben, 2026-12-03
+# IMPL: makesense deck, independent pass + editable copy for Ben, 2026-12-04
 
-Branch makesense/independent-review, issue #183. HOLD stays (LAS review pending; never delete it).
+#184 merged (dbef622), issue #183 closed. HOLD stays (LAS review pending; never delete it).
 
 ## Done
-- ✅ Claims read against barea.tex + appendices.tex (not SOURCES.md): fixed "model-free" (paper: makesense has learned extractors; titles 7, 15 now "deterministic"), "no model" -> "no language model" (script 5, 11, 15; slide 5), "strictest verdict first", "three records" -> defensibility artifacts, "would have caught" -> "would have paused at its second purpose", "advertised guardrails match enforcement", survey stores wording, "rather than wait for an analyst cohort".
-- ✅ Questions at the end (graphe:slides rule), not "stop us any time".
-- ✅ 1920 + 390 read: slide 18 source line overlapped "Back to the questions" (moved under its table); phone slide 7 "trust boundary" label crossed the up arrow (wires moved left). Gates: 0 blockers.
-- ✅ Timing: 1,905 words, 13.6 min at 140 wpm; AAAI-27 Feb 16-23 Montréal, no slot length published (searched 12-03 evening).
-- ✅ scripts/editable_pptx.py (+ .js, `make editable`): native text, boxes, SVG lines/text; script in notes. Tests: tests/test_editable_pptx.py.
+- ✅ Two readers against barea.tex + appendices.tex: every number matched; 11 claims narrowed to the paper's wording (slide 5 requirement, not a sponsor ruling; hash has no reference yet; gate reuses the scorer's check; "would catch"; flagged cases cross-checked; script 7 left/right).
+- ✅ Matrix backup keeps the paper's three comparison blocks (figures.py `row_blocks`, figs.js `data-group`).
+- ✅ 1920 + 390 read: slide 13 phone order, slide 27 source note beside its table. Gates: 0 blockers, 0 warnings. Script 1,921 words, 13.7 min (cap 14).
+- ✅ Editable export: CSS ::before/::after as real shapes, media as pictures, in-deck jumps. Google Slides copy on AJ's RIT Drive ("makesense IAAI-27 talk (draft for Ben)"), 29 thumbnails checked, shared with Ben (editor).
+- ✅ Review: code-review medium + 2 elenchus rounds (round 2 clean) + verify of the last fixes.
+- ✅ AJ's RIT draft points to the Slides copy with the PDF attached; unsent.
 
 ## Next
-- 📋 Final upload to RIT Drive as "makesense IAAI-27 talk (draft for Ben)", check 29 thumbnails, share with Ben (editor), update AJ's draft (unsent), needs-you line.
-- 📋 PR (engine:opus), elenchus to clean, merge.
+- 📋 AJ sends the draft; Ben picks his slides; set or delete the speaker tags, then LAS slide review (needs-you).
+- 📋 Exporter folds into graphe `pptx --editable` (techne#497); then talks drops its copy.
 
 ## Verify
 - `uv run pytest -q tests/test_editable_pptx.py tests/test_makesense_figures.py tests/test_script_length.py`; `python3 makesense/figures.py --check`; `python3 scripts/script_length.py makesense --check`.

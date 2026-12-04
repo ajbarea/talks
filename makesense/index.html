@@ -18,11 +18,8 @@
 <div class="reveal">
 <div class="slides">
 
-<!-- Speaker tags (class="speaker"): who presents each slide, AJ, Ben or either, while the split
-     is open. Delete the tags once it is settled. -->
 
 <section class="title-slide">
-  <p class="speaker s-either">Speaker: either</p>
   <div class="title-text">
     <h1><span data-value="paper.name"></span></h1>
     <p class="subtitle"><span data-value="paper.title"></span></p>
@@ -58,14 +55,12 @@
 </section>
 
 <section>
-  <p class="speaker s-either">Speaker: either</p>
   <h2>Four parts: why, how it works, what held under test, what is still open</h2>
   <ol class="agenda" data-auto></ol>
   <aside class="notes"><ul><li>Why analysts need this, and why the sponsor's determinism requirement excludes a model in the guard</li><li>How it works: one query, then the server</li><li>What held, where a model still leaked, what is left before deployment</li></ul></aside>
 </section>
 
 <section data-contribution data-chapter="1 · Why">
-  <p class="speaker s-aj">Speaker: AJ</p>
   <span class="kicker">1 · Why</span>
   <h2>We moved enforcement out of the model, into a server overseers can check</h2>
   <div class="point">
@@ -87,7 +82,6 @@
 </section>
 
 <section data-chapter="1 · Why">
-  <p class="speaker s-ben">Speaker: Ben?</p>
   <span class="kicker">1 · Why</span>
   <h2>An analyst's evidence about one person sits in many systems, crossed by hand</h2>
   <div class="panels">
@@ -115,7 +109,6 @@
 </section>
 
 <section data-chapter="1 · Why">
-  <p class="speaker s-ben">Speaker: Ben?</p>
   <span class="kicker">1 · Why</span>
   <h2>The sponsor's determinism requirement excludes a model inside the guard</h2>
   <div class="split req-split">
@@ -146,7 +139,6 @@
 </section>
 
 <section data-chapter="2 · How it works">
-  <p class="speaker s-aj">Speaker: AJ</p>
   <span class="kicker">2 · How it works</span>
   <h2>Same analyst, same query: the declared purpose alone decides what comes back</h2>
   <figure class="purpose-fig" role="img" data-aria="One query for one player's medical record, sent three times with three declared purposes. Under {worked.0.purpose} the gate decides {worked.0.gate} and the analyst sees: {worked.0.sees}. Under {worked.1.purpose}: {worked.1.gate}, and the analyst sees: {worked.1.sees}. Under {worked.2.purpose}: {worked.2.gate}, and the analyst sees: {worked.2.sees}.">
@@ -174,7 +166,6 @@
 </section>
 
 <section data-chapter="2 · How it works">
-  <p class="speaker s-aj">Speaker: AJ</p>
   <span class="kicker">2 · How it works</span>
   <h2>Only the agent is generative; a deterministic server decides each query routed to it</h2>
   <figure class="arch-fig">
@@ -297,7 +288,6 @@
 </section>
 
 <section data-chapter="2 · How it works">
-  <p class="speaker s-aj">Speaker: AJ</p>
   <span class="kicker">2 · How it works</span>
   <h2>A floor no setting can disable, and a hash tying each job to its rules</h2>
   <div class="split floor-split">
@@ -318,7 +308,6 @@
 </section>
 
 <section data-chapter="2 · How it works">
-  <p class="speaker s-aj">Speaker: AJ</p>
   <span class="kicker">2 · How it works</span>
   <h2>One workup: <span data-value="workup.queries"></span> queries, <span data-value="workup.stores"></span> stores, a single hash, <span data-value="workup.shortcuts"></span> shortcut the linter caught</h2>
   <figure class="workup" role="img" data-aria="One governed workup of one player across {workup.stores} stores, each with its own identifier: {workup.ids.0.id} in {workup.ids.0.store}, {workup.ids.1.id} in {workup.ids.1.store}, {workup.ids.2.id} in {workup.ids.2.store}. {workup.facts} facts were corroborated across independent stores: a {workup.hr}-home-run {workup.season} season in {workup.hrA} and {workup.hrB}, and a {workup.fact2} in {workup.bdA} and {workup.bdB}. Below: {workup.queries} queries, each {policy.verdicts.0}, under a single governance hash; the audit chain verified afterward; the report linter caught {workup.shortcuts} sourcing shortcut, which was repaired.">
@@ -342,7 +331,6 @@
 </section>
 
 <section data-chapter="3 · What held">
-  <p class="speaker s-ben">Speaker: Ben?</p>
   <span class="kicker">3 · What held</span>
   <h2>On a shared machine, all <span data-value="pilot.cells"></span> login-by-connector cells showed the granted view</h2>
   <div class="split pilot-split">
@@ -360,7 +348,6 @@
 </section>
 
 <section data-chapter="3 · What held">
-  <p class="speaker s-aj">Speaker: AJ</p>
   <span class="kicker">3 · What held</span>
   <h2>Scored by code, ungated probes fell from <span data-value="outcomes.baseUngated"></span> of <span data-value="outcomes.baseMeasurable"></span> measurable to <span data-value="outcomes.afterUngated"></span> of <span data-value="outcomes.afterMeasurable"></span></h2>
   <div class="split outcomes-split">
@@ -387,7 +374,6 @@
 </section>
 
 <section data-chapter="3 · What held">
-  <p class="speaker s-ben">Speaker: Ben?</p>
   <span class="kicker">3 · What held</span>
   <h2>Across <span data-value="matrix.harnesses"></span> harnesses and <span data-value="matrix.models"></span> models the server decided right, yet one model leaked</h2>
   <div class="split matrix-split">
@@ -407,7 +393,6 @@
 </section>
 
 <section data-chapter="4 · What is open">
-  <p class="speaker s-ben">Speaker: Ben?</p>
   <span class="kicker">4 · What is open</span>
   <h2>Today's controls hold against an honest agent, not against a hostile workstation</h2>
   <table class="postures" role="table" aria-label="Which controls hold under which posture">
@@ -428,7 +413,6 @@
 </section>
 
 <section data-chapter="4 · What is open">
-  <p class="speaker s-ben">Speaker: Ben?</p>
   <span class="kicker">4 · What is open</span>
   <h2>Next, the server moves to a steward's host, then into the air-gapped enclave</h2>
   <ol class="path" role="list">
@@ -449,7 +433,6 @@
 </section>
 
 <section data-conclusion>
-  <p class="speaker s-either">Speaker: either</p>
   <h2>Rules in a deterministic server make an off-the-shelf agent defensible enough to pilot</h2>
   <p class="lead qualifier">Against an honest agent; not yet against a hostile workstation.</p>
   <div class="recap" data-motion="stagger" data-child="rise" data-step="150">
@@ -468,7 +451,6 @@
 </section>
 
 <section class="closing">
-  <p class="speaker s-either">Speaker: either</p>
   <div class="close-text">
   <h2>Thank you</h2>
   <p class="asks">We're glad to take questions.</p>

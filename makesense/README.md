@@ -8,7 +8,7 @@ The talk is written for **15 minutes plus 5 minutes of questions**. That is an a
 
 ## Who presents what
 
-Each slide carries a speaker tag (`<p class="speaker">`): AJ, Ben? or either. The Ben? slides are the ones Ben may take; the script says "we" throughout, so either presenter can read any section. Once the split is settled, set the tags to the final names or delete them all (the comment at the top of `index.html` marks them).
+AJ and Ben settle the split between themselves; the slides carry no speaker names. The talk falls into two halves at the outline's parts (why and how it works, slides 1 to 9; what held under test and what is still open, slides 10 to 14), and the script says "we" throughout, so either presenter can read any section.
 
 ## Where the numbers come from
 
@@ -25,7 +25,7 @@ scads-makesense is private, so CI has no checkout and skips this check; run it l
 
 ## Before Montréal
 
-The slides need LAS pre-publication review before they are presented, after the split is settled. Delete the speaker tags first, so the reviewed slides are the presented ones.
+The slides need LAS pre-publication review before they are presented, after the split is settled, so the reviewed slides are the presented ones.
 
 ## Rehearsal
 

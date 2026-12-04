@@ -1,35 +1,21 @@
-# IMPL: makesense IAAI-27 oral talk deck, 2026-12-03
+# IMPL: makesense deck, independent pass + editable copy for Ben, 2026-12-03
 
-Branch makesense-iaai27. New talk `makesense/` (15 min + 5 Q&A assumed; AAAI-27 and IAAI-27 pages rechecked 12-03: still no presenter instructions, template or slot length).
+Branch makesense/independent-review, issue #183. HOLD stays (LAS review pending; never delete it).
 
 ## Done
-- ✅ `figures.py` reads every number from scads-makesense `barea.tex` + `appendices.tex` (one-line match or fail) into `data/readings.js`; `data/SOURCES.md` gives file:line per value; CI skips (private repo).
-- ✅ Each figures check has an [id] and a paper or slide edit in the tests that trips it; a value read but neither shown nor checked stops the build.
-- ✅ 16 talk slides + 13 backup (FAQ re-sourced to the final paper); speaker tags AJ / Ben? / either.
-- ✅ Figure 1 redrawn (animated: gate, floor verdict, hash stamped, released; phone variant); outcomes as probe dots + battery tiles.
-- ✅ Slides gates: 0 blockers, 0 warnings (phone text at 12px or more, slide 14 fits 360px); 24 REVIEW items kept (technical room; numbers are the claims).
-- ✅ Script 1,904 words (13.6 min at 140 wpm), cap 14; rehearsal track 11.7 min (keryx bf_emma).
-
-## Review
-- ✅ Round 1 (/code-review medium + Opus claims auditor + Opus elenchus reader): fixed in d3a9dee.
-- ✅ Round 2: fixes in cc534be + 0433a4f.
-- ✅ Round 3 (code-review medium: 10, Opus claims reader: 1 Should-fix "every rule" + minors): fixed in 660fbf1, 612766b.
-- ✅ Round 4 (code-review medium + Opus verifier): no Blocking/Should-fix; minors fixed in 60e0c32 and the next commit.
-- ✅ Final verify pass: one Should-fix (four check parts with no tripping edit, vacuous-guard again); structural fix: `Paper.same` declares each part and a test needs one [id]:part edit per part.
-- ✅ Verify of aa0362b: coverage test passed with no parts recorded; now asserts the three many-part checks are declared (mutation: dropping part recording goes red). Loop closed at the round ceiling.
-
-## Deferred-findings ledger
-- wrong-altitude: bound_paths/prune is in three talks' figures.py; a shared scripts/ helper is future work (no issue yet). Same for the path walk in figs.js get / tests _resolves.
-- public-release-before-sponsor-review: every claim comes from the public, LAS-cleared paper; LAS slide review is AJ's step before Montreal (needs-you).
-- Paper is final (camera-ready accepted 12-01), so these latent checks are not added: slide 6 lane marks and slide 14 "we are here" by position; slide 13 "None holds" typed over postures.*.hostile; backup headers' typed denominators; [spread] compares raw counts as the caption does; a decimal ending in 0 stays a string; "the two added probes" typed; unhyphenated "twenty four" would read 4.
-- Local `make check` without scads-makesense stops at figures (CI skips): same design as federated-agents' SPHRAGIS.
-- Not a finding: "Elasticsearch" on slide 7 comes from the paper's Figure 1 (figures/figure1.tex).
+- ✅ Claims read against barea.tex + appendices.tex (not SOURCES.md): fixed "model-free" (paper: makesense has learned extractors; titles 7, 15 now "deterministic"), "no model" -> "no language model" (script 5, 11, 15; slide 5), "strictest verdict first", "three records" -> defensibility artifacts, "would have caught" -> "would have paused at its second purpose", "advertised guardrails match enforcement", survey stores wording, "rather than wait for an analyst cohort".
+- ✅ Questions at the end (graphe:slides rule), not "stop us any time".
+- ✅ 1920 + 390 read: slide 18 source line overlapped "Back to the questions" (moved under its table); phone slide 7 "trust boundary" label crossed the up arrow (wires moved left). Gates: 0 blockers.
+- ✅ Timing: 1,905 words, 13.6 min at 140 wpm; AAAI-27 Feb 16-23 Montréal, no slot length published (searched 12-03 evening).
+- ✅ scripts/editable_pptx.py (+ .js, `make editable`): native text, boxes, SVG lines/text; script in notes. Tests: tests/test_editable_pptx.py.
 
 ## Next
-- 📋 CI, merge, live check; PDF export; `make tts TALK=makesense` to fleet-briefing rehearsal/; Ben email draft; needs-you lines.
+- 📋 Final upload to RIT Drive as "makesense IAAI-27 talk (draft for Ben)", check 29 thumbnails, share with Ben (editor), update AJ's draft (unsent), needs-you line.
+- 📋 PR (engine:opus), elenchus to clean, merge.
 
 ## Verify
-- `python3 makesense/figures.py --check`; `python3 scripts/script_length.py makesense --check`; `uv run pytest -q tests/test_makesense_figures.py`; slides.py check makesense/index.html --backup-from 17.
+- `uv run pytest -q tests/test_editable_pptx.py tests/test_makesense_figures.py tests/test_script_length.py`; `python3 makesense/figures.py --check`; `python3 scripts/script_length.py makesense --check`.
+- `make editable TALK=makesense OUT=/tmp/m.pptx` (heavy: browser).
 
 # IMPL: QFL talk fits the Dec 10 slot and ends on the lab, 2026-11-24
 

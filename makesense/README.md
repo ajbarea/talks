@@ -4,7 +4,7 @@ The oral talk for "makesense: Governed Agentic Sensemaking over Heterogeneous Da
 
 ## The slot
 
-The talk is written for **15 minutes plus 5 minutes of questions**. That is an assumption: on December 2 and again on December 3, 2026, the IAAI-27 call, the AAAI-27 attendance page and the AAAI-27 main page published no presenter instructions, slide template or minute allocation, only that one author must register and present in person. Re-check https://aaai.org/conference/aaai/aaai-27/ when the program is posted, and change `CAP_MINUTES["makesense"]` in `scripts/script_length.py` and the script if the slot differs. The script reads at about 13.6 minutes at 140 words a minute (`make script-length`).
+The talk is written for **15 minutes plus 5 minutes of questions**. That is an assumption: on December 2 and again on the evening of December 3, 2026, the IAAI-27 call, the AAAI-27 attendance page and the AAAI-27 main page published no presenter instructions, slide template or minute allocation, only that one author must register and present in person. AAAI-27 runs February 16 to 23, 2027, in Montréal. Re-check https://aaai.org/conference/aaai/aaai-27/ when the program is posted, and change `CAP_MINUTES["makesense"]` in `scripts/script_length.py` and the script if the slot differs. The script reads at about 13.6 minutes at 140 words a minute (`make script-length`).
 
 ## Who presents what
 
@@ -18,6 +18,10 @@ Every number and table cell on the slides and in `script.md` comes from the came
     python3 makesense/figures.py --check   # fails when stale
 
 scads-makesense is private, so CI has no checkout and skips this check; run it locally after any change to the paper or the slides. The extended version is public at https://doi.org/10.5281/zenodo.24537544.
+
+## Editing with a co-presenter
+
+`make editable TALK=makesense OUT=/tmp/makesense.pptx` writes a .pptx whose text, tables and figures stay editable (the architecture figure in its final state), with each slide's script section in its speaker notes. Imported into Google Slides it gives co-presenters a copy to split and comment on; edits made there come back to `index.html` and `script.md` by hand.
 
 ## Before Montréal
 

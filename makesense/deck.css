@@ -331,7 +331,7 @@ table.postures { width: 100%; border-collapse: collapse; font-size: 0.64em; }
 table.data tr.leak-row { outline: 3px solid var(--risk); outline-offset: -3px; }
 .card.limit { border-color: var(--risk-line); border-top-width: 5px; }
 .card.limit b { color: var(--risk-ink); }
-#faq-probes .split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+#faq-probes .split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; align-items: start; }
 .phone #faq-probes .split { grid-template-columns: 1fr; }
 .closing .thanks { margin-top: 16px; }
 
@@ -369,7 +369,8 @@ table.data tr.leak-row { outline: 3px solid var(--risk); outline-offset: -3px; }
 .arch-fig .t-sub { font-size: 26px; fill: var(--muted); }
 .phone .arch-fig .t-small { font-size: 24px; }
 .backup .footnote { position: static; margin-top: 12px; }
-#faq-matrix .small-table th, #faq-matrix .small-table td { padding-top: 3px; padding-bottom: 3px; }
+#faq-matrix .small-table th, #faq-matrix .small-table td,
+#faq-probes .small-table th, #faq-probes .small-table td { padding-top: 3px; padding-bottom: 3px; }
 .phone .verdicts code, .phone .s-n { font-size: 1em; }
 .phone .arch-fig .t-body, .phone .arch-fig .t-agent { font-size: 23.5px; }
 .phone .pilot-fig figcaption, .phone table.postures, .phone .h-not, .phone .st-status, .phone .disclaimer { font-size: 0.66em; }

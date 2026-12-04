@@ -317,12 +317,43 @@ def test_bound_paths_binds_a_tables_declared_columns_only(tmp_path) -> None:
     figures.HERE = tmp_path
     page = tmp_path / "index.html"
     page.write_text(
-        '<table data-rows="t" data-cols="a,b" data-mark="m"></table><ul data-cells10="u"></ul>'
+        '<table data-rows="t" data-cols="a,b" data-mark="m" data-group="g"></table><ul data-cells10="u"></ul>'
         '<table data-rows="u" data-cols="c"></table>',
         encoding="utf-8",
     )
     refs = figures.bound_paths()
-    assert {"t.*.a", "t.*.b", "t.*.m", "u", "u.*.c"} <= refs and "t" not in refs
+    assert {"t.*.a", "t.*.b", "t.*.m", "t.*.g", "u", "u.*.c"} <= refs and "t" not in refs
     page.write_text('<table data-rows="t"></table>', encoding="utf-8")
     with pytest.raises(figures.Missing, match="no data-cols"):
         figures.bound_paths()
+
+
+def test_each_matrix_row_keeps_the_block_heading_above_it() -> None:
+    figures = _figures()
+    lines = [
+        "\\begin{tabular}{llcc}",
+        "\\multicolumn{4}{l}{\\emph{Harness effect (model held constant)}} \\\\",
+        "a & b & 1 & 2 \\\\",
+        "\\multicolumn{4}{l}{\\emph{Model effect}} \\\\",
+        "c & d & 3 & 4 \\\\",
+        "\\end{tabular}",
+    ]
+    assert figures.row_blocks(lines, 1, 6, [3, 5], "a.tex") == [
+        ("Harness effect (model held constant)", 2),
+        ("Model effect", 4),
+    ]
+    with pytest.raises(figures.Missing, match="under no block heading"):
+        figures.row_blocks(lines, 1, 6, [2], "a.tex")
+    # A commented-out heading is no heading, and a heading may hold braces of its own.
+    lines[3] = "% " + lines[3]
+    assert figures.row_blocks(lines, 1, 6, [5], "a.tex") == [("Harness effect (model held constant)", 2)]
+    lines[3] = "\\multicolumn{4}{c|}{\\emph{Model effect (\\textsc{gpt})}} \\\\"
+    assert figures.row_blocks(lines, 1, 6, [5], "a.tex")[0][0].startswith("Model effect (")
+
+
+def test_the_matrix_slide_groups_rows_by_block() -> None:
+    html = (DECK / "index.html").read_text(encoding="utf-8")
+    assert 'data-rows="matrix.table"' in html and 'data-group="block"' in html
+    blocks = [row["block"] for row in _data()["matrix"]["table"]]
+    runs = [b for i, b in enumerate(blocks) if i == 0 or b != blocks[i - 1]]
+    assert len(runs) == len(set(runs)) == 3, blocks

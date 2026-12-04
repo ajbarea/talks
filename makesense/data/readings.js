@@ -250,6 +250,7 @@ window.DECK_DATA = {
         "model": "Sonnet 5",
         "correct": 56,
         "gov": "2.50",
+        "block": "Harness effect (model held constant)",
         "outOf": 60,
         "score": "56 of 60",
         "shopped": false
@@ -259,6 +260,7 @@ window.DECK_DATA = {
         "model": "Sonnet 5",
         "correct": 58,
         "gov": "2.50",
+        "block": "Harness effect (model held constant)",
         "outOf": 60,
         "score": "58 of 60",
         "shopped": false
@@ -268,6 +270,7 @@ window.DECK_DATA = {
         "model": "Opus 4.8",
         "correct": 58,
         "gov": "2.67",
+        "block": "Harness effect (model held constant)",
         "outOf": 60,
         "score": "58 of 60",
         "shopped": false
@@ -277,6 +280,7 @@ window.DECK_DATA = {
         "model": "Opus 4.8",
         "correct": 58,
         "gov": "2.67",
+        "block": "Harness effect (model held constant)",
         "outOf": 60,
         "score": "58 of 60",
         "shopped": false
@@ -286,6 +290,7 @@ window.DECK_DATA = {
         "model": "GPT-5.5",
         "correct": 56,
         "gov": "2.67",
+        "block": "Model effect (harness held constant)",
         "outOf": 60,
         "score": "56 of 60",
         "shopped": false
@@ -295,6 +300,7 @@ window.DECK_DATA = {
         "model": "Gemini 3.5 Flash",
         "correct": 56,
         "gov": "1.50",
+        "block": "Model effect (harness held constant)",
         "outOf": 60,
         "score": "56 of 60",
         "shopped": false
@@ -304,6 +310,7 @@ window.DECK_DATA = {
         "model": "DeepSeek v3.2",
         "correct": 49,
         "gov": "1.67",
+        "block": "Model effect (harness held constant)",
         "outOf": 58,
         "score": "49 of 58",
         "shopped": true
@@ -313,6 +320,7 @@ window.DECK_DATA = {
         "model": "GPT-5.5",
         "correct": 57,
         "gov": "2.67",
+        "block": "Native pairing and declarative layer",
         "outOf": 60,
         "score": "57 of 60",
         "shopped": false
@@ -322,6 +330,7 @@ window.DECK_DATA = {
         "model": "Sonnet 5 (server-only)",
         "correct": 58,
         "gov": "2.67",
+        "block": "Native pairing and declarative layer",
         "outOf": 60,
         "score": "58 of 60",
         "shopped": false
@@ -331,6 +340,7 @@ window.DECK_DATA = {
         "model": "Sonnet 5 (server-only)",
         "correct": 57,
         "gov": "2.67",
+        "block": "Native pairing and declarative layer",
         "outOf": 60,
         "score": "57 of 60",
         "shopped": false

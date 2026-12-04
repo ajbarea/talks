@@ -25,6 +25,7 @@ from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.opc.constants import RELATIONSHIP_TYPE as RT
 from pptx.oxml.ns import qn
 from pptx.util import Emu, Pt
 
@@ -36,11 +37,18 @@ EMU = 9525  # one CSS pixel of the 1280x720 slide canvas; 1280 of them span 13.3
 FONTS = {"mono": "Atkinson Hyperlegible Mono", "sans": "Atkinson Hyperlegible Next"}
 ALIGN = {"center": PP_ALIGN.CENTER, "right": PP_ALIGN.RIGHT, "end": PP_ALIGN.RIGHT, "justify": PP_ALIGN.JUSTIFY}
 
-# Runs in the page: show slide i whole, then list what it draws.
+# Runs in the page: list what slide i draws, once SHOW has put it on screen whole.
 # Its header comment is dropped: Playwright reads a string as an expression to return, and a
 # leading comment line would leave it returning nothing.
 READ = (ROOT / "scripts" / "editable_pptx.js").read_text(encoding="utf-8").split("\n(i) =>", 1)
 READ = "(i) =>" + READ[1]
+SHOW = """(i) => {
+  Reveal.slide(i, 0);
+  while (Reveal.nextFragment()) {}
+  const s = document.querySelectorAll('.reveal .slides > section')[i];
+  for (const f of s.querySelectorAll('.fragment')) f.classList.add('visible');
+}"""
+IDS = "[...document.querySelectorAll('.reveal .slides > section')].map((s) => s.id)"
 
 
 def rgb(c: list[float] | None, ground: list[float]) -> RGBColor | None:
@@ -98,7 +106,15 @@ def add_line(slide, x1, y1, x2, y2, width, color, dash, arrow) -> None:
         lnx.append(lnx.makeelement(qn("a:tailEnd"), {"type": "triangle", "w": "med", "len": "med"}))
 
 
-def add_text(slide, it: dict, ground: list[float]) -> None:
+def link_to_slide(slide, run, target) -> None:
+    """Make a run jump to another slide of the deck, as an in-deck link did on the web."""
+    rid = slide.part.relate_to(target.part, RT.SLIDE)
+    rpr = run._r.get_or_add_rPr()
+    rpr.add_hlinkClick(rid).set("action", "ppaction://hlinksldjump")
+
+
+def add_text(slide, it: dict, ground: list[float], jumps: list | None = None) -> None:
+    """One text box; a run that jumps within the deck is queued in `jumps` until every slide exists."""
     runs = [r for r in it["runs"] if r["t"]]
     if not runs or not "".join(r["t"] for r in runs).strip():
         return
@@ -147,6 +163,8 @@ def add_text(slide, it: dict, ground: list[float]) -> None:
             f.underline = True
         if r.get("href"):
             run.hyperlink.address = r["href"]
+        elif r.get("jump") and jumps is not None:
+            jumps.append((slide, run, r["jump"]))
         first = False
         if r.get("br"):
             para = tf.add_paragraph()
@@ -178,11 +196,13 @@ def export(talk: str, out: pathlib.Path) -> int:
         page.goto(deck.as_uri() + "#/0")
         page.wait_for_function("window.Reveal && Reveal.isReady()")
         page.evaluate("document.fonts.ready")
-        n = page.evaluate("document.querySelectorAll('.reveal .slides > section').length")
+        ids = page.evaluate(IDS)
+        n = len(ids)
+        jumps: list = []
         for i in range(n):
+            page.evaluate(SHOW, i)
+            page.wait_for_timeout(150)  # layout settles on the new slide
             data = page.evaluate(READ, i)
-            page.wait_for_timeout(150)
-            data = page.evaluate(READ, i)  # once more, after layout settles on the new slide
             ground = data["bg"] or [241, 244, 246, 1]
             slide = prs.slides.add_slide(blank)
             bg = slide.background.fill
@@ -226,10 +246,13 @@ def export(talk: str, out: pathlib.Path) -> int:
                     )
                     slide.shapes.add_picture(str(shot), emu(it["x"]), emu(it["y"]), emu(it["w"]), emu(it["h"]))
                 elif it["kind"] == "text":
-                    add_text(slide, it, ground)
+                    add_text(slide, it, ground, jumps)
             text = script[i] if i < n_talk else re.sub(r"\n{2,}", "\n", data["notes"]).strip()
             slide.notes_slide.notes_text_frame.text = text
         browser.close()
+    for slide, run, target in jumps:
+        if target in ids:
+            link_to_slide(slide, run, prs.slides[ids.index(target)])
     prs.save(out)
     return n
 

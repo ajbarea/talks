@@ -58,3 +58,17 @@ def test_a_line_break_starts_a_new_paragraph():
         {"x": 0, "y": 0, "w": 200, "h": 60, "runs": [_run(t="a", br=True), _run(t="b")], "align": "left", "lh": 30}
     )
     assert [p.text for p in box.text_frame.paragraphs] == ["a", "b"]
+
+
+def test_an_in_deck_link_jumps_to_its_slide():
+    prs = Presentation()
+    first, target = (prs.slides.add_slide(prs.slide_layouts[6]) for _ in range(2))
+    item = {"x": 0, "y": 0, "w": 200, "h": 20, "runs": [_run(t="Back", jump="faq")], "align": "left"}
+    jumps: list = []
+    ep.add_text(first, item, [255, 255, 255, 1], jumps)
+    ((slide, run, to),) = jumps
+    assert to == "faq"
+    ep.link_to_slide(slide, run, target)
+    click = run._r.get_or_add_rPr().find(ep.qn("a:hlinkClick"))
+    assert click.get("action") == "ppaction://hlinksldjump"
+    assert slide.part.related_part(click.get(ep.qn("r:id"))) is target.part

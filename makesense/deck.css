@@ -307,7 +307,10 @@ table.postures { width: 100%; border-collapse: collapse; font-size: 0.64em; }
 .nh-mark { display: grid; place-items: center; width: 44px; height: 44px; color: #fff; background: var(--risk-line); border-radius: 50%; font-weight: 800; }
 .phone table.postures, .phone table.postures tbody, .phone table.postures tr, .phone table.postures td, .phone table.postures th { display: block; width: auto; }
 .phone table.postures thead { display: none; }
-.phone .postures .none-holds { margin-top: 10px; }
+/* On a phone the verdict follows the last control, not the first: row one's cells join the column. */
+.phone table.postures tbody { display: flex; flex-direction: column; }
+.phone table.postures tbody tr:first-child { display: contents; }
+.phone .postures .none-holds { order: 1; margin-top: 10px; }
 
 /* ------------------------------------------------------ path to deployment -- */
 .path { margin: 8px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: none; }

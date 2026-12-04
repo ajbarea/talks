@@ -30,6 +30,8 @@ Work already in progress, top of the queue:
 | – | Hackathon: driving a robot with one forearm | AJ's hackathon notes | in progress | record the screen, the sim and the arm, then edit | – |
 | – | Akira motorcycle-scene homage | AJ's ideas | idea | a script | – |
 | 06 | [I Test Every Skateboard Before My Nephews Get One](06-gift-test/script.md), a deadpan Short (my nephew's idea) | AJ's ideas; the mega ramp layout | published: [Short](https://youtube.com/shorts/wRF0xTj9ucE); `make videos-verify ID=wRF0xTj9ucE AI=1` passes | – | – |
+| 07 | [My AI Agents, Drawn as Rivers (Streams alpha, Dec 2026)](07-streams-alpha/script.md), avatar clips spliced with AJ's screen recording | AJ's recording of the live wall (12-04); klepsydra docs and issues | script lint-clean | AJ reads the script aloud; cut the four screen inserts; record | – |
+| 08 | Issue and PR ceremony: how every change lands (issue first, a PR with a short top a student can read and the depth folded into dropdowns, an independent review, then merge), shown on one real high-quality PR as the answer to "can AI work be trusted?" | the fleet's ceremony rules and klepsydra/techne PR history | idea | a script; pick the showcase PR, or stage one on dummy data (klepsydra `?demo` fixtures) | – |
 
 New in this track:
 

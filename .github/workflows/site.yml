@@ -64,6 +64,18 @@ jobs:
           path: .deps/techne
           persist-credentials: false
 
+      # videos/check_script.py runs graphe:vids' own script lint (no copy here to drift). Pinned
+      # apart from the slides gates above, so moving one cannot move the other.
+      - name: Check out techne, for the graphe:vids script lint
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ajbarea/techne
+          # techne #536: the lint keyed by version, Key terms and numbering rules.
+          ref: 9a8fd6f2be173b18189c87a8a45a16f084e040fc
+          path: .deps/techne-vids
+          sparse-checkout: plugins/graphe/skills/vids/scripts
+          persist-credentials: false
+
       - name: Install uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:

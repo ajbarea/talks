@@ -47,7 +47,7 @@ New in this track:
 - `NN-slug/script.md`: one video's script, both cuts.
 - `NN-slug/description.txt`, `metadata.md`: a recorded video's upload package.
 - `vids-rules.md`: the writing rules and the pre-flight checklist.
-- `check_script.py`: the lint (`make videos-check`; `make test` runs it too).
+- `check_script.py`: runs graphe:vids' own script lint from a techne checkout (`make videos-check`; `make test` runs it too).
 - `youtube_check.py`: lints each `description.txt`; `make videos-verify ID=...` checks a live page.
 - `tools/`: thumbnail and slow-zoom helpers.
 - `channel/`: the refresh of every public upload: hand-written Tier 1 descriptions in `tier1/`, the concert and gaming tables that `refresh.py` renders, and `review.md`.

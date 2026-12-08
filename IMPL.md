@@ -1,3 +1,18 @@
+# IMPL: video 09, "I Fire My AI Manager Every Few Hours (On Purpose)" (Short), 2026-12-07
+
+Branch videos/09-manager-rotation. Uploaded Unlisted: https://youtube.com/shorts/v0u94nUWJe8 (record in videos/09-manager-rotation/delivered.md).
+
+## Done
+- ✅ Script, four clips, song, local overlays and word captions, final mix, Unlisted upload (delivered.md; friction log friction-12-07.md).
+- ✅ The session's lessons landed in techne graphe:vids [#536](https://github.com/ajbarea/techne/pull/536): transcript gate, overlay renderer, bounded assembly, rules and recipes.
+- ✅ `videos/check_script.py` wraps that lint (CI pins techne 9a8fd6f at .deps/techne-vids); `vids-rules.md` and `vids-reference.md` section 7 point to the skill; the contract test names a version heading for a second cut.
+
+## Next
+- 📋 AJ watches on the phone and says go: set Public, post the pinned comment (script.md) as @AJBarea.
+
+## Verify
+- `python3 videos/check_script.py && uv run pytest -q tests/test_check_script.py`
+
 # IMPL: Claude Meetings and Claude Ship join the Claude talk, 2026-11-30
 
 Branch claude-tooling/meetings-ship (from main; #171 only adds a notes file, no overlap).

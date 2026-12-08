@@ -54,10 +54,21 @@ The sources and how strong each one is are in [research-2026-11.md](research-202
 5. Post the first comment with the links, then verify the live post.
 6. Add the post to `posts/` with a Details section: people, images, links, what was cut and why.
 
+## Replying to comments and messages
+
+1. Draft each reply in chat: short, kind, every claim taken from the paper or repo it is about. For finished projects, describe what the paper reports, never "today". Nothing is sent without AJ's okay.
+2. Click Reply under the comment so the reply threads under it and notifies the commenter.
+3. Tag inline where the name goes: "Thank you, @Christian!". Delete the tag Reply puts at the start, type `@First Last` slowly, pick the person from the list, then press Backspace right after the tag to trim it one word at a time to the first name. It stays linked. Never write the name and a tag both.
+4. Before sending, check the tag points to the commenter: the tag's member ID must open the same profile the comment links to. Several people can share a name.
+5. One reply per point. A two-part answer goes as two replies to the same comment, each with AJ's okay. LinkedIn opens one reply box per comment, so type the second after the first is sent.
+6. In the editor, Shift+Enter makes a line break. Edit by selecting text and pressing a key, never by setting the HTML.
+7. Messages (DMs) follow the same rules: draft first, one message, no follow-up corrections.
+
 ## Posts
 
 | Date | Post | Impressions (2026-11-05) |
 |---|---|---|
+| 2026-12-01 (planned) | [makesense at IAAI-27](posts/2026-12-01-makesense-iaai27.md) | not posted |
 | 2026-11-05 | [AWARE-AI Fall hackathon, Best Presentation](posts/2026-11-05-aware-ai-fall-hackathon-best-presentation.md) | new |
 | 2026-05-19 | [HackerRank Orchestrate, rank 11 of 1,349](posts/2026-05-19-hackerrank-orchestrate-rank-11.md) | 795 |
 | 2026-05-02 | [Orchestrate Triage agent](posts/2026-05-02-orchestrate-triage-agent.md) | 748 |

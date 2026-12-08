@@ -52,7 +52,7 @@ I made sure the test can't fool me. The main test must win twice: on the whole f
 
 ## 12. The datasets are stage one; federated coding agents are the goal
 
-The datasets are stage one, and I'm still collecting and checking data. On November 20th I sent the plan to MSR 2027, the Mining Software Repositories conference, as a registered report: reviewers judge the method before any test result exists, so publication rests on the method, not the answer. Reviews come in December and I revise in January. If they accept it on February 4th, I open the sealed test and the full paper goes to the journal Empirical Software Engineering before September 30th; then I build the two add-ons and try to break them, toward federated coding agents.
+The datasets are stage one, and I'm still collecting and checking data. On December 3rd I registered the study plan on the Open Science Framework, so the method and the test are on record, time-stamped, before any test data is read; the test months are still sealed. Next I open the sealed test; then I build the two add-ons and try to break them, toward federated coding agents.
 
 ## 13. Three communities decide the answer, and GitHub checks it elsewhere
 

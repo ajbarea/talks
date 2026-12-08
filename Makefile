@@ -1,6 +1,6 @@
 # Every talk is a folder holding an index.html; `site` lays them all out as one Pages site.
 # SPHRAGIS points at a sphragis checkout for the talks whose figures come from it.
-.PHONY: help setup lint fix test videos-check videos-verify script-length figures figures-check qr qr-check fonts slides-script slides-check render exports site serve site-check tts check
+.PHONY: help setup lint fix test videos-check videos-verify script-length figures figures-check qr qr-check fonts slides-script slides-check render exports editable site serve site-check tts check
 
 # A techne checkout beside this one, or beside the main checkout from a worktree; with
 # neither, the plain path, so the error names the file that is missing.
@@ -73,6 +73,10 @@ render:            ## Render one talk's slides and phone views: make render TALK
 
 exports: slides-script ## Export every talk's .pptx, .pdf and preview into _exports/
 	$(BROWSER) python scripts/exports.py _exports --slides $(SLIDES)
+
+editable: slides-script ## One talk as a .pptx with editable text and the script in the notes: make editable TALK=makesense OUT=/tmp/talk.pptx
+	@[ -n "$(TALK)" ] && [ -n "$(OUT)" ] || { echo "set TALK and OUT" >&2; exit 1; }
+	$(BROWSER) python scripts/editable_pptx.py "$(TALK)" "$(OUT)"
 
 site:              ## Lay out every talk under _site/, with the exports when they are built
 	python3 scripts/site.py _site $(if $(wildcard _exports/.talks-exports),--exports _exports)

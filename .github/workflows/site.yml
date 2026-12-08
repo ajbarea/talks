@@ -3,6 +3,8 @@
 # A talk's figures come from another repository (sphragis for Federated Agents, csci739-qfl-privacy
 # for the QFL privacy talk), so a change that makes them stale produces no event here: the daily
 # run is what catches it. A failed run publishes nothing, and the site keeps its last good version.
+# The makesense talk's figures come from a private repository CI cannot check out; its --check skips
+# here, and tests/test_makesense_figures.py checks its reader and bindings instead.
 name: Site
 
 on:

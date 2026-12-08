@@ -87,7 +87,8 @@ html:not(.phone):not(.sideways) .reveal .slides section:not(.title-slide):not(.c
 .reveal .agenda li:last-child .num { background: var(--lab); color: var(--ink); box-shadow: 0 0 0 4px var(--lab-line); }
 
 /* Title: the plan, filed and stamped, the experiment sealed behind it. */
-.title-slide .title-text { left: 8px; top: 84px; width: 680px; max-width: 680px; }
+.title-slide .title-text { left: 8px; top: 72px; width: 680px; max-width: 680px; }
+.title-slide h1 { font-size: 74px; }
 .title-slide .subtitle { margin: 26px 0 0; font-size: 31px; line-height: 1.26; color: var(--muted); }
 .title-slide .byline { margin-top: 26px; font-size: 25px; color: var(--muted); }
 .title-slide .byline b { color: var(--ink); font-size: 1.15em; }

@@ -12,6 +12,26 @@ Branch claude-tooling/meetings-ship (from main; #171 only adds a notes file, no 
 ## Verify
 - `python3 scripts/script_length.py claude-tooling --check`; `make render TALK=claude-tooling OUT=<new dir>`; `make check` with SPHRAGIS and QFL set.
 
+# IMPL: makesense deck, independent pass + editable copy for Ben, 2026-12-04
+
+#184 merged (dbef622), issue #183 closed. HOLD stays (LAS review pending; never delete it).
+
+## Done
+- ✅ Two readers against barea.tex + appendices.tex: every number matched; 11 claims narrowed to the paper's wording (slide 5 requirement, not a sponsor ruling; hash has no reference yet; gate reuses the scorer's check; "would catch"; flagged cases cross-checked; script 7 left/right).
+- ✅ Matrix backup keeps the paper's three comparison blocks (figures.py `row_blocks`, figs.js `data-group`).
+- ✅ 1920 + 390 read: slide 13 phone order, slide 27 source note beside its table. Gates: 0 blockers, 0 warnings. Script 1,921 words, 13.7 min (cap 14).
+- ✅ Editable export: CSS ::before/::after as real shapes, media as pictures, in-deck jumps. Google Slides copy on AJ's RIT Drive ("makesense IAAI-27 talk (draft for Ben)"), 29 thumbnails checked, shared with Ben (editor).
+- ✅ Review: code-review medium + 2 elenchus rounds (round 2 clean) + verify of the last fixes.
+- ✅ AJ's RIT draft points to the Slides copy with the PDF attached; unsent.
+
+## Next
+- 📋 AJ sends the draft; Ben picks his slides; set or delete the speaker tags, then LAS slide review (needs-you).
+- 📋 Exporter folds into graphe `pptx --editable` (techne#497); then talks drops its copy.
+
+## Verify
+- `uv run pytest -q tests/test_editable_pptx.py tests/test_makesense_figures.py tests/test_script_length.py`; `python3 makesense/figures.py --check`; `python3 scripts/script_length.py makesense --check`.
+- `make editable TALK=makesense OUT=/tmp/m.pptx` (heavy: browser).
+
 # IMPL: QFL talk fits the Dec 10 slot and ends on the lab, 2026-11-24
 
 Branch qfl-quality, issue #166, PR #167 (assigned ajbarea).

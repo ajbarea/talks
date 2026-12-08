@@ -1,7 +1,7 @@
 # When do quantum circuits keep federated training data private? Script
 
 <!-- budget: 1550 words -->
-<!-- 1357 spoken words by scripts/script_length.py (headings and figure keys count above): about 9.7 minutes read aloud at 140 words a minute, plus about 2 minutes of dragging controls on the three lab slides: about 12 minutes in the slot. -->
+<!-- 1399 spoken words by scripts/script_length.py (headings and figure keys count above): about 10 minutes read aloud at 140 words a minute, plus about 2 minutes of dragging controls on the three lab slides: about 12 minutes in the slot. -->
 
 ## When do quantum circuits keep federated training data private?
 
@@ -31,7 +31,7 @@ They use different circuits, attacks and definitions. So my question is narrow: 
 
 Here's the family. Each qubit gets its input as a Y rotation. Then come ℓ trainable blocks, Y and Z rotations with a chain of CNOTs. That whole unit repeats r times, which is data re-uploading, and the output is the average Z measurement.
 
-The attacker minimizes this loss: how far my guess's gradient is from the one I received. Zero means a perfect match.
+The attacker minimizes this loss: how far my guess's gradient is from the one I received. Here f is the circuit's output and y the label. Zero means a perfect match.
 
 Each attack ends one of four ways. Recovered: within {paper.recoveredRad} radians. Close: within {paper.closeRad}. Ambiguous: a different input fits just as well, so the gradient itself can't tell them apart. Stuck: the search stopped at a worse fit. Keep stuck and ambiguous apart; they mean very different things for privacy.
 
@@ -39,9 +39,9 @@ Each attack ends one of four ways. Recovered: within {paper.recoveredRad} radian
 
 This is the live lab. It's a toy: one qubit, one hidden input, running in this browser. The curve is the matching loss for every possible guess, and the blue line marks the hidden input. Each restart is a ball rolling downhill. On the sphere, the blue ring is the input and the red dot is the attacker's best guess. The number to watch is restarts that found the input.
 
-I'll drag the repetitions up, keeping the total number of trainable blocks fixed. More repetitions mean more frequencies, so more dips for a restart to get trapped in. That's Kumar's mechanism. One input is a noisy sample, so at the foot of the panel the toy runs hidden inputs one to twenty, not picked. The pies thin out as repetitions grow.
+I'll click through the circuits, keeping the total number of trainable blocks fixed. More repetitions mean more frequencies, so more dips for a restart to get trapped in. That's Kumar's mechanism. One input is a noisy sample, so at the foot of the panel the toy runs hidden inputs one to twenty, not picked. The pies thin out as repetitions grow.
 
-On the right is what the paper measured, at 8 qubits and {rq1.params} effective parameters. Recovered seeds went from {rq1.rec1} of {paper.seeds} at one repetition down to {rq1.rec8} at eight. Restarts that found the input fell from {rq1.hits1} to {rq1.hits8} of {rq1.tries}. And every one of those failures was stuck, not ambiguous.
+On the right is what the paper measured, at 8 qubits and {rq1.params} effective parameters, the angles whose gradient can be nonzero. Recovered seeds went from {rq1.rec1} of {paper.seeds} at one repetition down to {rq1.rec8} at eight. Restarts that found the input fell from {rq1.hits1} to {rq1.hits8} of {rq1.tries}. And every one of those failures was stuck, not ambiguous.
 
 ## Stuck is not private: with {budget.large} restarts, most stuck seeds gave up their input
 
@@ -51,9 +51,9 @@ The paper did the same at scale. I reran the {budget.circuits} hardest 8-qubit c
 
 ## With {rq2.lowShots} shots at 8 qubits, this attack almost always failed
 
-On a real device, the client doesn't get exact gradients. Every expectation value is estimated from shots. I'll drag the shots down. The dip lifts off zero and shifts, and the restarts' end points spread. The toy still finds nearly every input at a hundred shots; only at ten does the noise defeat it on several. One qubit is the easy end: its gradient is far larger than its shot noise.
+On a real device, the client doesn't get exact gradients. Every expectation value is estimated from shots. I'll lower the shots. The dashed curve is the exact gradient; the solid one is what the shots give. The dip lifts off zero and shifts, and the restarts' end points spread. The toy still finds nearly every input at a hundred shots; only at ten does the noise defeat it on several. One qubit is the easy end: its gradient is far larger than its shot noise.
 
-At 8 qubits, noise wins. At {rq2.lowShots} shots, at most {rq2.within8Max} seed in {paper.seeds} came within {paper.closeRad} radians, on each of the three circuits tested; at 4 qubits it was {rq2.within4Min} to {rq2.within4Max}. At 8 qubits the noise was as large as the gradient itself. One caution: that blocks this attack, and it is not a privacy guarantee. Sedrakyan, Grosshans and Kashefi show this year that quantum noise is no substitute for the calibrated noise of differentially private training.
+At 8 qubits, noise wins. Here close counts too, since a near answer still leaks. At {rq2.lowShots} shots, at most {rq2.within8Max} seed in {paper.seeds} came within {paper.closeRad} radians, on each of the three circuits tested; at 4 qubits it was {rq2.within4Min} to {rq2.within4Max}. At 8 qubits the noise was as large as the gradient itself. One caution: that blocks this attack, and it is not a privacy guarantee. Sedrakyan, Grosshans and Kashefi show this year that quantum noise is no substitute for the calibrated noise of differentially private training.
 
 ## Every batch we tried with more unknowns than effective parameters was ambiguous
 

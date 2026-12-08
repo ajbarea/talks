@@ -8,7 +8,7 @@ AJ Barea's research talks as web decks, published at https://ajbarea.github.io/t
 | Kourai Khryseai | https://ajbarea.github.io/talks/kourai-khryseai/ |
 | Seven Claude apps, one favorite | https://ajbarea.github.io/talks/claude-tooling/ |
 | Checking the Checker | https://ajbarea.github.io/talks/checking-the-checker/ |
-| Federated Agents: Step One | https://ajbarea.github.io/talks/federated-agents-step-one/ |
+| Sphragis: The Plan Before the Results | https://ajbarea.github.io/talks/federated-agents-step-one/ |
 | When Quantum Circuits Keep Data Private | https://ajbarea.github.io/talks/qfl-privacy/ |
 
 Each talk opens in any browser, with no network needed once loaded. Press `S` for the speaker
@@ -34,7 +34,8 @@ number to see every slide and jump to one. A link like `.../federated-agents/#/5
   its script the page is a cover flow (arrow keys, swipe, trackpad, wheel, drag or a click on a side
   cover; the centered talk plays its preview loop); without it, the talks are plain cards.
   `make site-check` drives the built page in Chromium: carousel roles, keys, focus, target sizes,
-  reduced motion, the no-script cards and axe.
+  reduced motion, the no-script cards and axe. To hold a talk off the public site, add a one-line
+  `HOLD` file with the reason in its folder; delete `HOLD` to publish it again.
 - `scripts/exports.py`: exports each talk as `<folder>.pptx` (one picture per slide, the script in
   the speaker notes' prompts, through `graphe:slides pptx`), `<folder>.pdf` (vector, one page per slide,
   through `graphe:slides pdf`) and a preview of its title slide. The exports are built in CI,

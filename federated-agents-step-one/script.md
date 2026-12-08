@@ -1,11 +1,11 @@
-# Federated Agents: Step One: the script
+# Sphragis: The Plan Before the Results: the script
 
 <!-- What I say on each talk slide, one section per slide in order; the slides' speaker notes are short prompts.
      ▶ marks a click: the next build step on the slide appears there.
      {path} is a figure from the deck's data; {if path}...{/if} holds only when the flag does.
      make script-length counts it; `python3 scripts/script_length.py <talk> --print` fills in today's figures. -->
 
-## 1. Federated Agents: Step One
+## 1. Sphragis: The Plan Before the Results
 
 Hi, I'm AJ. Today I want to catch you up on Sphragis, which is my study of whether a model can learn an organization's house style, and on the Registered Report I'm sending to MSR 2027. If a term isn't clear, stop me.
 

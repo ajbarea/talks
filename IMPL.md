@@ -7,8 +7,11 @@ Branch videos/09-manager-rotation. Uploaded Unlisted: https://youtube.com/shorts
 - ✅ The session's lessons landed in techne graphe:vids [#536](https://github.com/ajbarea/techne/pull/536): transcript gate, overlay renderer, bounded assembly, rules and recipes.
 - ✅ `videos/check_script.py` wraps that lint (CI pins techne 9a8fd6f at .deps/techne-vids); `vids-rules.md` and `vids-reference.md` section 7 point to the skill; the contract test names a version heading for a second cut.
 
+## v3 recut (12-08, branch vid09-v3, #194, PR #195)
+- ✅ Joins recut with techne graphe:vids `cut.py` ([techne#552](https://github.com/ajbarea/techne/pull/552)): 39.3 s, S2 to S3 gap 1.81 -> 0.44 s, S3 punched in to match S2; overlay-spec retimed; gate 98/98, -14.7 LUFS. File: Desktop `Video 09 Short\09-manager-rotation-v3.mp4` and `~/ajsoftworks/.playwright-mcp/vid09/v3/`.
+
 ## Next
-- 📋 AJ watches on the phone and says go: set Public, post the pinned comment (script.md) as @AJBarea.
+- 📋 AJ watches v3 and says which goes up: then replace or keep the Unlisted v2, set Public, post the pinned comment (script.md) as @AJBarea.
 
 ## Verify
 - `python3 videos/check_script.py && uv run pytest -q tests/test_check_script.py`

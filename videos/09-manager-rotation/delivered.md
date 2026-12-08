@@ -1,7 +1,7 @@
 <!-- budget: 900 words -->
 # I Fire My AI Manager Every Few Hours (as delivered)
 
-What the Short says and shows. Sections run oldest first: v2 is the upload, v3 the recut below. It was made on 2026-12-07 from [script.md](script.md) and uploaded Unlisted: <https://youtube.com/shorts/v0u94nUWJe8>. This file is a record, not a recording script, so the script lint skips it.
+What the Short says and shows. Sections run oldest first: v2 was the first upload, v3 the recut below and the public one. It was made on 2026-12-07 from [script.md](script.md) and uploaded Unlisted: <https://youtube.com/shorts/v0u94nUWJe8>. This file is a record, not a recording script, so the script lint skips it.
 
 - **Cut:** 42.2 s, vertical 1080x1920, four avatar clips (S1 take 2, S2 to S4 take 1), each trimmed of its silent intro and ending. S1 take 1 was dropped for saying "because, because".
 - **Spoken lines:** word for word as in the script. A faster-whisper pass over the final mix hears all 98 words once its spelling 'Heff' is read as Heph (graphe:vids `transcript_gate.py --alias heff=Heph`).
@@ -16,7 +16,7 @@ The v2 overlays are [overlay-spec.json at eaeb2c8](https://github.com/ajbarea/ta
 
 ## v3 recut (2026-12-08)
 
-AJ found the cut after 'context rot' awkward. v3 keeps every word and every overlay and tightens the joins; it is on the Desktop as `09-manager-rotation-v3.mp4` beside v2, not uploaded.
+AJ found the cut after 'context rot' awkward. v3 keeps every word and every overlay and tightens the joins. It is public at <https://youtube.com/shorts/8EvrNIcpXJ4> (2026-12-08), with the description opening "My AI manager, Heph (short for Hephaestus), runs a team of AI coding agents", so viewers learn who Heph is; script.md carries that text and lists Heph and START HERE on its Names line.
 
 | Join | v2 silence | v3 silence | What fills it in v3 |
 |---|---|---|---|

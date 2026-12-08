@@ -10,8 +10,10 @@ Branch videos/09-manager-rotation. Uploaded Unlisted: https://youtube.com/shorts
 ## v3 recut (12-08, branch vid09-v3, #194, PR #195)
 - ✅ Joins recut with techne graphe:vids `cut.py` ([techne#552](https://github.com/ajbarea/techne/pull/552)): 39.3 s, S2 to S3 gap 1.81 -> 0.44 s, S3 punched in to match S2; overlay-spec retimed; gate 98/98, -14.7 LUFS. File: Desktop `Video 09 Short\09-manager-rotation-v3.mp4` and `~/ajsoftworks/.playwright-mcp/vid09/v3/`.
 
+- ✅ v3 is public: https://youtube.com/shorts/8EvrNIcpXJ4. script.md carries the published description (Heph glossed) and `Names: 'Heph', 'START HERE'`; 02/03/04/07 list their spoken names; `.claude/skill-context.md` `## vids` names @AJBarea's channel for techne's studio_upload.py; `videos/check_script.py` registers the lint module (a dataclass needs it).
+
 ## Next
-- 📋 AJ watches v3 and says which goes up: then replace or keep the Unlisted v2, set Public, post the pinned comment (script.md) as @AJBarea.
+- 📋 Move the CI vids-lint pin (9a8fd6f) to techne#555's merge once 07's published description glosses Streams and Athena (the Names rule fails it until then), and update tests/test_check_script.py to techne main's newer messages ("under no '## ' version heading" no longer matches).
 
 ## Verify
 - `python3 videos/check_script.py && uv run pytest -q tests/test_check_script.py`

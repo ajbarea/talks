@@ -4,6 +4,7 @@ Production Mode: Mode A (Google Vids, AJ's personal avatar)
 Long version: Landscape 16:9 (1920x1080), 2:30
 Short: Vertical 9:16 (1080x1920), 50 seconds
 Delivery Tone: Friendly explainer for students and people who code a little.
+Known names: 'Google', 'FedAvg', 'Byzantine', 'Krum'
 Look: one charcoal t-shirt and two sets (the desk, the whiteboard wall), the same in every segment.
 Scope: general concepts from published papers only; nothing from unpublished lab results or papers in review.
 

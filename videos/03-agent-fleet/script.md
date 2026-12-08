@@ -4,6 +4,7 @@ Production Mode: Mode A (Google Vids, AJ's personal avatar)
 Long version: Landscape 16:9 (1920x1080), 2:30
 Short: Vertical 9:16 (1080x1920), 50 seconds
 Delivery Tone: Friendly behind-the-scenes tour for people who code a little.
+Known names: 'Claude Code', 'GitHub'
 Look: one charcoal t-shirt and two sets (the desk, the control room), the same in every segment.
 On screen: only made-up names and the two public repository links; no private repository, account, email, token or key.
 

@@ -5,6 +5,8 @@ Production Mode: Mode A (Google Vids, AJ's personal avatar), with AJ's own scree
 Long version: Landscape 16:9 (1920x1080), about 2:36 (avatar clips 2:06, screen inserts about 0:30)
 Short: none; the wall needs the full landscape frame
 Delivery Tone: Proud, warm and a little self-mocking; a progress report from a builder, for people who code a little. The point is the progression: this is the December 2026 alpha, rough edges included.
+Names: 'Streams', 'Athena'
+Known names: 'Claude Opus', 'Greek'
 Look: one relaxed-fit charcoal crew-neck t-shirt, no logos, and one set (the night desk), the same in every segment.
 On screen: the screen inserts come from AJ's recording of the live wall (`minute-of-klepsydra.mp4`, 4 Dec 2026), cropped above the Windows taskbar so no usage meter shows. Agent rows show only character names and public klepsydra and techne issue titles.
 

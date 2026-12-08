@@ -4,6 +4,8 @@ Production Mode: Mode A (Google Vids, AJ's personal avatar), a two-character bit
 Long version: Landscape 16:9 (1920x1080), 3:00
 Short: Vertical 9:16 (1080x1920), 50 seconds
 Delivery Tone: Comedy sketch with a calm explainer; for people who code a little.
+Names: 'Frankenprompt'
+Known names: 'Chroma', 'Claude Code'
 Characters (both are AJ's avatar; each segment names its character):
 - Overloaded AJ plays the AI agent: mustard hoodie covered in sticky notes, at a cluttered desk under flickering green fluorescent light. Fast, frazzled voice.
 - Calm AJ is the developer: charcoal t-shirt, at a tidy desk or whiteboard under a warm lamp. Unhurried, warm voice.

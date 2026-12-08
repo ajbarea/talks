@@ -170,7 +170,9 @@ def test_segments_in_a_cut_run_back_to_back(span: str, ok: bool) -> None:
 
 
 def test_a_new_cut_may_start_again_at_zero() -> None:
-    text = GOOD.replace("---", "---\n\n### " + second("0:00 – 0:10").replace("Segment 2", "Segment S1") + "\n---", 1)
+    # a cut restarts its numbers and its clock under its own '## ' version heading
+    short = second("0:00 – 0:10").replace("Segment 2", "Segment S1")
+    text = GOOD.replace("---", "---\n\n## Short\n\n### " + short + "\n---", 1)
     assert problems(text) == []
 
 

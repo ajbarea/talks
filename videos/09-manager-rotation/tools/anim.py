@@ -13,7 +13,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 FPS = 24
-W, H = 1080, 700
+W, H = 1080, 1440
 ASSETS = Path(sys.argv[1])
 OUT = Path(sys.argv[2])
 INTER = str(ASSETS / "font/Inter.ttf")
@@ -295,6 +295,62 @@ def s4(t, c):
               clamp((t - 6.60) / 0.08))
 
 
+
+# ---------- word-by-word captions (Vids "Word emphasis" idea, rendered here) ----------
+# (word, start, end) per scene in cut-local seconds, from faster-whisper; spellings fixed by hand.
+WORDS = {
+    "s1": "Every 0.00 0.70|few 0.70 0.96|hours, 0.96 1.26|I 1.26 1.68|fire 1.68 1.86|my 1.86 2.14|AI 2.14 2.38|manager, 2.38 2.88|Heph. 3.20 3.42|Not 4.64 5.06|because 5.06 5.32|he's 5.32 5.54|bad 5.54 5.72|at 5.72 5.88|his 5.88 6.00|job... 6.00 6.26|because 6.84 7.12|his 7.12 7.30|head 7.30 7.52|is 7.52 7.64|full. 7.64 7.90",
+    "s2": "An 0.00 0.22|AI 0.22 0.40|can 0.40 0.66|only 0.66 0.78|hold 0.78 1.06|so 1.06 1.28|much 1.28 1.48|at 1.48 1.62|once. 1.62 1.80|That's 2.18 2.28|its 2.28 2.36|context 2.36 2.64|window. 2.64 3.08|And 3.62 3.90|the 3.90 4.00|fuller 4.00 4.20|it 4.20 4.46|gets, 4.46 4.64|the 4.94 5.02|worse 5.02 5.20|it 5.20 5.38|remembers. 5.38 5.70|Anthropic 7.00 7.26|calls 7.26 7.50|that 7.50 7.78|context 7.78 8.54|rot. 8.54 8.86",
+    "s3": "So 0.60 1.16|once 1.16 1.36|Heph 1.36 1.66|passes 1.66 2.12|300,000 2.12 3.02|tokens, 3.02 3.30|he 3.84 3.90|writes 3.90 4.12|one 4.12 4.40|note 4.40 4.66|called 4.66 5.02|START 5.02 5.36|HERE. 5.36 5.70|Then 6.08 6.62|a 6.62 6.70|fresh 6.70 6.92|copy 6.92 7.22|of 7.22 7.46|him 7.46 7.60|reads 7.60 7.84|it 7.84 8.06|and 8.06 8.30|takes 8.30 8.50|over. 8.50 8.82",
+    "s4": "The 0.34 0.86|new 0.86 1.00|Heph 1.00 1.28|reads 1.28 1.52|that 1.52 1.78|one 1.78 1.98|note 1.98 2.26|and 2.26 2.90|picks 2.90 3.14|up 3.14 3.38|where 3.38 3.78|the 3.78 3.92|old 3.92 4.06|one 4.06 4.24|stopped. 4.24 4.56|So... 5.90 6.42",
+}
+CAP_Y = 1290
+CAP_FONT = inter(62, 800)
+
+
+def phrases(name):
+    words = [(w.split()[0], float(w.split()[1]), float(w.split()[2])) for w in WORDS[name].split("|")]
+    out, cur = [], []
+    for w in words:
+        cur.append(w)
+        if len(cur) == 5 or (w[0][-1] in ".,?" and len(cur) > 1) or w[0].endswith("..."):
+            out.append(cur); cur = []
+    if cur:
+        out.append(cur)
+    return out
+
+
+PHRASES = {k: phrases(k) for k in WORDS}
+
+
+def captions(name, t, c):
+    phs = PHRASES[name]
+    for k, ph in enumerate(phs):
+        t0 = ph[0][1] - 0.05
+        t1 = ph[-1][2] + 0.25
+        if k + 1 < len(phs):
+            t1 = min(t1, phs[k + 1][0][1] - 0.07)
+        if not (t0 <= t <= t1):
+            continue
+        d = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+        sp = d.textlength(" ", font=CAP_FONT)
+        widths = [d.textlength(w, font=CAP_FONT) for w, _, _ in ph]
+        tw = sum(widths) + sp * (len(ph) - 1)
+        l, tt, r, b = d.textbbox((0, 0), "Hg", font=CAP_FONT)
+        padx, pady = 34, 20
+        img = Image.new("RGBA", (int(tw + 2 * padx), (b - tt) + 2 * pady), (0, 0, 0, 0))
+        dr = ImageDraw.Draw(img)
+        dr.rounded_rectangle([0, 0, img.width - 1, img.height - 1], radius=22, fill=(16, 16, 20, 205))
+        x = padx
+        cur = max((j for j, (_, ws, _) in enumerate(ph) if ws - 0.03 <= t), default=-1)
+        for j, ((w, ws, we), wd) in enumerate(zip(ph, widths)):
+            col = (255, 214, 64, 255) if j == cur else ((255, 255, 255, 255) if j < cur else (255, 255, 255, 120))
+            dr.text((x, pady - tt), w, font=CAP_FONT, fill=col)
+            x += wd + sp
+        a = clamp((t - t0) / 0.08) * clamp((t1 - t) / 0.08)
+        place(c, shadowed(img, blur=8, offset=(0, 6), alpha=90), W // 2, CAP_Y, 1.0, 0, a)
+
+
 SCENES = {"s1": (s1, 10.2), "s2": (s2, 9.8), "s3": (s3, 11.4), "s4": (s4, 10.8)}
 
 if __name__ == "__main__":
@@ -306,5 +362,6 @@ if __name__ == "__main__":
         for i in range(int(round(dur * FPS))):
             c = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             fn(i / FPS, c)
+            captions(name, i / FPS, c)
             c.save(d / f"{i:04d}.png", compress_level=1)
         print(name, int(round(dur * FPS)), "frames")

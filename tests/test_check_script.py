@@ -169,11 +169,21 @@ def test_segments_in_a_cut_run_back_to_back(span: str, ok: bool) -> None:
     assert (not any("the one before ends" in p for p in problems(text))) is ok
 
 
-def test_a_new_cut_may_start_again_at_zero() -> None:
-    # a cut restarts its numbers and its clock under its own '## ' version heading
+def two_cuts(first_heading: str) -> str:
+    """GOOD's segment as the long cut, then a short cut restarting at S1 under '## Short'."""
     short = second("0:00 – 0:10").replace("Segment 2", "Segment S1")
     text = GOOD.replace("---", "---\n\n## Short\n\n### " + short + "\n---", 1)
-    assert problems(text) == []
+    return text.replace("### Segment 1", f"{first_heading}### Segment 1", 1)
+
+
+def test_a_new_cut_may_start_again_at_zero() -> None:
+    # every cut sits under its own '## ' version heading, and restarts its numbers and clock there
+    assert problems(two_cuts("## Long version\n\n")) == []
+
+
+def test_a_cut_under_no_version_heading_beside_a_named_one_is_refused() -> None:
+    # unheaded, the long cut would be a nameless version that --version cannot pick
+    assert any("under no '## ' version heading" in p for p in problems(two_cuts("")))
 
 
 @pytest.mark.parametrize("at, ok", [("At 0:10", True), ("At 0:11", False), ("at 0:12", False), ("At 3:00 PM", True)])

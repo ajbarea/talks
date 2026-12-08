@@ -24,7 +24,7 @@ There is no agenda slide; the map does that job, and the chapter rail follows `d
 
 ## Product icons
 
-Each product's real icon, beside its name on the five-places slide, its own slide and the which-app table. Chat, Desktop and Duet come from official listings and product pages, fetched November 9, 2026; AJ supplied Code, Science, Cowork and Design the same day (Science and Design cropped to the icon). All are shown in their true colours; the other edits are a resize and, for Desktop, trimming the store tile's empty margin. `.brand` in `deck.css` sizes them with clear space around each.
+Each product's real icon, beside its name on the places slide, its own slide and the which-app table. Chat, Desktop and Duet come from official listings and product pages, fetched November 9, 2026; AJ supplied Code, Science, Cowork and Design the same day (Science and Design cropped to the icon). All are shown in their true colours; the other edits are a resize and, for Desktop, trimming the store tile's empty margin. `.brand` in `deck.css` sizes them with clear space around each.
 
 | File (`img/`) | Product | Source |
 |---|---|---|
@@ -67,9 +67,9 @@ No launch date changed from the previous version. Facts that moved since Novembe
 Both are for Team and Enterprise plans, so both reach our lab's plan, unlike Duet. Facts checked November 30 against Anthropic's pages above:
 
 - Meetings: Google Meet only for now; Claude joins as a visible participant and posts a notice; ask aloud ("Claude, ...") or in Meet chat; docs and whiteboards built live, editable by organization members on the invite; afterward a meeting page with summary, action items, transcript and everything made, and a recap email to organization members on the invite; uses each person's connected tools with that person's permission; stays up to eight hours. Notes, transcripts and answers are included; docs and whiteboards are free through February 10, 2027; connected-tool use counts toward usage.
-- Observed on our lab's Claude organization, November 30: with no verified email domain, Claude can't join calls on its own, so you add it when the call starts. The help center describes auto-join as a personal setting and doesn't mention the domain; the slide states what we saw.
-- Ship: Code Review leaves inline comments ranked by severity (Quick, Standard or Deep per repository); PR Steward works on review feedback, failing checks and merge conflicts, never approves or merges, skips drafts, forks, bot pull requests and authors without write access by default, and can run manually with `@claude steward`; Claude Approvals reads `.claude/approvals.yml` and starts in observe mode. Each agent bills the organization's usage credits by tokens, apart from the plan; PR Steward has no spend limit until an owner sets one under Usage > Services.
-- AJ's use: Meetings for lab calls with context from his Google Drive, first on the CEDAR call on December 2, 2026. Ship as a possible first-pass reviewer beside the fleet's Opus reviewers, waiting on a lab decision because it bills lab credits; the trial plan is techne#417.
+- In our lab's calls AJ adds Claude when the call starts. The help center describes auto-join as a personal setting, and adding Claude needs the Google Calendar connection an owner switches on; the slide states only what we do.
+- Ship: Code Review leaves inline comments ranked by severity (Quick, Standard or Deep per repository); PR Steward works on review feedback, failing checks and merge conflicts, is designed not to approve or merge, skips drafts, forks, bot pull requests and authors without write access by default, and can run manually with `@claude steward`; Claude Approvals reads `.claude/approvals.yml` and starts in observe mode. Each agent bills the organization's usage credits by tokens, apart from the plan; PR Steward has no spend limit until an owner sets one under Usage > Services.
+- AJ's use: Meetings for lab calls, like the CEDAR meetings. Ship as a possible first-pass reviewer beside the fleet's Opus reviewers, waiting on a lab decision because it bills lab credits; the trial plan is techne#417.
 - The "What lab code needs" table and the "Who starts the work" map in the backup still cover the first five apps.
 
 ## Uses on the app slides

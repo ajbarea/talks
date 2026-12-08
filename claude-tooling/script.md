@@ -54,7 +54,7 @@ Claude Meetings has been a beta since November 12th, on Team and Enterprise plan
 
 ## 9. Claude Ship is for your pull requests: it reviews, fixes and approves by policy
 
-Claude Ship is the newest, since November 23rd, also on Team and Enterprise. It's for your team's pull requests on GitHub, and it's three agents. Code Review comments on the lines where it finds problems. PR Steward pushes fixes for review comments and failing checks, and it's built not to approve or merge. Claude Approvals follows a policy file you write, and you start it in a mode where it only reports what it would decide. For me, it could be a first reviewer beside the Opus reviewers I already run. The limit is the bill. It spends the organization's usage credits, and PR Steward has no limit until an owner sets one. That's lab money, so the lab decides first. Now, all seven on one page.
+Claude Ship is the newest, since November 23rd, also on Team and Enterprise. It's for your team's pull requests on GitHub, and it's three agents. Code Review comments on the lines where it finds problems. PR Steward pushes fixes for review comments and failing checks, and it's designed not to approve or merge. Claude Approvals follows a policy file you write, and you start it in a mode where it only reports what it would decide. For me, it could be a first reviewer beside the Opus reviewers I already run. The limit is the bill. It spends the organization's usage credits, and PR Steward has no spend limit of its own until an owner sets one. That's lab money, so the lab decides first. Now, all seven on one page.
 
 <!-- Sources: Introducing Claude Ship, November 23, 2026; Claude Code docs, Claude Ship, PR Steward and Set up PR Steward (checked November 30); techne #417, the trial plan. -->
 

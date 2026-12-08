@@ -1,0 +1,16 @@
+# graphe:vids session frictions (12-07, Heph d57266d6)
+- Playwright "fullscreen": browser_resize only sets the page viewport (window stays 1280x720, page overflows window). Needed CDP Browser.setWindowBounds maximized + browser_resize to content (1908x928). -> playwright.md step 1.
+- Playwright MCP screenshots only save under ~/ajsoftworks (scratchpad refused).
+- Drive MIME for Vids projects is application/vnd.google-apps.vid (not .vids); Vids home never lists trashed projects -> use Drive trashed=true search for inventory. -> vids-reference.md.
+- Two copies of check_script.py (talks/videos and graphe:vids/scripts): both passed here, but they can drift apart; one should import the other.
+- Vids AI panel shows no remaining-generation count; the skill's 'check generations remain' step has no UI path documented.
+- Duet sync cron fired mid-Vids session: both want the same Personal browser; deferred Duet until Vids is idle. Crons that drive a browser should check it is free.
+- Script gesture times are absolute video times (rule 3), but each Omni clip starts at 0: prompts need clip-relative times; the skill should say so or the lint should convert.
+- RULE CHANGE (AJ 12-07): "generate two takes" -> "one take, check it (contact sheet + transcript), retake until it passes; refine the prompt between retakes". The check is the guard, not the second take. Also: trim silly intros/endings freely; ingredients (first clip's last frame, rendered props like a START HERE note) for continuity; outfit may change freely when the script wants it.
+- Collapsed AI panel: the prompt box is inert until the 'Expand' button opens it; Avatar sits under 'Add avatar or ingredients' (tile at the left of a 4-tile popover: Avatar, Drive, Photos, Upload).
+- browser_run_code has no require(): inline file text (JSON-encode it first).
+- Viewport 1908x928 (maximized at 1920x1080) is short: the AI panel's prompt drawer collapses; screenshots need clip to the panel.
+- ci-audit report on InteFL run 47950406325: full job log refused by gh api (escape sequences), steps 7-10 missing from the archive; 'clean' covered only part of the log.
+- Panel takes list oldest-first (top) and the canvas <video> is also in the DOM: pick the newest take as the last panel video, not srcs[0].
+- Picking the newest take by DOM position is unreliable (6 <video> nodes, duplicates of inserted clips); fingerprint (md5) against known takes, or track the src list before/after Generate.
+- DANGER: with a scene selected, a take's button turns from 'Insert' to 'Replace' and silently overwrites that scene (hit 12-07; undone with Undo). Click the empty timeline / Escape to deselect before inserting, and fingerprint the canvas clip after.

@@ -19,7 +19,7 @@
 
   <!-- Left: Typography -->
   <g transform="translate(140, 360)">
-    <text x="0" y="0" font-family="'Atkinson Hyperlegible Next', system-ui, -apple-system, sans-serif" font-weight="800" font-size="76" fill="#f8fafc" letter-spacing="-0.03em">Five Claude Apps,</text>
+    <text x="0" y="0" font-family="'Atkinson Hyperlegible Next', system-ui, -apple-system, sans-serif" font-weight="800" font-size="76" fill="#f8fafc" letter-spacing="-0.03em">Seven Claude Apps,</text>
     <text x="0" y="85" font-family="'Atkinson Hyperlegible Next', system-ui, -apple-system, sans-serif" font-weight="800" font-size="76" fill="#f97316" letter-spacing="-0.03em">One Favorite</text>
     <text x="0" y="170" font-family="'Atkinson Hyperlegible Next', system-ui, -apple-system, sans-serif" font-weight="500" font-size="32" fill="#d4d4d8" letter-spacing="-0.01em">Agentic Workflows with Claude Code</text>
     <text x="0" y="240" font-family="'Atkinson Hyperlegible Next', system-ui, -apple-system, sans-serif" font-weight="600" font-size="24" fill="#fb923c" opacity="0.9" letter-spacing="0.05em">AJ BAREA · LDQIS LAB</text>

@@ -6,7 +6,7 @@ AJ Barea's research talks as web decks, published at https://ajbarea.github.io/t
 |---|---|
 | Federated Agents | https://ajbarea.github.io/talks/federated-agents/ |
 | Kourai Khryseai | https://ajbarea.github.io/talks/kourai-khryseai/ |
-| Five Claude apps, one favorite | https://ajbarea.github.io/talks/claude-tooling/ |
+| Seven Claude apps, one favorite | https://ajbarea.github.io/talks/claude-tooling/ |
 | Checking the Checker | https://ajbarea.github.io/talks/checking-the-checker/ |
 | Sphragis: The Plan Before the Results | https://ajbarea.github.io/talks/federated-agents-step-one/ |
 | When Quantum Circuits Keep Data Private | https://ajbarea.github.io/talks/qfl-privacy/ |
@@ -25,7 +25,7 @@ number to see every slide and jump to one. A link like `.../federated-agents/#/5
   agenda, figures from data, phone feed); a talk's own `deck.css` adds what is particular to it.
 - `shared/fonts/`: Atkinson Hyperlegible Next and Mono (SIL Open Font License), the shared default
   for titles, text and code, served with the decks; a talk with its own look may set the system
-  stack or its own face instead (Five Claude apps keeps Source Serif 4 in `claude-tooling/fonts/`;
+  stack or its own face instead (Seven Claude apps keeps Source Serif 4 in `claude-tooling/fonts/`;
   Kourai Khryseai keeps Marcellus in `kourai-khryseai/fonts/`, with digits drawn in Atkinson
   Hyperlegible because Marcellus's numerals read as letters).
 - `scripts/site.py`: lays every talk out as one site and writes the index page, listing each talk
@@ -49,7 +49,7 @@ green for the fix and sky blue for context, with their measurements at the top o
 overrides those tokens (`--ours`, `--risk`, `--fix`, `--neutral` and their `-line`, `-ink` and
 `-tint` variants) for the colours it wants, and adds its own title and closing rules. Checking the
 Checker has a bright-room palette. Each of the other three is a stronger version of itself, always
-on a light ground for lit rooms: Five Claude apps is calm and editorial on warm paper (ink titles
+on a light ground for lit rooms: Seven Claude apps is calm and editorial on warm paper (ink titles
 in Source Serif 4 over a thin clay rule, system fonts for text and code, the dancing robot in
 clay); Federated Agents builds on its title motif's blue and orange, with blue always what is
 shared and orange what stays private; Kourai Khryseai is a light marble-and-gold world with
@@ -91,7 +91,7 @@ days without activity; re-enable the daily run from the Actions tab if it stops.
 
 The shared look loads Atkinson Hyperlegible Next and Mono from `shared/fonts/`. A talk with its own
 display face keeps it in its own `fonts/` folder (Source Serif 4 in `claude-tooling/fonts/`,
-Marcellus in `kourai-khryseai/fonts/`). Five Claude apps, Federated Agents and Kourai Khryseai set
+Marcellus in `kourai-khryseai/fonts/`). Seven Claude apps, Federated Agents and Kourai Khryseai set
 text and code in the system font stack. On Linux, the gates and renders draw the system stack only
 in DejaVu (`scripts/fonts.conf`), the font CI's runner draws it in. Each machine resolves that stack
 to its own font, and a slide that fits in a narrower one clips in CI. `make fonts` fails when the

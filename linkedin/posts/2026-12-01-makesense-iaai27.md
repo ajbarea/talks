@@ -1,9 +1,10 @@
----
-date: 2026-12-01
-url: pending
-impressions_2026_11_05: not posted
----
+# makesense at IAAI-27 (posted Tue 2026-12-01)
 
+Published text, first comment, people and image notes, as drafted for the post.
+
+```text
+POST (Tue 12-01, about 8:00 AM ET)
+==================================
 An AI agent can query every data store an analyst is granted. In makesense, plain code, not a language model, decides which queries run.
 
 Our paper on makesense is accepted as an oral at IAAI-27, in the Emerging Applications of AI track. Ben and I present it in Montréal in February.
@@ -26,12 +27,26 @@ The extended version is in the first comment.
 
 #AgenticAI #AIGovernance #AAAI
 
-<!-- post details, not part of the post text -->
-## Details
 
-- Collaborators (invite): Ben Johnson, Jacob Tarosky, Jewel Padilla; @-tag any who are not 1st-degree. Organisation tags (pick each page from the dropdown, else leave plain text): @Laboratory for Analytic Sciences, @NC State University. Stephen and Mike (LAS): first names only, no tag. A web search found none of the three profiles, so pick each in the composer by affiliation: Ben shows NC State / LAS or Johns Hopkins (his current email is at jhu.edu); Jacob and Jewel show NC State / LAS. Check each is 1st-degree; invite only those who are.
-- Image (1200x1200, padded): Figure 1 of the paper, the architecture. Alt text: "Architecture diagram. The analyst's agentic harness (Claude Code, Codex, OpenCode, Antigravity) is the only generative model. Below a trust boundary, a deterministic MCP server with no language model gates every query, enforces policy and read-only access, and feeds an audit log, report linter and handoff bundle."
-- First comment: "Extended version, free to read: https://doi.org/10.5281/zenodo.24537544"
-- Planned: Tuesday 12-01, about 8:00 AM ET (the first hour ends before the 9:30 class).
-- Source of record: scads-makesense `makesense/manuscripts/iaai-2027/barea.tex` (branch crc-arxiv-link, the Zenodo build); LAS approved the camera-ready and extended versions in pre-publication review on 11-21.
-- Left out: any award (the Deployed Application Award is for the Deployed track only); the 8-cell judged zero-leak result (a selection a reader could over-read next to the matrix leak); "air-gapped" and "offline" (the harness's model is served separately).
+FIRST COMMENT (post right after)
+================================
+Extended version, free to read: https://doi.org/10.5281/zenodo.24537544
+
+PEOPLE
+======
+Collaborators (invite, up to 5): Ben Johnson, Jacob Tarosky, Jewel Padilla.
+  Pick each in the composer by affiliation: Ben = NC State / LAS or Johns Hopkins; Jacob and Jewel = NC State / LAS. Invite only 1st-degree connections (a web search found none of the three profiles).
+Tag two organisation pages; each @ above only links if you pick the page from LinkedIn's dropdown while typing:
+  @Laboratory for Analytic Sciences -> the LAS page at NC State
+  @NC State University -> "NC State University"
+If a page does not come up in the dropdown, delete the @ and leave the plain name.
+If Ben, Jacob or Jewel cannot be invited as collaborators (not 1st-degree), @-tag them by name in the thanks line instead.
+Stephen and Mike (LAS) are thanked by first name only, no tag.
+
+IMAGE
+=====
+makesense-figure1.png (1200x1200). Alt text:
+Architecture diagram. The analyst's agentic harness (Claude Code, Codex, OpenCode, Antigravity) is the only generative model. Below a trust boundary, a deterministic MCP server with no language model gates every query, enforces policy and read-only access, and feeds an audit log, report linter and handoff bundle.
+
+AFTER POSTING: stay for the first hour; pin this post in Featured.
+```

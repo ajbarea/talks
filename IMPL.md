@@ -1,14 +1,20 @@
 # IMPL: video 09, "I Fire My AI Manager Every Few Hours (On Purpose)" (Short), 2026-12-07
 
-Branch videos/09-manager-rotation. Uploaded Unlisted: https://youtube.com/shorts/v0u94nUWJe8 (record in videos/09-manager-rotation/delivered.md).
+Branch videos/09-manager-rotation. v2 went up Unlisted (https://youtube.com/shorts/v0u94nUWJe8); v3 is public at https://youtube.com/shorts/8EvrNIcpXJ4 (record in videos/09-manager-rotation/delivered.md).
 
 ## Done
 - ✅ Script, four clips, song, local overlays and word captions, final mix, Unlisted upload (delivered.md; friction log friction-12-07.md).
 - ✅ The session's lessons landed in techne graphe:vids [#536](https://github.com/ajbarea/techne/pull/536): transcript gate, overlay renderer, bounded assembly, rules and recipes.
 - ✅ `videos/check_script.py` wraps that lint (CI pins techne 9a8fd6f at .deps/techne-vids); `vids-rules.md` and `vids-reference.md` section 7 point to the skill; the contract test names a version heading for a second cut.
 
+## v3 recut (12-08, branch vid09-v3, #194, PR #195)
+- ✅ Joins recut with techne graphe:vids `cut.py` ([techne#552](https://github.com/ajbarea/techne/pull/552)): 39.3 s, S2 to S3 gap 1.81 -> 0.44 s, S3 punched in to match S2; overlay-spec retimed; gate 98/98, -14.7 LUFS. File: Desktop `Video 09 Short\09-manager-rotation-v3.mp4` and `~/ajsoftworks/.playwright-mcp/vid09/v3/`.
+
+- ✅ v3 is public: https://youtube.com/shorts/8EvrNIcpXJ4. script.md carries the published description (Heph glossed) and `Names: 'Heph', 'START HERE'`; 02/03/04/07 list their spoken names; `.claude/skill-context.md` `## vids` names @AJBarea's channel for techne's studio_upload.py; `videos/check_script.py` registers the lint module (a dataclass needs it).
+
 ## Next
-- 📋 AJ watches on the phone and says go: set Public, post the pinned comment (script.md) as @AJBarea.
+- 📋 Move the CI vids-lint pin (9a8fd6f) to techne#555's merge once 07's published description glosses Streams and Athena: until then the newer lint fails 07, and with it `test_every_committed_script_passes[07-streams-alpha]` and `test_main_checks_every_script_by_default`.
+- 📋 The pinned comment on the public v3 is not recorded here; check it is posted and pinned as @AJBarea.
 
 ## Verify
 - `python3 videos/check_script.py && uv run pytest -q tests/test_check_script.py`

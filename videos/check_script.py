@@ -30,6 +30,7 @@ def _load():
             spec = importlib.util.spec_from_file_location("graphe_vids_check_script", path)
             assert spec and spec.loader
             module = importlib.util.module_from_spec(spec)
+            sys.modules[spec.name] = module  # a dataclass looks its module up here
             spec.loader.exec_module(module)
             return module
     tried = "\n  ".join(str(p) for p in CANDIDATES)

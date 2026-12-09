@@ -1,0 +1,6 @@
+{"fps": 24, "size": [1080, 1920], "clips": [
+ {"name": "s1", "src": "s1-take2.mp4", "in": 0, "out": 9.5},
+ {"name": "s2", "src": "s2-take1.mp4", "in": 0, "out": 9.25},
+ {"name": "s3", "src": "s3-take1.mp4", "in": 0.8333, "out": 11.25,
+  "moves": [{"t": 8.6, "zoom": 1.044, "at": [29, 17]}, {"t": 10.2, "zoom": 1}]},
+ {"name": "s4", "src": "s4-take1.mp4", "in": 1.0417, "out": 11.2083}]}

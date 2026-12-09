@@ -5,7 +5,7 @@ Production Mode: Mode A (Google Vids, AJ's personal avatar), with AJ's own scree
 Long version: Landscape 16:9 (1920x1080), about 2:36 (avatar clips 2:06, screen inserts about 0:30)
 Short: none; the wall needs the full landscape frame
 Delivery Tone: Proud, warm and a little self-mocking; a progress report from a builder, for people who code a little. The point is the progression: this is the December 2026 alpha, rough edges included.
-Names: 'Streams', 'Athena'
+Names: 'Streams', 'Hephaestus', 'Athena'
 Known names: 'Claude Opus', 'Greek'
 Look: one relaxed-fit charcoal crew-neck t-shirt, no logos, and one set (the night desk), the same in every segment.
 On screen: the screen inserts come from AJ's recording of the live wall (`minute-of-klepsydra.mp4`, 4 Dec 2026), cropped above the Windows taskbar so no usage meter shows. Agent rows show only character names and public klepsydra and techne issue titles.
@@ -136,7 +136,7 @@ Each avatar-to-insert cut: a soft water swell, 0.8 s, half before and half after
 ## YouTube metadata
 
 - **Title:** My AI Agents, Drawn as Rivers (Streams alpha, Dec 2026)
-- **Description:** I run several AI coding agents at once, and they built a view to let me watch them, called Streams: each agent is a river. My AI manager, Athena, is one of the Greek-myth characters the agents wear. This is the December 2026 alpha, rough edges included. An AI avatar of me narrates; the music is AI-generated. Code: https://github.com/ajbarea/klepsydra. Chapters: 00:00 The hook, 00:14 Each agent is a river, 00:28 What the colors mean, 00:42 Yesterday in numbers, 00:56 Not everyone gets the keys, 01:10 It keeps improving, 01:24 The cast, 01:38 The alpha confession, 01:52 Close.
+- **Description:** I run several AI coding agents at once, and they built a view called Streams to let me watch them: each agent is a river. The agents wear Greek-myth characters; my AI manager wears Hephaestus or Athena. This is the December 2026 alpha, rough edges included. An AI avatar of me narrates; the music is AI-generated. Code: https://github.com/ajbarea/klepsydra. Chapters: 00:00 The hook, 00:14 Each agent is a river, 00:28 What the colors mean, 00:42 Yesterday in numbers, 00:56 Not everyone gets the keys, 01:10 It keeps improving, 01:24 The cast, 01:38 The alpha confession, 01:52 Close.
 - **Pinned comment:** Scroll fix tracked in klepsydra#699. See you at the 1.0.
 - **Tags:** ai agents, claude code, developer tools, data visualization, klepsydra
 - **AI use:** Yes (avatar and music).

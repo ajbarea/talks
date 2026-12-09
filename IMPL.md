@@ -1,3 +1,17 @@
+# IMPL: Video 07 names glossed; CI runs the Names lint, 2026-12-08
+
+Branch vid07-gloss (#196, PR #197). Video 07 is not published yet; nothing on YouTube changed.
+
+## Done
+- ✅ 07's description glosses Streams, Hephaestus and Athena on first mention (Hephaestus added to `Names:`: the lint skips a clause-opening name, so it needs its entry by hand).
+- ✅ CI vids-lint pin 9a8fd6f -> techne 49a7ad0 (#555, per-cut Names lint); all 7 scripts pass it.
+
+## Next
+- 📋 Before 07 goes up: put each chapter on its own line (YouTube reads chapters only that way) and retime them to the final cut (the listed times leave out the ~30 s of screen inserts).
+
+## Verify
+- `VIDS_CHECK=<techne at 49a7ad0>/plugins/graphe/skills/vids/scripts/check_script.py python3 videos/check_script.py` (without VIDS_CHECK the wrapper falls back to whatever ../techne has checked out, which may predate the pin).
+
 # IMPL: video 09, "I Fire My AI Manager Every Few Hours (On Purpose)" (Short), 2026-12-07
 
 Branch videos/09-manager-rotation. v2 went up Unlisted (https://youtube.com/shorts/v0u94nUWJe8); v3 is public at https://youtube.com/shorts/8EvrNIcpXJ4 (record in videos/09-manager-rotation/delivered.md).
@@ -13,7 +27,6 @@ Branch videos/09-manager-rotation. v2 went up Unlisted (https://youtube.com/shor
 - ✅ v3 is public: https://youtube.com/shorts/8EvrNIcpXJ4. script.md carries the published description (Heph glossed) and `Names: 'Heph', 'START HERE'`; 02/03/04/07 list their spoken names; `.claude/skill-context.md` `## vids` names @AJBarea's channel for techne's studio_upload.py; `videos/check_script.py` registers the lint module (a dataclass needs it).
 
 ## Next
-- ✅ vid07-gloss: 07's YouTube description (not published yet; nothing on YouTube changed) glosses Streams and Athena on first mention, and the CI vids-lint pin moved from 9a8fd6f to techne 49a7ad0 (#555, the per-cut Names lint); every committed script passes it.
 - 📋 The pinned comment on the public v3 is not recorded here; check it is posted and pinned as @AJBarea.
 
 ## Verify

@@ -8,7 +8,7 @@ What the Short says and shows. Sections run oldest first: v2 was the first uploa
 - **Ingredients:** S1's last frame for S2 and S3, a rendered 'START HERE' sticky note for S3 and S4, so the note on the monitor reads cleanly.
 - **Overlays, drawn locally** instead of the Vids text captions the script planned: a FIRED stamp and a name tag (S1), a context meter that fills and crumbles under 'context window' and 'context rot' (S2), a token counter to 300,000 and the START HERE note (S3), 'fresh Heph' and a question note whose words appear as they are said (S4), plus word-by-word captions with the current word in yellow. The captions sit centred at y 1290, reaching 19 px into the bottom 600 px the Shorts title covers.
 - **Song:** an instrumental from the Vids Music panel (take 2; take 1 was lost because it was never inserted), no speech in it by a voice-filtered whisper pass. Mixed about 27 LU under the dialogue; the final measures -14.7 LUFS. At about 5 dB louder the song masked 'context rot' for whisper.
-- **YouTube:** title, description and pinned comment as in the script; not made for kids; AI use: Yes; no paid promotion; copyright checks found no issues.
+- **YouTube:** title, description and pinned comment as in [the script at eaeb2c8](https://github.com/ajbarea/talks/blob/eaeb2c8/videos/09-manager-rotation/script.md); not made for kids; AI use: Yes; no paid promotion; copyright checks found no issues.
 
 ## Tools
 

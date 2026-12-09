@@ -1,6 +1,6 @@
 # IMPL: video 09, "I Fire My AI Manager Every Few Hours (On Purpose)" (Short), 2026-12-07
 
-Branch videos/09-manager-rotation. Uploaded Unlisted: https://youtube.com/shorts/v0u94nUWJe8 (record in videos/09-manager-rotation/delivered.md).
+Branch videos/09-manager-rotation. v2 went up Unlisted (https://youtube.com/shorts/v0u94nUWJe8); v3 is public at https://youtube.com/shorts/8EvrNIcpXJ4 (record in videos/09-manager-rotation/delivered.md).
 
 ## Done
 - ✅ Script, four clips, song, local overlays and word captions, final mix, Unlisted upload (delivered.md; friction log friction-12-07.md).
@@ -13,7 +13,8 @@ Branch videos/09-manager-rotation. Uploaded Unlisted: https://youtube.com/shorts
 - ✅ v3 is public: https://youtube.com/shorts/8EvrNIcpXJ4. script.md carries the published description (Heph glossed) and `Names: 'Heph', 'START HERE'`; 02/03/04/07 list their spoken names; `.claude/skill-context.md` `## vids` names @AJBarea's channel for techne's studio_upload.py; `videos/check_script.py` registers the lint module (a dataclass needs it).
 
 ## Next
-- 📋 Move the CI vids-lint pin (9a8fd6f) to techne#555's merge once 07's published description glosses Streams and Athena (the Names rule fails it until then), and update tests/test_check_script.py to techne main's newer messages ("under no '## ' version heading" no longer matches).
+- 📋 Move the CI vids-lint pin (9a8fd6f) to techne#555's merge once 07's published description glosses Streams and Athena: until then the newer lint fails 07, and with it `test_every_committed_script_passes[07-streams-alpha]` and `test_main_checks_every_script_by_default`.
+- 📋 The pinned comment on the public v3 is not recorded here; check it is posted and pinned as @AJBarea.
 
 ## Verify
 - `python3 videos/check_script.py && uv run pytest -q tests/test_check_script.py`

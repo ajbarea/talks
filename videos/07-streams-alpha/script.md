@@ -136,7 +136,7 @@ Each avatar-to-insert cut: a soft water swell, 0.8 s, half before and half after
 ## YouTube metadata
 
 - **Title:** My AI Agents, Drawn as Rivers (Streams alpha, Dec 2026)
-- **Description:** I run several AI coding agents at once, and they built a view to let me watch them: each agent is a river. This is the December 2026 alpha, rough edges included. An AI avatar of me narrates; the music is AI-generated. Code: https://github.com/ajbarea/klepsydra. Chapters: 00:00 The hook, 00:14 Each agent is a river, 00:28 What the colors mean, 00:42 Yesterday in numbers, 00:56 Not everyone gets the keys, 01:10 It keeps improving, 01:24 The cast, 01:38 The alpha confession, 01:52 Close.
+- **Description:** I run several AI coding agents at once, and they built a view to let me watch them, called Streams: each agent is a river. My AI manager, Athena, is one of the Greek-myth characters the agents wear. This is the December 2026 alpha, rough edges included. An AI avatar of me narrates; the music is AI-generated. Code: https://github.com/ajbarea/klepsydra. Chapters: 00:00 The hook, 00:14 Each agent is a river, 00:28 What the colors mean, 00:42 Yesterday in numbers, 00:56 Not everyone gets the keys, 01:10 It keeps improving, 01:24 The cast, 01:38 The alpha confession, 01:52 Close.
 - **Pinned comment:** Scroll fix tracked in klepsydra#699. See you at the 1.0.
 - **Tags:** ai agents, claude code, developer tools, data visualization, klepsydra
 - **AI use:** Yes (avatar and music).

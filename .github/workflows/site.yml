@@ -70,8 +70,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: ajbarea/techne
-          # techne #536: the lint keyed by version, Key terms and numbering rules.
-          ref: 9a8fd6f2be173b18189c87a8a45a16f084e040fc
+          # techne #555: the per-cut Names lint (every coined name glossed where viewers read).
+          ref: 49a7ad047e2ea6b240429983662997a54d069094
           path: .deps/techne-vids
           sparse-checkout: plugins/graphe/skills/vids/scripts
           persist-credentials: false

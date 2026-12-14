@@ -58,6 +58,18 @@
     }
     bar.style.left = `${(100 * lo) / scale}%`;
     bar.style.width = `${(100 * (hi - lo)) / scale}%`;
+    // The two end labels in the .ends line below the bar sit under the bar's own ends, not the axis
+    // ends; a label near an axis edge aligns to that edge so it stays inside the panel.
+    const ends = bar.parentElement.nextElementSibling;
+    if (ends?.classList.contains("ends")) {
+      [lo, hi].forEach((value, i) => {
+        const label = ends.children[i];
+        if (!label) return;
+        const at = value / scale;
+        label.style.left = `${100 * at}%`;
+        label.style.transform = at < 0.1 ? "none" : at > 0.9 ? "translateX(-100%)" : "translateX(-50%)";
+      });
+    }
   }
 
   // <div class="pdots" data-hit="outcomes.baseUngated" data-of="outcomes.baseMeasurable" data-kind="leak">:

@@ -58,6 +58,9 @@ html:not(.phone):not(.sideways) .reveal .slides section:not(.title-slide):not(.c
 }
 html:not(.phone):not(.sideways) .reveal .slides section:not(.title-slide):not(.closing):not(.backup):has(> .footnote)[style*="display: block"] { padding-bottom: 80px !important; }
 .problem, .builds, .boundary, .road, .venue, .stages, .split-why, .wiring, .rule-fig, .status, .planted, .timeline, .grid-lab, .recap, .agenda { flex: 1 1 auto; min-height: min-content; }
+/* This talk's figures stretch to fill the slide (above), so the shared body block is a stretching
+   column here rather than a centred block. */
+html:not(.phone):not(.sideways) .reveal .slides section:not(.title-slide):not(.closing):not(.backup) > .slide-body { display: flex; flex-direction: column; flex: 1 1 auto; margin-block: 0; }
 
 /* The chapter rail: the talk's path as a stamped checklist across the top. Chapters behind the
    talk are stamped solid, the current one is framed and bold, the ones ahead stay open boxes. */

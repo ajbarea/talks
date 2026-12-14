@@ -172,7 +172,7 @@ html:not(.phone):not(.sideways) .slide-body {
   margin-block: auto;
 }
 
-.slide-body > :first-child {
+html:not(.phone):not(.sideways) .slide-body > :first-child {
   margin-top: 0;
 }
 

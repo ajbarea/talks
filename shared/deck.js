@@ -686,7 +686,11 @@
     const children = [...slide.children];
     const title = children.findIndex((child) => /^H[1-3]$/.test(child.tagName));
     if (title < 0) continue;
-    const body = children.slice(title + 1).filter((child) => !child.matches("aside.notes, .footnote, .qr"));
+    // Notes, footnotes and anything pinned in place (the backup slides' "Back to the questions"
+    // link, a QR code) stay outside the body: the body is what moves and grows.
+    const body = children
+      .slice(title + 1)
+      .filter((child) => !child.matches("aside.notes, .footnote, .qr, .back") && getComputedStyle(child).position !== "absolute");
     if (!body.length) continue;
     const wrap = document.createElement("div");
     wrap.className = "slide-body";
@@ -701,25 +705,44 @@
   // done, for tools that measure the slides.
   const FIT_MAX = 1.3;
   const FIT_FILL = 0.88;
-  function fitBodies() {
-    for (const body of document.querySelectorAll(".reveal .slides > section > .slide-body")) {
+  function fitBodies(print) {
+    // reveal.js's print view moves each slide into its own page, so the slide is not a direct
+    // child of .slides there.
+    for (const body of document.querySelectorAll(".reveal section > .slide-body")) {
       const slide = body.parentElement;
-      if (slide.dataset.fit === "none") continue;
-      const title = slide.querySelector(":scope > h1, :scope > h2, :scope > h3");
       const shown = slide.style.display;
-      slide.style.display = "block";
+      // The print view has no reveal display toggling to match deck.css's centring rule on, so
+      // the slide gets the column layout inline.
+      if (print) {
+        slide.style.setProperty("display", "flex", "important");
+        slide.style.setProperty("flex-direction", "column", "important");
+      } else slide.style.display = "block";
       body.style.zoom = "";
-      // deck.css reserves room for a one-line footnote; a longer one gets its full height, so the
-      // centred body never runs into it.
-      const foot = slide.querySelector(":scope > .footnote");
-      if (foot) {
-        const need = foot.offsetHeight + 20;
-        if (need > parseFloat(getComputedStyle(slide).paddingBottom)) slide.style.paddingBottom = `${need}px`;
-      }
       const box = slide.getBoundingClientRect();
       const scale = box.height / slide.offsetHeight || 1;
+      // Keep the body clear of everything pinned at the bottom (a footnote, wherever its talk puts
+      // it; a "Back to the questions" link): reserve from the highest one's top down. The inline
+      // !important beats reveal's print rule and a talk's own !important padding.
+      const pinned = [...slide.children].filter((child) => child !== body && getComputedStyle(child).position === "absolute"
+        && child.matches(".footnote, .back"));
+      const top = Math.min(...pinned.map((el) => (el.getBoundingClientRect().top - box.top) / scale));
+      const reserve = Math.max(parseFloat(getComputedStyle(slide).paddingBottom) || 0, print ? 44 : 0,
+        Number.isFinite(top) ? slide.offsetHeight - top + 16 : 0);
+      slide.style.setProperty("padding-bottom", `${Math.ceil(reserve)}px`, "important");
+      if (slide.dataset.fit === "none") {
+        if (!print) slide.style.display = shown;
+        continue;
+      }
+      const title = slide.querySelector(":scope > h1, :scope > h2, :scope > h3");
       const below = (title.getBoundingClientRect().bottom - box.top) / scale + parseFloat(getComputedStyle(title).marginBottom);
-      const room = slide.offsetHeight - parseFloat(getComputedStyle(slide).paddingBottom) - below;
+      // An in-flow sibling after the body (a footnote some talks leave in the flow) takes its share.
+      let after = 0;
+      for (let el = body.nextElementSibling; el; el = el.nextElementSibling) {
+        const cs = getComputedStyle(el);
+        if (cs.position === "absolute" || cs.display === "none" || el.matches("aside.notes")) continue;
+        after += el.getBoundingClientRect().height / scale + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom);
+      }
+      const room = slide.offsetHeight - reserve - below - after;
       const height = () => body.getBoundingClientRect().height / scale;
       // Fixed-width parts (a grid with px columns, a long code label) cannot reflow, so they spill
       // sideways under a zoom: any descendant past the slide's right edge means it does not fit.
@@ -737,10 +760,16 @@
         }
         if (zoom <= 1.04) body.style.zoom = "";
       }
-      slide.style.display = shown;
+      if (!print) slide.style.display = shown;
     }
     document.documentElement.dataset.layout = "fit";
   }
+
+  // The print view builds its pages after "ready"; fitting earlier measures a layout about to be
+  // replaced, so a printed deck fits once its pages exist. Listening before initialize means the
+  // event cannot fire before the listener is there.
+  const print = /print-pdf/i.test(location.search);
+  if (print) Reveal.on("pdf-ready", () => (document.fonts?.ready ?? Promise.resolve()).then(() => fitBodies(true)));
 
   Reveal.initialize({
     hash: true,
@@ -777,7 +806,7 @@
       document.querySelector(".reveal-viewport")?.setAttribute("tabindex", "0");
     }
     if (!phone && !sideways && !receiver) buildRail(chs);
-    if (!phone && !sideways) (document.fonts?.ready ?? Promise.resolve()).then(fitBodies);
+    if (!print && !phone && !sideways) (document.fonts?.ready ?? Promise.resolve()).then(() => fitBodies(false));
     if (!receiver) wireGrid();
     // Scroll view leaves the hash alone, so a rotation's reload would reopen the feed at slide 1.
     // Write the slide being read (its id when it has one, as reveal.js does) once the feed settles,

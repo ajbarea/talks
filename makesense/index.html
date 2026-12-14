@@ -228,7 +228,6 @@
       <g class="fragment" data-fragment-index="2">
         <circle class="q-dot" r="12" data-motion="flow" data-path="M774,118 L1069,118" data-dur="900"/>
         <circle class="r-dot" r="10" data-motion="flow" data-path="M1069,246 L254,246" data-delay="900" data-dur="1600"/>
-        <rect class="hit" x="934" y="108" width="270" height="44" rx="6" data-motion="pop" data-delay="800"/>
       </g>
       <!-- step 4: the three defensibility artifacts -->
       <g class="fragment" data-fragment-index="3">
@@ -335,6 +334,7 @@
   <h2>On a shared machine, all <span data-value="pilot.cells"></span> login-by-connector cells showed the granted view</h2>
   <div class="split pilot-split">
     <figure class="pilot-fig">
+      <p class="cell-key">Each check: the login saw exactly what its permissions allowed.</p>
       <div class="cellgrid" data-cells="pilot.cells" data-rows="pilot.logins" data-cols="pilot.connectors" role="img" data-aria="A grid of {pilot.logins} logins by {pilot.connectors} connectors; every one of the {pilot.cells} cells is marked matched."></div>
       <figcaption>Each cell checked by hand against the access map. Which login held which grant is not shown.</figcaption>
     </figure>
@@ -429,7 +429,7 @@
       <li>Credential scoping is in design; multi-user identity awaits the sponsor's requirements</li>
     </ul>
   </div>
-  <aside class="notes"><ul><li>Stage 2 runs now; stage 3, a steward's always-on host over mutual TLS, has wiring proven on one host and hosts the first analyst study</li><li>Stage 4: source-only rebuild inside the enclave</li><li>Open: purpose-shopping, silent suppression, credential scoping</li></ul></aside>
+  <aside class="notes"><ul><li>Stage 2: we ran a one-week pilot on a shared machine; stage 3, a steward's always-on host over mutual TLS, has wiring proven on one host and hosts the first analyst study</li><li>Stage 4: source-only rebuild inside the enclave</li><li>Open: purpose-shopping, silent suppression, credential scoping</li></ul></aside>
 </section>
 
 <section data-conclusion>
@@ -476,7 +476,7 @@
     <li><a href="#/faq-shop">What stops purpose-shopping, even across sessions?</a></li>
     <li><a href="#/faq-hostile">What about a hostile user on the workstation?</a></li>
     <li><a href="#/faq-linter">The linter is lexical: why not check meaning?</a></li>
-    <li><a href="#/faq-analysts">No real analysts, public data: does this transfer?</a></li>
+    <li><a href="#/faq-analysts">How well does the pilot transfer to operational analysts?</a></li>
     <li><a href="#/faq-silence">Doesn't fail-closed governance mislead analysts?</a></li>
     <li><a href="#/faq-plugin">What do the skills and hooks add, if the server enforces?</a></li>
     <li><a href="#/faq-writes">What stops writes on the bundled stores, and in shared use?</a></li>

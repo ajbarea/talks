@@ -37,7 +37,7 @@ Suppose an analyst asks for one player's medical status. The agent sends the sam
 
 Here is where makesense sits. Left of the trust boundary is the analyst's own coding agent. It plans, writes queries and drafts the report, and it is the only generative model in the system. On the right is one server speaking the Model Context Protocol, the open standard agents use to call tools.
 
-Every query routed to it goes through a fixed loop. The agent validates the query, which previews the verdict, then submits it, and the policy layers decide whether it runs, waits for approval, or is denied; the strictest verdict wins. Next, the server stamps the job with a governance hash of the rules that admitted it. Then the query runs through read-only connectors, and evidence rows come back to the agent. Around that loop sit three defensibility artifacts: a tamper-evident audit log that every governed action appends to, a report linter that flags findings whose numbers or names appear in no evidence row and blocks them in strict mode, and handoff bundles with per-file checksums. Because the contract is plain protocol calls, {setting.harnessCount} agents ran against this server unchanged.
+Every query routed to it goes through a fixed loop. The agent validates the query, which previews the verdict, then submits it, and the policy layers decide whether it runs, waits for approval, or is denied; the strictest verdict wins. Next, the server stamps the job with a governance hash of the rules that admitted it. Then the query runs through read-only connectors, and evidence rows come back to the agent. Around that loop sit three defensibility artifacts: a tamper-evident audit log that every governed action attempts to append to, a report linter that flags findings whose numbers or names appear in no evidence row and blocks them in strict mode, and handoff bundles with per-file checksums. Because the contract is plain protocol calls, {setting.harnessCount} agents ran against this server unchanged.
 
 ## 8. A floor no setting can disable, and a hash tying each job to its rules
 
@@ -73,7 +73,7 @@ To read these results, we split our threat model in two. One adversary is an hon
 
 ## 14. Next, the server moves to a steward's host, then into the air-gapped enclave
 
-So deployment proceeds in stages. Stage one is the shipped default. Stage two, the shared machine, is the pilot running now. Stage three moves the server onto an always-on machine over mutual TLS. Its wiring is proven on a single host, and it will host the first study with practicing analysts. Stage four rebuilds from source inside the air-gapped enclave.
+So deployment proceeds in stages. Stage one is the shipped default. For stage two, we ran a one-week pilot on a shared machine. Stage three moves the server onto an always-on machine over mutual TLS. Its wiring is proven on a single host, and it will host the first study with practicing analysts. Stage four rebuilds from source inside the air-gapped enclave.
 
 Some things stay open. Purpose decides access, not use. A planned control would pause any second purpose on a sensitive connector until the analyst approves; the matrix's leak would have paused there, but shopping across sessions stays open. A fully suppressed result still looks like "no such data". And credential scoping is in design, while multi-user identity waits on the sponsor's requirements.
 

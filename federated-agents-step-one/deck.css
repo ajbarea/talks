@@ -398,8 +398,8 @@ html:not(.phone):not(.sideways) .reveal .slides section:not(.title-slide):not(.c
 
 /* Backup. */
 .backup h2 { margin-bottom: 26px; }
-.reveal .backup > p { max-width: 1120px; margin: 0 0 22px; font-size: 32px; line-height: 1.34; }
-.reveal .backup > p.note-small { margin-top: 26px; font-size: 24px; color: var(--muted); }
+.reveal .backup > p, .reveal .backup .slide-body > p { max-width: 1120px; margin: 0 0 22px; font-size: 32px; line-height: 1.34; }
+.reveal .backup > p.note-small, .reveal .backup .slide-body > p.note-small { margin-top: 26px; font-size: 24px; color: var(--muted); }
 .reveal .backup > p.back { margin: 0; font-size: 24px; }
 .plain { width: 100%; border-collapse: collapse; font-size: 28px; }
 .plain th { padding: 10px 14px; text-align: left; font-family: var(--display); font-weight: 600; font-size: 32px; color: var(--ink); border-bottom: 6px solid var(--ink); }
@@ -520,8 +520,8 @@ html:not(.phone):not(.sideways) .reveal .slides section:not(.title-slide):not(.c
 .phone .plain { font-size: 18px; }
 .phone .plain th { font-size: 20px; }
 .phone .plain td { padding: 8px; }
-.reveal .phone .backup > p, .phone .reveal .backup > p { font-size: 22px; }
-.phone .reveal .backup > p.note-small { font-size: 18px; }
+.reveal .phone .backup > p, .phone .reveal .backup > p, .phone .reveal .backup .slide-body > p { font-size: 22px; }
+.phone .reveal .backup > p.note-small, .phone .reveal .backup .slide-body > p.note-small { font-size: 18px; }
 .phone .sources { font-size: 20px; }
 .phone .recap { gap: 14px; }
 .phone .recap .num { font-size: 40px; }

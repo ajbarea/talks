@@ -747,8 +747,32 @@
       // Fixed-width parts (a grid with px columns, a long code label) cannot reflow, so they spill
       // sideways under a zoom: any descendant past the slide's right edge means it does not fit.
       const right = box.right - parseFloat(getComputedStyle(slide).paddingRight) * scale;
+      // They can also spill inside their own box: an element whose content outgrows it, or a grid
+      // or flex column whose children start to overlap. Both are counted at zoom 1 first, so an
+      // overlap a talk draws on purpose, or a box that already scrolls, does not stop the growth.
+      const trouble = () => {
+        let count = 0;
+        for (const el of body.querySelectorAll("*")) {
+          if (el.clientWidth && el.scrollWidth > el.clientWidth + 1) count++;
+          if (!/grid|flex/.test(getComputedStyle(el).display)) continue;
+          const kids = [...el.children]
+            .filter((kid) => getComputedStyle(kid).position !== "absolute")
+            .map((kid) => kid.getBoundingClientRect())
+            .filter((r) => r.width && r.height);
+          for (let i = 0; i < kids.length; i++) {
+            for (let j = i + 1; j < kids.length; j++) {
+              const a = kids[i];
+              const b = kids[j];
+              if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 2 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 2) count++;
+            }
+          }
+        }
+        return count;
+      };
+      const settled = trouble();
       const spills = () => body.scrollWidth > body.clientWidth + 1
-        || [...body.querySelectorAll("*")].some((el) => el.getBoundingClientRect().right > right + 1);
+        || [...body.querySelectorAll("*")].some((el) => el.getBoundingClientRect().right > right + 1)
+        || trouble() > settled;
       const tall = height();
       let zoom = tall > 0 ? Math.min(FIT_MAX, (room * FIT_FILL) / tall) : 1;
       if (zoom > 1.04) {

@@ -139,7 +139,7 @@
 .rows { display: grid; grid-template-columns: repeat(3, 38px); gap: 4px; }
 .rows i { height: 26px; background: var(--ours-tint); border: 2px solid var(--ours-line); }
 .rows i.red { background: repeating-linear-gradient(45deg, var(--redact) 0 6px, var(--card) 6px 10px); border-color: var(--redact-line); }
-.r-label { font-size: 0.74em; font-weight: 600; }
+.r-label { font-size: 0.74em; font-weight: 600; white-space: nowrap; }
 .result.empty { height: 34px; padding-left: 12px; border-left: 3px dashed var(--risk-line); }
 .l-permit { border-left-color: var(--ours); }
 .l-permit .v-mark { color: #fff; background: var(--ours); }

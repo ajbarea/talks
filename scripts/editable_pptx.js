@@ -152,6 +152,8 @@
     if (!blocks.has(b)) blocks.set(b, []);
     blocks.get(b).push(t);
   }
+  // A slide body grown by deck.js carries a CSS zoom that computed font sizes leave out.
+  const zoomOf = (el) => el.currentCSSZoom ?? 1;
   for (const [b, texts] of blocks) {
     const range = document.createRange();
     let L = 1e9, T = 1e9, R = -1e9, B = -1e9;
@@ -167,19 +169,19 @@
       let txt = t.textContent.replace(/\s+/g, ' ');
       // Spans laid side by side with a margin or gap and no space between them: keep a space.
       const gap = prev && rects.length && Math.abs(rects[0].top - prev.top) < 4
-        && rects[0].left - prev.right > 0.15 * parseFloat(cs.fontSize) * Reveal.getScale();
+        && rects[0].left - prev.right > 0.15 * parseFloat(cs.fontSize) * zoomOf(t.parentElement) * Reveal.getScale();
       if (gap && !/\s$/.test(runs[runs.length - 1].t) && !/^\s/.test(txt)) txt = ' ' + txt;
       if (!runs.length && b.tagName === 'LI') txt = marker(b) + txt.trimStart();
       if (rects.length) prev = rects[rects.length - 1];
-      runs.push({t: txt, size: parseFloat(cs.fontSize) * k, sup: !!t.parentElement.closest('sup'),
+      runs.push({t: txt, size: parseFloat(cs.fontSize) * k * zoomOf(t.parentElement), sup: !!t.parentElement.closest('sup'),
         w: +cs.fontWeight, i: cs.fontStyle === 'italic', c: rgba(cs.color), f: fam(cs), fn: face(cs),
         u: /underline/.test(cs.textDecorationLine), ...link(t.parentElement.closest('a')), br: brAfter(t, b)});
     }
     if (L > R) continue;
     const cs = getComputedStyle(b);
     const box = P({left: L, top: T, width: R - L, height: B - T});
-    const lh = parseFloat(cs.lineHeight) * k;
-    const one = box.h < (lh || parseFloat(cs.fontSize) * k * 1.2) * 1.6 && !runs.some((r) => r.br);
+    const lh = parseFloat(cs.lineHeight) * k * zoomOf(b);
+    const one = box.h < (lh || parseFloat(cs.fontSize) * k * zoomOf(b) * 1.2) * 1.6 && !runs.some((r) => r.br);
     out.items.push({kind: 'text', ...box, z: z(b), runs, align: cs.textAlign, lh: lh || null, one});
   }
 

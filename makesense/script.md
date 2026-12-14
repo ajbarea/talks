@@ -73,7 +73,7 @@ To read these results, we split our threat model in two. One adversary is an hon
 
 ## 14. Next, the server moves to a steward's host, then into the air-gapped enclave
 
-So deployment proceeds in stages. Stage one is the shipped default. For stage two, we ran a one-week pilot on a shared machine. Stage three moves the server onto an always-on machine over mutual TLS. Its wiring is proven on a single host, and it will host the first study with practicing analysts. Stage four rebuilds from source inside the air-gapped enclave.
+So deployment proceeds in stages. Stage one is the shipped default. For stage two, we have run a one-week pilot on a shared machine. Stage three moves the server onto an always-on machine over mutual TLS. Its wiring is proven on a single host, and it will host the first study with practicing analysts. Stage four rebuilds from source inside the air-gapped enclave.
 
 Some things stay open. Purpose decides access, not use. A planned control would pause any second purpose on a sensitive connector until the analyst approves; the matrix's leak would have paused there, but shopping across sessions stays open. A fully suppressed result still looks like "no such data". And credential scoping is in design, while multi-user identity waits on the sponsor's requirements.
 

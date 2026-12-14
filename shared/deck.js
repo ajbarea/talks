@@ -677,6 +677,71 @@
     label();
   }
 
+  // Everything under a slide's title goes in one .slide-body block, which deck.css centres in the
+  // space between the title and the footnote, so a light slide does not sit under its title with an
+  // empty band below. Title, closing and divider slides keep their own layouts, and a slide marked
+  // data-balance="top" (the graphe:slides balance gate's opt-out) stays top-aligned.
+  for (const slide of document.querySelectorAll(".reveal .slides > section")) {
+    if (slide.matches(".title-slide, .closing, .divider, [data-balance='top']")) continue;
+    const children = [...slide.children];
+    const title = children.findIndex((child) => /^H[1-3]$/.test(child.tagName));
+    if (title < 0) continue;
+    const body = children.slice(title + 1).filter((child) => !child.matches("aside.notes, .footnote, .qr"));
+    if (!body.length) continue;
+    const wrap = document.createElement("div");
+    wrap.className = "slide-body";
+    body[0].before(wrap);
+    wrap.append(...body);
+  }
+
+  // A light slide's body grows into the space the centring leaves around it, up to FIT_MAX, so the
+  // slide uses its frame instead of floating small in the middle; a full slide stays at 1. The
+  // growth is a CSS zoom on .slide-body, so text and HTML figures grow while a width-filling SVG
+  // keeps its size. data-fit="none" on a <section> opts it out. Sets html[data-layout="fit"] when
+  // done, for tools that measure the slides.
+  const FIT_MAX = 1.3;
+  const FIT_FILL = 0.88;
+  function fitBodies() {
+    for (const body of document.querySelectorAll(".reveal .slides > section > .slide-body")) {
+      const slide = body.parentElement;
+      if (slide.dataset.fit === "none") continue;
+      const title = slide.querySelector(":scope > h1, :scope > h2, :scope > h3");
+      const shown = slide.style.display;
+      slide.style.display = "block";
+      body.style.zoom = "";
+      // deck.css reserves room for a one-line footnote; a longer one gets its full height, so the
+      // centred body never runs into it.
+      const foot = slide.querySelector(":scope > .footnote");
+      if (foot) {
+        const need = foot.offsetHeight + 20;
+        if (need > parseFloat(getComputedStyle(slide).paddingBottom)) slide.style.paddingBottom = `${need}px`;
+      }
+      const box = slide.getBoundingClientRect();
+      const scale = box.height / slide.offsetHeight || 1;
+      const below = (title.getBoundingClientRect().bottom - box.top) / scale + parseFloat(getComputedStyle(title).marginBottom);
+      const room = slide.offsetHeight - parseFloat(getComputedStyle(slide).paddingBottom) - below;
+      const height = () => body.getBoundingClientRect().height / scale;
+      // Fixed-width parts (a grid with px columns, a long code label) cannot reflow, so they spill
+      // sideways under a zoom: any descendant past the slide's right edge means it does not fit.
+      const right = box.right - parseFloat(getComputedStyle(slide).paddingRight) * scale;
+      const spills = () => body.scrollWidth > body.clientWidth + 1
+        || [...body.querySelectorAll("*")].some((el) => el.getBoundingClientRect().right > right + 1);
+      const tall = height();
+      let zoom = tall > 0 ? Math.min(FIT_MAX, (room * FIT_FILL) / tall) : 1;
+      if (zoom > 1.04) {
+        body.style.zoom = zoom.toFixed(3);
+        // Text reflows narrower inside the zoom, so check the real size and back off until it fits.
+        while (zoom > 1.04 && (height() > room * 0.97 || spills())) {
+          zoom -= 0.03;
+          body.style.zoom = zoom.toFixed(3);
+        }
+        if (zoom <= 1.04) body.style.zoom = "";
+      }
+      slide.style.display = shown;
+    }
+    document.documentElement.dataset.layout = "fit";
+  }
+
   Reveal.initialize({
     hash: true,
     overview: false,
@@ -712,6 +777,7 @@
       document.querySelector(".reveal-viewport")?.setAttribute("tabindex", "0");
     }
     if (!phone && !sideways && !receiver) buildRail(chs);
+    if (!phone && !sideways) (document.fonts?.ready ?? Promise.resolve()).then(fitBodies);
     if (!receiver) wireGrid();
     // Scroll view leaves the hash alone, so a rotation's reload would reopen the feed at slide 1.
     // Write the slide being read (its id when it has one, as reveal.js does) once the feed settles,

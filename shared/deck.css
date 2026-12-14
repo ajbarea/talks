@@ -151,6 +151,31 @@ body,
   color: var(--ink);
 }
 
+/* A content slide is its title, then one body block (deck.js wraps it) centred in the space left
+   between the title and the footnote: a light slide balances in the frame instead of hanging under
+   its title. The phone feed keeps its natural flow. */
+html:not(.phone):not(.sideways) .reveal .slides section:has(> .slide-body)[style*="display: block"] {
+  display: flex !important;
+  flex-direction: column;
+}
+
+/* The bottom keeps clear of reveal's slide number and arrows, and of a footnote when there is one. */
+html:not(.phone):not(.sideways) .reveal .slides section:has(> .slide-body) {
+  padding-bottom: 44px;
+}
+
+html:not(.phone):not(.sideways) .reveal .slides section:has(> .slide-body):has(> .footnote) {
+  padding-bottom: 64px;
+}
+
+html:not(.phone):not(.sideways) .slide-body {
+  margin-block: auto;
+}
+
+.slide-body > :first-child {
+  margin-top: 0;
+}
+
 .footnote {
   position: absolute;
   bottom: 0;

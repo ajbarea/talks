@@ -1,0 +1,257 @@
+{
+  "fps": 24,
+  "size": [1080, 1440],
+  "frame": [1080, 1920],
+  "band_y": 0,
+  "safe_bottom": 600,
+  "fonts": {
+    "sans": "font/UbuntuSans.ttf",
+    "mono": "font/UbuntuSansMono.ttf"
+  },
+  "scenes": [
+    {
+      "name": "s1",
+      "duration": 9.75,
+      "items": [
+        {
+          "kind": "pill",
+          "text": "50 rules",
+          "bg": "#c82c2ce6",
+          "fg": "#ffffff",
+          "size": 52,
+          "at": 0.15,
+          "until": 9.75,
+          "y": 90
+        },
+        {
+          "kind": "note",
+          "lines": ["Rule 47:", "always ask first"],
+          "bg": "#fef08a",
+          "fg": "#111827",
+          "size": 44,
+          "at": 0.2,
+          "until": 5.5,
+          "x": 295,
+          "y": 235,
+          "rot": -4,
+          "motion": "slap"
+        },
+        {
+          "kind": "note",
+          "lines": ["Rule 12:", "never ask, just do it"],
+          "bg": "#fecaca",
+          "fg": "#7f1d1d",
+          "size": 42,
+          "at": 2.95,
+          "until": 5.5,
+          "x": 775,
+          "y": 255,
+          "rot": 4,
+          "motion": "slap"
+        },
+        {
+          "kind": "stamp",
+          "text": "CONFLICT",
+          "fg": "#ef4444",
+          "size": 68,
+          "at": 6.7,
+          "until": 9.75,
+          "y": 235,
+          "motion": "slam",
+          "rot": -6
+        }
+      ],
+      "captions": {
+        "words": "cut-words-clean.json",
+        "offset": 0.0,
+        "font": "sans",
+        "size": 58,
+        "weight": 700,
+        "y": 1220
+      }
+    },
+    {
+      "name": "s2",
+      "duration": 9.0417,
+      "items": [
+        {
+          "kind": "counter",
+          "from": 1,
+          "to": 50,
+          "step": 1,
+          "format": "{n} rules",
+          "count": [0.25, 2.7],
+          "fg": "#f8fafc",
+          "size": 68,
+          "at": 0.15,
+          "until": 3.4,
+          "y": 120
+        },
+        {
+          "kind": "pill",
+          "text": "Chroma 2025  ·  18 models",
+          "bg": "#0f172ae6",
+          "fg": "#f8fafc",
+          "size": 48,
+          "at": 3.7,
+          "until": 9.0417,
+          "y": 115
+        },
+        {
+          "kind": "meter",
+          "fill": [[3.9, 0.15], [6.2, 0.25], [7.55, 1.0]],
+          "crumble_at": 7.60,
+          "at": 3.9,
+          "until": 8.15,
+          "y": 205
+        },
+        {
+          "kind": "pill",
+          "text": "less reliable",
+          "bg": "#c82c2ce6",
+          "fg": "#ffffff",
+          "size": 54,
+          "at": 8.05,
+          "until": 9.0417,
+          "y": 215
+        }
+      ],
+      "captions": {
+        "words": "cut-words-clean.json",
+        "offset": 9.75,
+        "font": "sans",
+        "size": 58,
+        "weight": 700,
+        "y": 1220
+      }
+    },
+    {
+      "name": "s3",
+      "duration": 8.1667,
+      "items": [
+        {
+          "kind": "pill",
+          "text": "Give each rule a home",
+          "bg": "#0f766ee6",
+          "fg": "#ffffff",
+          "size": 52,
+          "at": 0.2,
+          "until": 1.85,
+          "y": 135
+        },
+        {
+          "kind": "pill",
+          "text": "1. Principles  ·  always read",
+          "bg": "#1d4ed8e6",
+          "fg": "#ffffff",
+          "size": 50,
+          "at": 2.15,
+          "until": 4.9,
+          "y": 135
+        },
+        {
+          "kind": "pill",
+          "text": "2. Hooks & gates  ·  must hold",
+          "bg": "#b91c1ce6",
+          "fg": "#ffffff",
+          "size": 50,
+          "at": 5.5,
+          "until": 8.1667,
+          "y": 135
+        }
+      ],
+      "captions": {
+        "words": "cut-words-clean.json",
+        "offset": 18.7917,
+        "font": "sans",
+        "size": 58,
+        "weight": 700,
+        "max_words": 6,
+        "y": 1220
+      }
+    },
+    {
+      "name": "s4",
+      "duration": 7.375,
+      "items": [
+        {
+          "kind": "pill",
+          "text": "3. Reference files  ·  on demand",
+          "bg": "#4338cae6",
+          "fg": "#ffffff",
+          "size": 50,
+          "at": 0.25,
+          "until": 4.0,
+          "y": 135
+        },
+        {
+          "kind": "pill",
+          "text": "4. Evals  ·  did it help?",
+          "bg": "#15803de6",
+          "fg": "#ffffff",
+          "size": 50,
+          "at": 4.85,
+          "until": 7.375,
+          "y": 135
+        },
+        {
+          "kind": "counter",
+          "from": 0,
+          "to": 10,
+          "step": 1,
+          "format": "{n} / 10 evals",
+          "count": [5.05, 6.7],
+          "fg": "#fef08a",
+          "size": 62,
+          "at": 4.95,
+          "until": 7.375,
+          "y": 230
+        }
+      ],
+      "captions": {
+        "words": "cut-words-clean.json",
+        "offset": 26.9583,
+        "font": "sans",
+        "size": 58,
+        "weight": 700,
+        "y": 1220
+      }
+    },
+    {
+      "name": "s5",
+      "duration": 5.625,
+      "items": [
+        {
+          "kind": "note",
+          "lines": ["Which rule", "breaks most?"],
+          "bg": "#fef08a",
+          "fg": "#111827",
+          "size": 46,
+          "at": 2.9,
+          "until": 5.625,
+          "y": 175,
+          "rot": -3,
+          "motion": "slap"
+        },
+        {
+          "kind": "pill",
+          "text": "Comment below",
+          "bg": "#0f172ae6",
+          "fg": "#ffffff",
+          "size": 50,
+          "at": 3.25,
+          "until": 5.625,
+          "y": 310
+        }
+      ],
+      "captions": {
+        "words": "cut-words-clean.json",
+        "offset": 34.3333,
+        "font": "sans",
+        "size": 58,
+        "weight": 700,
+        "y": 1220
+      }
+    }
+  ]
+}

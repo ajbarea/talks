@@ -5,7 +5,7 @@
 
 ## When do quantum circuits keep federated training data private?
 
-Hi, I'm AJ, a first-year PhD student. My project asks one question: when a quantum model is trained the federated way, does the gradient it sends keep the training data private? By the end you'll know where this attack works and where it fails, and you can run the attack yourself in your browser. Please stop me any time a term isn't clear.
+Hi, I'm AJ, a first-year PhD student. My project asks one question: when a quantum model is trained the federated way, does the gradient it sends keep the training data private? By the end you'll know where this attack works and where it fails, and you can run the attack yourself in your browser.
 
 ## Three parts: the attack, a live lab, then what else might stop it
 

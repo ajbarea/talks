@@ -7,7 +7,7 @@
 
 ## 1. Sphragis: The Plan Before the Results
 
-Hi, I'm AJ. Today I want to catch you up on Sphragis, which is my study of whether a model can learn an organization's house style, and on the Registered Report I'm sending to MSR 2027. If a term isn't clear, stop me.
+Hi, I'm AJ. Today I want to catch you up on Sphragis, which is my study of whether a model can learn an organization's house style, and on the Registered Report I'm sending to MSR 2027.
 
 ## 2. Six parts, from the bigger problem to where your work connects
 

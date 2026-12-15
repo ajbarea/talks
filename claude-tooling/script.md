@@ -6,7 +6,7 @@
 
 ## 1. Seven Claude apps, one favorite
 
-Hi everyone. Dr. Reznik asked me to explain Claude Duet, the new agent Anthropic announced on October 21st. I'll do that, side by side with the other six Claude apps. Here's the one idea to take home: pick the app by the place your work lives. And for code, start with Claude Code, my favorite. Please stop me any time. Here's the map. 
+Hi everyone. Dr. Reznik asked me to explain Claude Duet, the new agent Anthropic announced on October 21st. I'll do that, side by side with the other six Claude apps. Here's the one idea to take home: pick the app by the place your work lives. And for code, start with Claude Code, my favorite. Here's the map. 
 
 <!-- Sources: Introducing Claude Duet, October 21, 2026. -->
 

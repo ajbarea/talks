@@ -634,7 +634,7 @@ html:not(.phone):not(.sideways) .reveal .slides section.closing:not(:has(.mark-f
 
 /* ---------------------------------------------------------------- way-back -- */
 
-.deck-home {
+.reveal a.deck-home {
   position: fixed;
   top: 8px;
   left: 8px;
@@ -650,7 +650,7 @@ html:not(.phone):not(.sideways) .reveal .slides section.closing:not(:has(.mark-f
   text-decoration: none;
 }
 
-.deck-home:hover { background: var(--band); }
+.reveal a.deck-home:hover { background: var(--band); }
 
 .deck-fullscreen {
   position: fixed;
@@ -855,6 +855,8 @@ html.sideways .deck-fullscreen { display: none; }
 .map-list li b { color: var(--ink); }
 
 .phone .reveal { font-size: 26px; }
+/* Keep phone content clear of the fixed 44px (+border) Home button at top-left without narrowing the column. */
+.phone .reveal .slides section { padding-top: 60px; }
 .phone .split,
 .phone .relmap { grid-template-columns: 1fr; gap: 20px; }
 .phone .cards,
@@ -880,7 +882,7 @@ html.sideways .deck-fullscreen { display: none; }
 }
 
 @media print {
-  .deck-home,
+  .reveal a.deck-home,
   .deck-fullscreen,
   .rail { display: none; }
 }

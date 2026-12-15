@@ -413,6 +413,44 @@ DECK_CHROME = """() => {
   };
 }"""
 
+PHONE_HOME_CLEAR = """() => {
+  const home = document.querySelector('.deck-home');
+  if (!home) return {missing: true, offscreen: [], overlaps: []};
+  const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+  const srOnly = (el, s) => {
+    for (let a = el; a && a !== s; a = a.parentElement) {
+      const st = getComputedStyle(a), r = a.getBoundingClientRect();
+      const clips = st.overflow !== 'visible' || (st.clip && st.clip !== 'auto') || st.clipPath !== 'none';
+      if (r.width <= 1 && r.height <= 1 && clips) return true;
+    }
+    return false;
+  };
+  const offscreen = [], overlaps = [];
+  const range = document.createRange();
+  Reveal.getSlides().forEach((s, idx) => {
+    (s.closest('.scroll-page') || s).scrollIntoView({block: 'start', behavior: 'instant'});
+    for (const f of s.querySelectorAll('.fragment')) f.classList.add('visible');
+    const hb = home.getBoundingClientRect();
+    if (!hb.width || !hb.height || hb.left < 0 || hb.top < 0 || hb.right > innerWidth || hb.bottom > innerHeight) {
+      offscreen.push(idx + 1);
+    }
+    for (const el of s.querySelectorAll('*')) {
+      if (el.closest('aside.notes') || !el.checkVisibility({opacityProperty: true, visibilityProperty: true})
+          || srOnly(el, s)) continue;
+      for (const n of el.childNodes) {
+        if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+        range.selectNodeContents(n);
+        for (const r of range.getClientRects()) {
+          if (r.width >= 1 && r.height >= 1 && hit(r, hb)) {
+            overlaps.push({slide: idx + 1, text: n.textContent.trim().slice(0, 40)});
+          }
+        }
+      }
+    }
+  });
+  return {missing: false, offscreen, overlaps};
+}"""
+
 
 def deck_checks(browser, base: str, report: Report) -> None:
     """The deck buttons beside Home, and a title figure that replays only when asked."""
@@ -482,6 +520,30 @@ def deck_checks(browser, base: str, report: Report) -> None:
         )
         report.check(f"deck: no full-screen button in the {'speaker view' if query else 'phone feed'}", not shown)
         p.close()
+
+    idx = browser.new_page(viewport={"width": 1920, "height": 1080})
+    idx.goto(base)
+    idx.wait_for_timeout(400)
+    names = idx.evaluate("[...document.querySelectorAll('.talk')].map((t) => t.dataset.name)")
+    idx.close()
+    home_issues: dict[str, dict] = {}
+    for name in names:
+        ctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+        p = ctx.new_page()
+        p.on("pageerror", lambda e, talk=name: errors.append(f"{talk}: {e}"))
+        p.goto(f"{base}{name}/")
+        p.wait_for_function("() => window.Reveal && Reveal.isReady()")
+        p.add_style_tag(content=".reveal .fragment { opacity: 1 !important; visibility: inherit !important; }")
+        p.wait_for_timeout(150)
+        res = p.evaluate(PHONE_HOME_CLEAR)
+        ctx.close()
+        if res["missing"] or res["offscreen"] or res["overlaps"]:
+            home_issues[name] = res
+    report.check(
+        "deck: floating home button stays in view and clears every slide's text at 390px",
+        bool(names) and not home_issues,
+        home_issues,
+    )
     report.check("deck: no page errors", not errors, errors)
 
 

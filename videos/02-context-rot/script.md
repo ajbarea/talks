@@ -289,45 +289,50 @@ Short: a paper-rustle into S1's clutter and a clean swipe into each Calm cut (0:
 
 ---
 
-## YouTube Studio Metadata
+## YouTube metadata (Long)
 
-**Long version**
+- **Title:** Why Your AI Agent Gets Dumber the More Rules You Give It
+- **Description:**
+  Every rule you add makes an AI agent's input longer, and longer input makes models less reliable. Here is where each rule should live instead.
 
-Title: Why Your AI Agent Gets Dumber the More Rules You Give It
+  Two versions of AJ's AI avatar play it out: Overloaded AJ, an agent buried in fifty rules, and Calm AJ, who sorts each rule into its home. Chroma tested 18 models in 2025 and found they get less reliable as the input grows longer, even on simple tasks. Anthropic names one failure the Frankenprompt: every team adds a sentence and the rules start to conflict. My fix is to give each rule a home: a few one-line principles, hooks and gates for rules that must hold, reference files loaded only when needed, and evals to check that a change helped.
 
-Description:
-Every rule you add makes an AI agent's input longer, and longer input makes models less reliable. Here is where each rule should live instead.
+  00:00 Fifty rules, one agent
+  00:10 Context rot
+  00:30 What Chroma found
+  01:20 The Frankenprompt
+  01:40 Four homes for your rules
+  02:40 Breathing again
+  02:50 Your turn
 
-Two versions of AJ's AI avatar play it out: Overloaded AJ, an agent buried in fifty rules, and Calm AJ, who sorts each rule into its home. Chroma tested 18 models in 2025 and found they get less reliable as the input grows longer, even on simple tasks. Anthropic names one failure the Frankenprompt: every team adds a sentence and the rules start to conflict. My fix is to give each rule a home: a few one-line principles, hooks and gates for rules that must hold, reference files loaded only when needed, and evals to check that a change helped.
+  Sources:
+  Chroma, Context Rot (2025): https://www.trychroma.com/research/context-rot
+  Anthropic, When to fold subagents into your main agent loop (2026): https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop
+  Claude Code hooks: https://code.claude.com/docs/en/hooks-guide
 
-00:00 Fifty rules, one agent
-00:10 Context rot
-00:30 What Chroma found
-01:20 The Frankenprompt
-01:40 Four homes for your rules
-02:40 Breathing again
-02:50 Your turn
+  An AI avatar of AJ plays both characters and narrates this video, and the music is AI-generated (Google Vids).
 
-Sources:
-Chroma, Context Rot (2025): https://www.trychroma.com/research/context-rot
-Anthropic, When to fold subagents into your main agent loop (2026): https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop
-Claude Code hooks: https://code.claude.com/docs/en/hooks-guide
+  #AIagents #ClaudeCode #PromptEngineering #ContextEngineering #LLM #Programming
+- **Pinned comment:** Which rule does your AI agent keep breaking, and where would you put it: a principle, a hook, a reference file or an eval?
+- **Tags:** AI agents, context rot, prompt engineering, context engineering, Claude Code, hooks, agent rules, AGENTS.md, LLM evals, coding agents, AI for beginners, Chroma context rot
 
-An AI avatar of AJ plays both characters and narrates this video. It was made in Google Vids from AJ's own verified face and voice.
+## YouTube metadata (Short)
 
-#AIagents #ClaudeCode #PromptEngineering #ContextEngineering #LLM #Programming
+- **Title:** Why More Rules Can Make Your AI Agent Worse
+- **Description:**
+  Every rule makes your AI agent's input longer, and Chroma found 18 models got less reliable as input grew.
+  Give each rule a home instead: principles, hooks and gates, reference files, and evals.
 
-Pinned comment: Which rule does your AI agent keep breaking, and where would you put it: a principle, a hook, a reference file or an eval?
+  Sources:
+  Chroma, Context Rot (2025): https://www.trychroma.com/research/context-rot
+  Anthropic, Building agents (2026): https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop
+  Claude Code hooks: https://code.claude.com/docs/en/hooks-guide
 
-Tags: AI agents, context rot, prompt engineering, context engineering, Claude Code, hooks, agent rules, AGENTS.md, LLM evals, coding agents, AI for beginners, Chroma context rot
+  An AI avatar of AJ plays both characters and narrates this video, and the music is AI-generated (Google Vids).
 
-**Short**
-
-Title: Why More Rules Can Make Your AI Agent Worse
-
-Description: Every rule makes your agent's input longer, and Chroma found 18 models got less reliable as input grew. Give each rule a home instead. Full video: (link the long version). An AI avatar of AJ plays both characters, made in Google Vids from his own verified face and voice. #Shorts #AIagents #ClaudeCode
-
-Upload: tick 'Altered or synthetic content: Yes' in YouTube Studio for both cuts.
+  #Shorts #AIagents #ContextRot #ClaudeCode
+- **Pinned comment:** Which rule does your AI agent keep breaking, and where would you put it: a principle, a hook, a reference file or an eval?
+- **Upload:** tick 'Altered or synthetic content: Yes' in YouTube Studio for both cuts.
 
 ---
 

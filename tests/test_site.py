@@ -226,11 +226,12 @@ def test_exports_write_each_talks_pptx_and_preview(repo: Path, tmp_path: Path) -
 
 
 def test_every_talk_loads_the_shared_deck_and_keeps_only_its_own_styles(site) -> None:
-    """The shared files are the one copy: a talk holds no deck.js and no copy of the base styles."""
-    for talk in site.talks():
+    """The shared files are the one copy: a talk holds no deck.js, no notes.js tag, and no copy of the base styles."""
+    for talk in (*site.talks(), *site.held()):
         page = (talk / "index.html").read_text()
         assert page.index("../shared/deck.css") < page.index('href="deck.css"')
         assert '<script src="../shared/deck.js"></script>' in page
+        assert "notes.js" not in page
         assert not (talk / "deck.js").exists()
         assert ".reveal .slides section {" not in (talk / "deck.css").read_text()
 

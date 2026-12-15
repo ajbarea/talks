@@ -539,8 +539,11 @@ def deck_checks(browser, base: str, report: Report) -> None:
 
     for query, size in (("?receiver", (1920, 1080)), ("", (390, 844))):
         p = browser.new_page(viewport={"width": size[0], "height": size[1]})
+        reqs: list[str] = []
+        p.on("request", lambda req, out=reqs: out.append(req.url))
         p.goto(base + "qfl-privacy/" + query)
-        p.wait_for_timeout(1500)
+        p.wait_for_function("window.Reveal && Reveal.isReady && Reveal.isReady()", timeout=5000)
+        p.wait_for_timeout(300)
         shown = p.evaluate(
             """() => {
               const b = document.querySelector('.deck-fullscreen');
@@ -548,6 +551,13 @@ def deck_checks(browser, base: str, report: Report) -> None:
             }"""
         )
         report.check(f"deck: no full-screen button in the {'speaker view' if query else 'phone feed'}", not shown)
+        if not query:
+            report.check(
+                "deck: phone skips notes.js request at 390 px",
+                not any("notes.js" in u for u in reqs),
+                [u for u in reqs if "notes.js" in u],
+            )
+            report.check("deck: phone registers no notes plugin", not p.evaluate("Reveal.hasPlugin('notes')"))
         p.close()
 
     idx = browser.new_page(viewport={"width": 1920, "height": 1080})
@@ -618,6 +628,41 @@ def deck_checks(browser, base: str, report: Report) -> None:
         bool(names) and not beside,
         beside,
     )
+    p = browser.new_page(viewport={"width": 1920, "height": 1080})
+    p.on("pageerror", lambda e: errors.append(str(e)))
+    reqs = []
+    p.on("request", lambda req: reqs.append(req.url))
+    p.goto(base + "qfl-privacy/")
+    p.wait_for_function("window.Reveal && Reveal.isReady && Reveal.isReady()", timeout=5000)
+    report.check("deck: desktop loads notes.js at 1920 px", any("notes.js" in u for u in reqs), reqs)
+    report.check("deck: desktop registers notes plugin", p.evaluate("Reveal.hasPlugin('notes')"))
+    with p.expect_popup(timeout=5000) as pop:
+        p.keyboard.press("s")
+    notes_win = pop.value
+    notes_win.wait_for_load_state("domcontentloaded")
+    notes_win.wait_for_function(
+        "() => { const f = document.querySelector('#current-slide iframe');"
+        " return !!(f && f.contentWindow && f.contentWindow.Reveal && f.contentWindow.Reveal.isReady()); }",
+        timeout=5000,
+    )
+    report.check("deck: S opens the speaker notes window with receiver ready", True)
+    notes_win.close()
+    p.close()
+
+    # A phone on its side cannot open the speaker view either.
+    ctx = browser.new_context(viewport={"width": 844, "height": 390}, is_mobile=True, has_touch=True)
+    p = ctx.new_page()
+    p.on("pageerror", lambda e: errors.append(str(e)))
+    reqs = []
+    p.on("request", lambda req: reqs.append(req.url))
+    p.goto(base + "qfl-privacy/")
+    p.wait_for_function("window.Reveal && Reveal.isReady && Reveal.isReady()", timeout=5000)
+    report.check(
+        "deck: landscape phone skips notes.js at 844x390",
+        not any("notes.js" in u for u in reqs) and not p.evaluate("Reveal.hasPlugin('notes')"),
+        [u for u in reqs if "notes.js" in u],
+    )
+    ctx.close()
     report.check("deck: no page errors", not errors, errors)
 
 

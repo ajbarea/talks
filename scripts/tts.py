@@ -115,8 +115,12 @@ def extract_slides(talk_name: str, root: pathlib.Path = ROOT) -> list[tuple[str,
 
 
 def _keryx_checkout_dirs(root: pathlib.Path) -> list[pathlib.Path]:
-    """Return candidate sibling keryx directories for root and its main git checkout."""
-    dirs = [root.parent / "keryx"]
+    """Return candidate sibling keryx directories: the main git checkout's sibling, then root's.
+
+    The main checkout's sibling comes first because, in a worktree, root.parent is the
+    worktrees folder, where a talks worktree named keryx would pass the pyproject check.
+    """
+    dirs: list[pathlib.Path] = []
     if shutil.which("git"):
         env = {k: v for k, v in os.environ.items() if k not in {"GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"}}
         res = subprocess.run(
@@ -128,9 +132,9 @@ def _keryx_checkout_dirs(root: pathlib.Path) -> list[pathlib.Path]:
         if res.returncode == 0 and res.stdout.strip():
             common = (root / res.stdout.strip()).resolve()
             main_parent = common.parent.parent if common.name == ".git" else common.parent
-            candidate = main_parent / "keryx"
-            if candidate not in dirs:
-                dirs.append(candidate)
+            dirs.append(main_parent / "keryx")
+    if (sibling := root.parent / "keryx") not in dirs:
+        dirs.append(sibling)
     return dirs
 
 

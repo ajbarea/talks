@@ -236,8 +236,9 @@ def test_main_handles_100_plus_slides_without_name_clash(tmp_path: Path, monkeyp
 
     out_mp3 = talk_dir / "talk.mp3"
     assert out_mp3.is_file()
-    # 102 * 0.1s + 101 * 0.3s = 40.5s
-    assert tts.get_duration(out_mp3) > 38.0
+    # 102 * 0.1s + 101 * 0.3s = 40.5s (MP3 padding adds ~0.06s); a dropped or duplicated
+    # slide moves it by 0.4s (the clip plus its silence)
+    assert abs(tts.get_duration(out_mp3) - 40.5) < 0.2
     vtt = (talk_dir / "talk.vtt").read_text(encoding="utf-8")
     assert f"\n{n_slides}\n" in vtt
 
@@ -252,6 +253,9 @@ def test_to_wav_rejects_same_source_and_destination(tmp_path: Path) -> None:
 @pytest.mark.skipif(shutil.which("git") is None or shutil.which("uv") is None, reason="needs git and uv")
 def test_find_keryx_command_resolves_sibling_from_worktree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("KERYX_BIN", raising=False)
+    # Run from a git hook, these would point the setup's git calls at the real talks repo.
+    for var in ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_INDEX_FILE"):
+        monkeypatch.delenv(var, raising=False)
 
     workspace = tmp_path / "ws"
     main_talks = workspace / "talks"
@@ -276,6 +280,13 @@ def test_find_keryx_command_resolves_sibling_from_worktree(tmp_path: Path, monke
     monkeypatch.setattr(tts, "ROOT", worktree)
     cmd = tts.find_keryx_command()
     assert cmd == ["uv", "run", "--project", str(keryx_dir.resolve()), "keryx"]
+
+    # A talks worktree named keryx sits beside the worktree and has a pyproject.toml;
+    # the main checkout's sibling must still win.
+    decoy = main_talks / ".claude" / "worktrees" / "keryx"
+    decoy.mkdir()
+    (decoy / "pyproject.toml").write_text("[project]\nname = 'talks'\nversion = '0'\n", encoding="utf-8")
+    assert tts.find_keryx_command() == ["uv", "run", "--project", str(keryx_dir.resolve()), "keryx"]
 
     # Non-git directory without a sibling checkout or PATH binary returns None
     isolated = tmp_path / "isolated"

@@ -30,7 +30,7 @@ function element() {
 }
 
 // Loads deck.js with the given query string and reports what it registered.
-function load(search, { narrowMatches = false, shortMatches = false, preloadNotes = true } = {}) {
+function load(search, { narrowMatches = false, shortMatches = false } = {}) {
   const mediaListeners = [];
   const revealEvents = [];
   const scripts = [];
@@ -38,7 +38,9 @@ function load(search, { narrowMatches = false, shortMatches = false, preloadNote
   section.dataset.chapter = "Intro";
   const head = element();
   let config = null;
+  const plugins = [];
   const reveal = {
+    registerPlugin: (plugin) => plugins.push(plugin),
     initialize: (options) => {
       config = options;
       return { then: (fn) => fn() };
@@ -57,7 +59,6 @@ function load(search, { narrowMatches = false, shortMatches = false, preloadNote
     innerHeight: shortMatches ? 390 : 720,
     console,
     Reveal: reveal,
-    ...(preloadNotes ? { RevealNotes: { id: "notes" } } : {}),
     MutationObserver: class {
       observe() {}
     },
@@ -85,19 +86,17 @@ function load(search, { narrowMatches = false, shortMatches = false, preloadNote
     scripts,
     context,
     getConfig: () => config,
+    plugins,
   };
 }
 
-async function main() {
+function main() {
   const preview = load("?receiver");
   const audience = load("");
-  const phone = load("", { narrowMatches: true, preloadNotes: false });
-  const phonePreloaded = load("", { narrowMatches: true, preloadNotes: true });
-  const asyncDesktop = load("", { narrowMatches: false, preloadNotes: false });
-  const asyncPreview = load("?receiver", { narrowMatches: true, preloadNotes: false });
+  const phone = load("", { narrowMatches: true });
   // A phone on its side (short coarse landscape) cannot open the speaker view either.
-  const landscape = load("", { shortMatches: true, preloadNotes: false });
-  const landscapePreview = load("?receiver", { shortMatches: true, preloadNotes: false });
+  const landscape = load("", { shortMatches: true });
+  const print = load("?print-pdf");
 
   const failures = [];
   const check = (ok, message) => {
@@ -112,33 +111,32 @@ async function main() {
   check(typeof audience.getConfig().keyboard?.[79] === "function", "audience deck's O key does not open the slide grid");
   check(preview.getConfig().keyboard === undefined, "speaker-view preview bound the slide grid's O key, expected none");
 
-  // Phone skips notes.js injection and registers no notes plugin.
-  check(phone.scripts.length === 0, `phone injected ${phone.scripts.length} script(s), expected 0`);
-  check(phone.getConfig()?.plugins?.length === 0, "phone registered a plugin, expected []");
-  check(phonePreloaded.getConfig()?.plugins?.length === 0, "phone registered preloaded RevealNotes, expected []");
-  check(landscape.scripts.length === 0, `landscape phone injected ${landscape.scripts.length} script(s), expected 0`);
-  check(landscape.getConfig()?.plugins?.length === 0, "landscape phone registered a plugin, expected []");
-
-  // Desktop and ?receiver inject notes.js and wait for onload before Reveal.initialize.
-  for (const [name, run] of [["desktop", asyncDesktop], ["receiver", asyncPreview], ["landscape receiver", landscapePreview]]) {
-    check(run.scripts.length === 1 && /notes\.js$/.test(run.scripts[0].src || ""), `${name} did not inject notes.js`);
-    check(run.getConfig() === null, `${name} called Reveal.initialize before notes.js finished loading`);
-    run.context.RevealNotes = { id: "notes" };
-    run.scripts[0].onload();
-    await new Promise((r) => setImmediate(r));
-    const plugins = run.getConfig()?.plugins || [];
-    check(plugins.length === 1 && plugins[0].id === "notes", `${name} did not register RevealNotes after onload`);
+  // Only a desktop audience deck fetches notes.js: phones, previews and print exports never open the speaker view.
+  for (const [name, run] of [["phone", phone], ["landscape phone", landscape], ["speaker-view preview", preview], ["print export", print]]) {
+    check(run.scripts.length === 0, `${name} injected ${run.scripts.length} script(s), expected 0`);
+  }
+  for (const run of [phone, landscape, preview, print, audience]) {
+    check(!run.getConfig()?.plugins?.length, "Reveal.initialize got a plugin list; notes.js registers itself when it loads");
   }
 
-  // A notes.js that fails to load still starts the deck, without the plugin.
-  const broken = load("", { preloadNotes: false });
+  // The desktop deck starts reveal.js at once, then registers RevealNotes when notes.js arrives.
+  check(audience.getConfig() !== null, "desktop waited on notes.js before Reveal.initialize");
+  check(audience.scripts.length === 1 && /notes\.js$/.test(audience.scripts[0].src || ""), "desktop did not inject notes.js");
+  check(audience.plugins.length === 0, "desktop registered a plugin before notes.js loaded");
+  audience.context.RevealNotes = { id: "notes" };
+  audience.scripts[0].onload();
+  check(audience.plugins.length === 1 && audience.plugins[0].id === "notes", "desktop did not register RevealNotes after onload");
+
+  // A notes.js that fails to load leaves the deck running, without the plugin.
+  const broken = load("");
+  const logged = [];
   const quiet = console.error;
-  console.error = () => {};
+  console.error = (m) => logged.push(m);
   broken.scripts[0].onerror();
-  await new Promise((r) => setImmediate(r));
+  broken.scripts[0].onload();
   console.error = quiet;
-  check(broken.getConfig() !== null, "desktop never called Reveal.initialize after notes.js failed to load");
-  check(broken.getConfig()?.plugins?.length === 0, "desktop registered a plugin after notes.js failed to load");
+  check(broken.getConfig() !== null && broken.plugins.length === 0, "desktop registered a plugin after notes.js failed");
+  check(logged.length === 2, `a failed notes.js load logged ${logged.length} error(s), expected 2`);
 
   if (failures.length) {
     for (const message of failures) console.error(`FAIL: ${message}`);

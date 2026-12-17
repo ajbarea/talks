@@ -795,114 +795,102 @@
   const print = /print-pdf/i.test(location.search);
   if (print) Reveal.on("pdf-ready", () => (document.fonts?.ready ?? Promise.resolve()).then(() => fitBodies(true)));
 
-  // A phone, portrait or on its side, cannot open the speaker view: skip downloading and parsing
-  // notes.js there. Everywhere else deck.js loads it once, then starts reveal.js.
-  const notes = !phone && !(short.matches && !receiver);
-  const notesSrc = document.currentScript?.src
-    ? new URL("../vendor/reveal/notes.js", document.currentScript.src).href
-    : "../vendor/reveal/notes.js";
+  Reveal.initialize({
+    hash: true,
+    overview: false,
+    ...(receiver ? {} : { keyboard: { 79: openGrid } }),
+    width: phone ? 480 : 1280,
+    height: phone ? 1120 : 720,
+    margin: 0.04,
+    center: false,
+    slideNumber: "c/t",
+    transition: reduce ? "none" : "fade",
+    transitionSpeed: "fast",
+    backgroundTransition: "none",
+    autoAnimate: !reduce,
+    pdfSeparateFragments: false,
+    // The tutorial bounces the next arrow until a key is pressed, past the five-second motion rule.
+    controlsTutorial: false,
+    // A phone gets a portrait canvas and scroll view, and deck.css stacks the columns, so text
+    // stays readable instead of a 16:9 slide shrunk to a third of its size.
+    ...(phone ? { view: "scroll" } : {}),
+    ...(sideways
+      ? (() => {
+          const fit = (innerWidth * (1 - 0.04)) / 1280;
+          return { view: "scroll", scrollLayout: "compact", minScale: fit, maxScale: fit };
+        })()
+      : {}),
+    scrollActivationWidth: null,
+  }).then(() => {
+    // Reveal's arrow <aside> would be a landmark nested in its role=application wrapper.
+    document.querySelector(".reveal .controls")?.setAttribute("role", "none");
+    // Safari gives a scroller no keyboard stop; add one when nothing inside can take focus.
+    if (phone && !focusableInside(".reveal .slides")) {
+      document.querySelector(".reveal-viewport")?.setAttribute("tabindex", "0");
+    }
+    if (!phone && !sideways && !receiver) buildRail(chs);
+    // Home is fixed to the viewport while slides scale: --home-clear clears it across every
+    // phone and landscape layout, and --clear-fit scales dense flow content when extra top
+    // padding would otherwise push past the slide frame.
+    const clearHome = () => {
+      const home = document.querySelector(".deck-home");
+      const reveal = document.querySelector(".reveal");
+      const slides = document.querySelector(".reveal .slides");
+      const first = Reveal.getSlides()[0];
+      const page = first?.closest?.(".scroll-page");
+      const frame = page ? first.getBoundingClientRect() : slides.getBoundingClientRect();
+      const top = page ? frame.top - page.getBoundingClientRect().top : frame.top;
+      const hb = home?.getBoundingClientRect();
+      // A wide, short window letterboxes the slides beside Home: nothing to clear there.
+      const bottom = hb && hb.right + 8 > frame.left ? hb.bottom : 0;
+      const scale = Reveal.getScale() || 1;
+      const need = bottom ? Math.max(0, Math.ceil((bottom + 8 - top) / scale)) : 0;
+      reveal.style.setProperty("--home-clear", `${need}px`);
+      const railNeed = parseFloat(reveal.style.getPropertyValue?.("--rail-clear")) || 0;
+      const topNeed = Math.max(need, railNeed);
+      const slideH = phone ? 1120 : 720;
+      const fit = topNeed > 60 ? Math.min(1, (slideH - topNeed - 34) / (slideH - 60)) : 1;
+      reveal.style.setProperty("--clear-fit", fit.toFixed(3));
+    };
+    if (!receiver && !print) {
+      Reveal.on("resize", clearHome);
+      (document.fonts?.ready ?? Promise.resolve()).then(clearHome);
+      clearHome();
+    }
+    if (!print && !phone && !sideways) (document.fonts?.ready ?? Promise.resolve()).then(() => fitBodies(false));
+    if (!receiver) wireGrid();
+    // Scroll view leaves the hash alone, so a rotation's reload would reopen the feed at slide 1.
+    // Write the slide being read (its id when it has one, as reveal.js does) once the feed settles,
+    // so a fast scroll makes few replaceState calls (Safari limits them), and without adding
+    // history entries. Once the
+    // screen has turned, a reload is coming and the feed's relayout scrolls: not the reader's slide.
+    if (phone || sideways) {
+      const want = decodeURIComponent(location.hash.replace(/^#\/?/, "").split("/")[0]);
+      if (want) scrollToSlide(/^\d+$/.test(want) ? Reveal.getSlides()[Number(want)] : document.getElementById(want));
+      const turned = () => narrow.matches !== phone || short.matches !== sideways;
+      let timer = 0;
+      Reveal.on("slidechanged", (e) => {
+        if (turned()) return;
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          if (!turned()) history.replaceState(null, "", `#/${e.currentSlide.id || e.indexh}`);
+        }, 300);
+      });
+    }
+  });
 
-  function loadNotes() {
-    return new Promise((resolve) => {
-      const s = document.createElement("script");
-      s.src = notesSrc;
-      s.onload = () => resolve();
-      s.onerror = () => {
-        console.error(`deck: failed to load ${s.src}`);
-        resolve();
-      };
-      (document.head || document.documentElement).appendChild(s);
-    });
+  // The speaker view (S) needs reveal's notes plugin, but a phone, portrait or on its side, cannot
+  // open it, and a speaker-view preview (?receiver) or a print export never uses it: they skip the
+  // download. Elsewhere notes.js is fetched once reveal.js has started, and registered on arrival.
+  if (!receiver && !print && !narrow.matches && !short.matches) {
+    const s = document.createElement("script");
+    const here = document.currentScript?.src;
+    s.src = here ? new URL("../vendor/reveal/notes.js", here).href : "../vendor/reveal/notes.js";
+    s.onload = () =>
+      typeof RevealNotes === "undefined"
+        ? console.error(`deck: ${s.src} defined no RevealNotes`)
+        : Reveal.registerPlugin(RevealNotes);
+    s.onerror = () => console.error(`deck: failed to load ${s.src}`);
+    (document.head || document.documentElement).appendChild(s);
   }
-
-  function start() {
-    Reveal.initialize({
-      hash: true,
-      overview: false,
-      ...(receiver ? {} : { keyboard: { 79: openGrid } }),
-      width: phone ? 480 : 1280,
-      height: phone ? 1120 : 720,
-      margin: 0.04,
-      center: false,
-      slideNumber: "c/t",
-      transition: reduce ? "none" : "fade",
-      transitionSpeed: "fast",
-      backgroundTransition: "none",
-      autoAnimate: !reduce,
-      pdfSeparateFragments: false,
-      // The tutorial bounces the next arrow until a key is pressed, past the five-second motion rule.
-      controlsTutorial: false,
-      // A phone gets a portrait canvas and scroll view, and deck.css stacks the columns, so text
-      // stays readable instead of a 16:9 slide shrunk to a third of its size.
-      ...(phone ? { view: "scroll" } : {}),
-      ...(sideways
-        ? (() => {
-            const fit = (innerWidth * (1 - 0.04)) / 1280;
-            return { view: "scroll", scrollLayout: "compact", minScale: fit, maxScale: fit };
-          })()
-        : {}),
-      scrollActivationWidth: null,
-      plugins: notes && typeof RevealNotes !== "undefined" ? [RevealNotes] : [],
-    }).then(() => {
-      // Reveal's arrow <aside> would be a landmark nested in its role=application wrapper.
-      document.querySelector(".reveal .controls")?.setAttribute("role", "none");
-      // Safari gives a scroller no keyboard stop; add one when nothing inside can take focus.
-      if (phone && !focusableInside(".reveal .slides")) {
-        document.querySelector(".reveal-viewport")?.setAttribute("tabindex", "0");
-      }
-      if (!phone && !sideways && !receiver) buildRail(chs);
-      // Home is fixed to the viewport while slides scale: --home-clear clears it across every
-      // phone and landscape layout, and --clear-fit scales dense flow content when extra top
-      // padding would otherwise push past the slide frame.
-      const clearHome = () => {
-        const home = document.querySelector(".deck-home");
-        const reveal = document.querySelector(".reveal");
-        const slides = document.querySelector(".reveal .slides");
-        const first = Reveal.getSlides()[0];
-        const page = first?.closest?.(".scroll-page");
-        const frame = page ? first.getBoundingClientRect() : slides.getBoundingClientRect();
-        const top = page ? frame.top - page.getBoundingClientRect().top : frame.top;
-        const hb = home?.getBoundingClientRect();
-        // A wide, short window letterboxes the slides beside Home: nothing to clear there.
-        const bottom = hb && hb.right + 8 > frame.left ? hb.bottom : 0;
-        const scale = Reveal.getScale() || 1;
-        const need = bottom ? Math.max(0, Math.ceil((bottom + 8 - top) / scale)) : 0;
-        reveal.style.setProperty("--home-clear", `${need}px`);
-        const railNeed = parseFloat(reveal.style.getPropertyValue?.("--rail-clear")) || 0;
-        const topNeed = Math.max(need, railNeed);
-        const slideH = phone ? 1120 : 720;
-        const fit = topNeed > 60 ? Math.min(1, (slideH - topNeed - 34) / (slideH - 60)) : 1;
-        reveal.style.setProperty("--clear-fit", fit.toFixed(3));
-      };
-      if (!receiver && !print) {
-        Reveal.on("resize", clearHome);
-        (document.fonts?.ready ?? Promise.resolve()).then(clearHome);
-        clearHome();
-      }
-      if (!print && !phone && !sideways) (document.fonts?.ready ?? Promise.resolve()).then(() => fitBodies(false));
-      if (!receiver) wireGrid();
-      // Scroll view leaves the hash alone, so a rotation's reload would reopen the feed at slide 1.
-      // Write the slide being read (its id when it has one, as reveal.js does) once the feed settles,
-      // so a fast scroll makes few replaceState calls (Safari limits them), and without adding
-      // history entries. Once the
-      // screen has turned, a reload is coming and the feed's relayout scrolls: not the reader's slide.
-      if (phone || sideways) {
-        const want = decodeURIComponent(location.hash.replace(/^#\/?/, "").split("/")[0]);
-        if (want) scrollToSlide(/^\d+$/.test(want) ? Reveal.getSlides()[Number(want)] : document.getElementById(want));
-        const turned = () => narrow.matches !== phone || short.matches !== sideways;
-        let timer = 0;
-        Reveal.on("slidechanged", (e) => {
-          if (turned()) return;
-          clearTimeout(timer);
-          timer = setTimeout(() => {
-            if (!turned()) history.replaceState(null, "", `#/${e.currentSlide.id || e.indexh}`);
-          }, 300);
-        });
-      }
-    });
-  }
-
-  // Without notes to fetch, start now, as before.
-  if (!notes || typeof RevealNotes !== "undefined") start();
-  else loadNotes().then(start);
 })();

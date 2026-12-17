@@ -23,6 +23,7 @@ import threading
 
 from axe_playwright_python.sync_playwright import Axe
 from playwright.sync_api import Page, sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeout
 
 STATE = """() => {
   const all = [...document.querySelectorAll('.talk')];
@@ -551,13 +552,10 @@ def deck_checks(browser, base: str, report: Report) -> None:
             }"""
         )
         report.check(f"deck: no full-screen button in the {'speaker view' if query else 'phone feed'}", not shown)
-        if not query:
-            report.check(
-                "deck: phone skips notes.js request at 390 px",
-                not any("notes.js" in u for u in reqs),
-                [u for u in reqs if "notes.js" in u],
-            )
-            report.check("deck: phone registers no notes plugin", not p.evaluate("Reveal.hasPlugin('notes')"))
+        # Neither a phone nor a speaker-view preview opens the speaker view: no notes.js for either.
+        where = "speaker-view preview" if query else "phone at 390 px"
+        report.check(f"deck: {where} skips notes.js", not any("notes.js" in u for u in reqs), reqs)
+        report.check(f"deck: {where} registers no notes plugin", not p.evaluate("Reveal.hasPlugin('notes')"))
         p.close()
 
     idx = browser.new_page(viewport={"width": 1920, "height": 1080})
@@ -634,19 +632,29 @@ def deck_checks(browser, base: str, report: Report) -> None:
     p.on("request", lambda req: reqs.append(req.url))
     p.goto(base + "qfl-privacy/")
     p.wait_for_function("window.Reveal && Reveal.isReady && Reveal.isReady()", timeout=5000)
+    # notes.js is fetched after reveal.js starts, so the plugin may register just after ready.
+    try:
+        p.wait_for_function("Reveal.hasPlugin('notes')", timeout=5000)
+        registered = True
+    except PlaywrightTimeout:
+        registered = False
     report.check("deck: desktop loads notes.js at 1920 px", any("notes.js" in u for u in reqs), reqs)
-    report.check("deck: desktop registers notes plugin", p.evaluate("Reveal.hasPlugin('notes')"))
-    with p.expect_popup(timeout=5000) as pop:
-        p.keyboard.press("s")
-    notes_win = pop.value
-    notes_win.wait_for_load_state("domcontentloaded")
-    notes_win.wait_for_function(
-        "() => { const f = document.querySelector('#current-slide iframe');"
-        " return !!(f && f.contentWindow && f.contentWindow.Reveal && f.contentWindow.Reveal.isReady()); }",
-        timeout=5000,
-    )
-    report.check("deck: S opens the speaker notes window with receiver ready", True)
-    notes_win.close()
+    report.check("deck: desktop registers notes plugin", registered)
+    try:
+        with p.expect_popup(timeout=5000) as pop:
+            p.keyboard.press("s")
+        notes_win = pop.value
+        notes_win.wait_for_load_state("domcontentloaded")
+        notes_win.wait_for_function(
+            "() => { const f = document.querySelector('#current-slide iframe');"
+            " return !!(f && f.contentWindow && f.contentWindow.Reveal && f.contentWindow.Reveal.isReady()); }",
+            timeout=5000,
+        )
+        notes_win.close()
+        opened = True
+    except PlaywrightTimeout:
+        opened = False
+    report.check("deck: S opens the speaker notes window with receiver ready", opened)
     p.close()
 
     # A phone on its side cannot open the speaker view either.

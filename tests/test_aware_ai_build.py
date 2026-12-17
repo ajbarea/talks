@@ -78,3 +78,15 @@ def test_slide_4_words_name_exactly_the_organizations_the_claim_marks_supported(
     assert all(name not in heading for name in lost)
     assert any(f"wins at {phrase}" in note for note in notes)
     assert f"wins at {phrase}" in script
+
+
+def test_slide_4_words_call_a_bounded_lead_negligible(build):
+    # The other side of the claim: each organization whose lead is bounded below the smallest effect
+    # that matters is named as such in the notes and the script, and no other is.
+    heading, _, notes = build.SLIDES[3]
+    script = dict(build.script_sections(build.SCRIPT.read_text()))[heading]
+    for org, verdict in build.DEV_CLAIM.items():
+        name = build.DEV_NAMES[org]
+        bounded = verdict == "bounded"
+        assert any(f"any {name} lead is negligible" in note for note in notes) == bounded
+        assert (f"at {name}, any lead is smaller than the smallest effect that matters" in script) == bounded

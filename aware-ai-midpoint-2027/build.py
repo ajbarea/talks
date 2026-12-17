@@ -251,7 +251,7 @@ def idea(slide):
     label(shared_box, [[("Shared add-on", True, WHITE)]], BODY_PT)
     private_box = shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, 4.05, 2.95, 2.35, 0.62, fill=WHITE, line=ACCENT, weight=2)
     label(private_box, [[("Private add-on", True, ACCENT)]], BODY_PT)
-    text_box(slide, 3.95, 3.62, 2.55, 0.42, "One open model, frozen", FOOT_PT, align=PP_ALIGN.CENTER)
+    text_box(slide, 3.95, 3.62, 2.55, 0.42, "Frozen open model", LABEL_PT, align=PP_ALIGN.CENTER)
     arrow(slide, 3.57, 2.22, 4.03, 2.16)
     arrow(slide, 3.57, 2.9, 4.03, 2.3)
     arrow(slide, 3.57, 3.58, 4.03, 3.3)
@@ -359,17 +359,18 @@ def beyond(slide):
 
 
 def timeline(slide):
-    # A filled dot is a date that has passed by the talk (Jan 12); a hollow one is still ahead.
-    # Dated marks sit on one scale (Dec 3 at x = 1.0, Feb 1 at x = 4.25), so the gaps read true.
+    # Dated marks sit on one scale (Dec 3 at x = 1.0, Feb 1 at x = 4.25), so the gaps read true. A filled
+    # dot is a date on or before TALK_DAY; a hollow one is still ahead.
     def at(day: dt.date) -> float:
         return 1.0 + (day - dt.date(2026, 12, 3)).days / 60 * 3.25
 
-    events = (
-        (at(dt.date(2026, 12, 3)), "Dec 3", ["Test registered", "on OSF"], True),
-        (at(dt.date(2027, 2, 1)), "Feb 1", ["Sealed test", "months open"], False),
-        (at(dt.date(2027, 3, 10)), "Mar 10", ["Question 1 paper", "to ASE 2027"], False),
-        (8.55, "Then", ["Questions 2", "and 3"], False),
+    dated = (
+        (dt.date(2026, 12, 3), "Dec 3", ["Test registered", "on OSF"]),
+        (dt.date(2027, 2, 1), "Feb 1", ["Sealed test", "months open"]),
+        (dt.date(2027, 3, 10), "Mar 10", ["Question 1 paper", "to ASE 2027"]),
     )
+    events = [(at(day), date, what, day <= TALK_DAY) for day, date, what in dated]
+    events.append((8.55, "Then", ["Questions 2", "and 3"], False))
     line_y = 2.25
     c = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(0.45), Inches(line_y), Inches(9.55), Inches(line_y))
     c.line.color.rgb = ACCENT
@@ -387,8 +388,16 @@ def timeline(slide):
             line=ACCENT,
             weight=2.25,
         )
+        half = min(1.05, x - 0.05)  # centred on its dot, kept on the slide
         text_box(
-            slide, x - 1.05, 2.5, 2.1, 0.95, [[(line, False, INK)] for line in what], LABEL_PT, align=PP_ALIGN.CENTER
+            slide,
+            x - half,
+            2.5,
+            2 * half,
+            0.95,
+            [[(line, False, INK)] for line in what],
+            LABEL_PT,
+            align=PP_ALIGN.CENTER,
         )
     today = at(TALK_DAY)
     t = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(today), Inches(2.05), Inches(today), Inches(2.85))
@@ -402,7 +411,7 @@ def timeline(slide):
             TINT,
             None,
             "Pre-registered: ",
-            "the pass rule was fixed before anyone saw the test data, so the answer counts either way.",
+            "the pass rule was fixed before I opened the test data, so either answer counts.",
         ),
         (
             5.1,
@@ -467,7 +476,7 @@ SLIDES = (
         "Next, sealed test months answer question 1, then I test sharing and the boundary",
         timeline,
         [
-            "Registered Dec 3: pass rule fixed before anyone saw the test data",
+            "Registered Dec 3: pass rule fixed before I opened the test data",
             "Sealed months open Feb 1; question 1 paper to ASE 2027, due Mar 10",
             "Then questions 2 and 3; question 3 is responsible data release",
         ],

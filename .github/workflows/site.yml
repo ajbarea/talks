@@ -79,8 +79,12 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          # A pinned version skips the "latest" lookup on GitHub that returned 504s (#93).
+          # Dependabot bumps the action pin above, not this input; raise it by hand.
           version: "0.13.15"
           enable-cache: true
+          # The mirror 404'd in 2026-08 (papers turned it off), but on v10.4.2 it serves
+          # the manifest and archive, and a failed mirror download falls back to GitHub.
           download-from-astral-mirror: true
           prune-cache: true
           save-cache: ${{ github.ref == 'refs/heads/main' }}

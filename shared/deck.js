@@ -821,7 +821,6 @@
         })()
       : {}),
     scrollActivationWidth: null,
-    plugins: [RevealNotes],
   }).then(() => {
     // Reveal's arrow <aside> would be a landmark nested in its role=application wrapper.
     document.querySelector(".reveal .controls")?.setAttribute("role", "none");
@@ -879,4 +878,19 @@
       });
     }
   });
+
+  // The speaker view (S) needs reveal's notes plugin, but a phone, portrait or on its side, cannot
+  // open it, and a speaker-view preview (?receiver) or a print export never uses it: they skip the
+  // download. Elsewhere notes.js is fetched once reveal.js has started, and registered on arrival.
+  if (!receiver && !print && !narrow.matches && !short.matches) {
+    const s = document.createElement("script");
+    const here = document.currentScript?.src;
+    s.src = here ? new URL("../vendor/reveal/notes.js", here).href : "../vendor/reveal/notes.js";
+    s.onload = () =>
+      typeof RevealNotes === "undefined"
+        ? console.error(`deck: ${s.src} defined no RevealNotes`)
+        : Reveal.registerPlugin(RevealNotes);
+    s.onerror = () => console.error(`deck: failed to load ${s.src}`);
+    (document.head || document.documentElement).appendChild(s);
+  }
 })();

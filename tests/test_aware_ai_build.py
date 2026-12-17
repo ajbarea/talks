@@ -1,0 +1,63 @@
+"""The AWARE-AI midpoint build: slide 4's development verdicts must match what the sphragis artifacts read."""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import pathlib
+
+import pytest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+BUILD_PY = ROOT / "aware-ai-midpoint-2027" / "build.py"
+
+
+def load_build():
+    spec = importlib.util.spec_from_file_location("aware_build", BUILD_PY)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def write_pilots(results: pathlib.Path, verdicts: dict[str, str], **override) -> None:
+    results.mkdir(parents=True)
+    for org, verdict in verdicts.items():
+        pilot = {
+            "hypothesis": "H1",
+            "window": "development",
+            "exploratory": False,
+            "metric": "logprob_per_token",
+            "levels": [0.975, 0.95],
+            "verdicts": {"0.975": verdict, "0.95": "supported"},
+        } | override
+        (results / f"partition-pilot-{org}-likelihood-chains.json").write_text(json.dumps(pilot))
+
+
+@pytest.fixture
+def build(tmp_path, monkeypatch):
+    monkeypatch.setenv("SPHRAGIS", str(tmp_path / "sphragis"))
+    return load_build()
+
+
+def test_dev_verdicts_pass_when_the_artifacts_read_as_the_slide_says(build, tmp_path):
+    write_pilots(tmp_path / "sphragis" / "datasets" / "results", build.DEV_CLAIM)
+    assert build.dev_verdicts() == build.DEV_CLAIM
+
+
+def test_dev_verdicts_fail_when_an_organization_reads_otherwise(build, tmp_path):
+    # Only the primary (first) level counts: Wikimedia's second level reads "supported" here.
+    changed = build.DEV_CLAIM | {"qt": "inconclusive"}
+    write_pilots(tmp_path / "sphragis" / "datasets" / "results", changed)
+    with pytest.raises(SystemExit, match="reword slide 4"):
+        build.dev_verdicts()
+
+
+def test_dev_verdicts_refuse_a_pilot_that_is_not_the_registered_development_reading(build, tmp_path):
+    write_pilots(tmp_path / "sphragis" / "datasets" / "results", build.DEV_CLAIM, exploratory=True)
+    with pytest.raises(SystemExit, match="not H1's registered development reading"):
+        build.dev_verdicts()
+
+
+def test_every_claimed_verdict_has_slide_text(build):
+    assert set(build.DEV_CLAIM.values()) <= set(build.VERDICT_TEXT)
+    assert set(build.DEV_CLAIM) == set(build.DEV_NAMES)

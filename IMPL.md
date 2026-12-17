@@ -1,3 +1,19 @@
+# IMPL: AWARE-AI midpoint slides, quality pass and current plan, 2026-12-16
+
+Branch slides/aware-midpoint-quality (#210). Talk Tue 01-12, 5 min; Bailey reviews before Wed 01-06.
+
+## Done
+- ✅ Six slides rebuilt: titles 28 pt, body 18-22 pt; every body fills under its title (ink-balance per slide <= 0.25, techne balance_gaps thresholds).
+- ✅ Content follows the RPA one-pager (papers `rpa/one-pager.md`, 12-16): title option 1, two-add-on idea + three questions, dev evidence (verdicts read from sphragis pilots, guarded by `DEV_CLAIM`), FILL boxes gone, timeline OSF Dec 3 / Feb 1 / ASE Mar 10.
+- ✅ Desktop `AWARE-AI\AWARE-AI midpoint slides\` holds the new .pptx + script; BEFORE/AFTER pairs in `Desktop\AWARE-AI\review\`.
+
+## Next
+- 📋 Email draft to Bailey (RIT Drafts, AJ sends); AJ imports the .pptx into the shared deck by 01-06.
+
+## Verify
+- Template: the Desktop .pptx with slides 2-6 and slide 1's text box removed. `SPHRAGIS=~/ajsoftworks/sphragis uv run aware-ai-midpoint-2027/build.py TEMPLATE OUT`; `uv run pytest -q tests/test_aware_ai_build.py`.
+- Render through PowerPoint: graphe `slides.py render OUT/aware-ai-midpoint-2027.pptx DIR`.
+
 # IMPL: Video 07 names glossed; CI runs the Names lint, 2026-12-08
 
 Branch vid07-gloss (#196, PR #197). Video 07 is not published yet; nothing on YouTube changed.

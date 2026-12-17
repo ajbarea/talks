@@ -130,6 +130,16 @@ async function main() {
     check(plugins.length === 1 && plugins[0].id === "notes", `${name} did not register RevealNotes after onload`);
   }
 
+  // A notes.js that fails to load still starts the deck, without the plugin.
+  const broken = load("", { preloadNotes: false });
+  const quiet = console.error;
+  console.error = () => {};
+  broken.scripts[0].onerror();
+  await new Promise((r) => setImmediate(r));
+  console.error = quiet;
+  check(broken.getConfig() !== null, "desktop never called Reveal.initialize after notes.js failed to load");
+  check(broken.getConfig()?.plugins?.length === 0, "desktop registered a plugin after notes.js failed to load");
+
   if (failures.length) {
     for (const message of failures) console.error(`FAIL: ${message}`);
     process.exit(1);

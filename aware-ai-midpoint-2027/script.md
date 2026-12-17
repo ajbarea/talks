@@ -4,7 +4,7 @@
      {readings.<key>} is a figure from federated-agents/data/readings.js; build.py fills it in, checks the sections
      against the slides, and fails past 4.5 minutes at 140 words a minute. Read out/script.md, the filled copy. -->
 
-## 1. AJ Barea
+## 1. Learning an Organization's House Style Without Giving It Away: Federated Coding Agents with Declared Boundaries
 
 Hi, I'm AJ Barea, a first-year PhD student in Computing and Information Sciences, in the AI Software track; my AWARE-AI advisor is Dr. Reynold Bailey. My research is about coding agents that learn an organization's house style without giving it away. I'll show the problem, my idea, the evidence so far, what else I've done this year, and what comes next.
 

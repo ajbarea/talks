@@ -1,3 +1,19 @@
+# IMPL: AWARE-AI midpoint, AJ's two slide notes, 2026-12-17
+
+Branch fix/aware-title-slide-212 (#212). AJ's notes: slide 1 wasted the top 40% and set his name larger than the title; slide 2's "Illustrative example." caption was oversized and unneeded.
+
+## Done
+- ✅ Slide 1: the talk's title in the title placeholder at 40/26 pt, a rule, then name 22 pt bold and program/advisor 18 pt; rendered ink bands 22% top, 20% bottom (were 47% / 21%). Document Title property set to the talk's title.
+- ✅ Slide 2: caption removed, the two text rows moved down to balance the body (bottom band 10%).
+- ✅ `take_slot` keeps AJ's slot (titled "AJ Barea", or a past build's title slide found by AJ's name and advisor line in one box, so a retitle still matches) and removes only what a past build drew (advisor-line boxes; on a past build's slide, its rule by name or exact look); organizer shapes stay. Review rounds 1-3 fixed: rule also found by exact look (Google renames shapes), only on a past build's slide and with an RGB check; slot match needs name + advisor in one box; two slots refused with their numbers; look-alikes and placeholders kept, each case tested.
+
+## Next
+- 📋 PR, independent Opus review, merge; Desktop .pptx + BEFORE/AFTER for slides 1-2; RIT draft to Dr. Bailey re-attached.
+- 📋 techne: graphe:slides lesson + `title-hierarchy` gate (feat/slides-title-hierarchy).
+
+## Verify
+- `SPHRAGIS=~/ajsoftworks/sphragis uv run aware-ai-midpoint-2027/build.py <template.pptx> <out>` (a past build works as the template); `uv run pytest -q tests/test_aware_ai_build.py`.
+
 # IMPL: AWARE-AI midpoint slides, quality pass and current plan, 2026-12-16
 
 Branch slides/aware-midpoint-quality (#210). Talk Tue 01-12, 5 min; Bailey reviews before Wed 01-06.

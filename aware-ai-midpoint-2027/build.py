@@ -28,8 +28,8 @@ import sys
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
-from pptx.enum.dml import MSO_LINE
-from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
+from pptx.enum.dml import MSO_COLOR_TYPE, MSO_FILL, MSO_LINE
+from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE, MSO_SHAPE_TYPE
 from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
 from pptx.opc.packuri import PackURI
 from pptx.oxml.ns import qn
@@ -39,7 +39,15 @@ HERE = pathlib.Path(__file__).resolve().parent
 FIGURES = HERE.parent / "federated-agents" / "figures.py"
 READINGS = HERE.parent / "federated-agents" / "data" / "readings.js"
 SCRIPT = HERE / "script.md"
-NAME = "AJ Barea"
+NAME = "AJ Barea"  # the title of AJ's slot in the cohort template
+TALK = (  # title, subtitle
+    "Learning an Organization's House Style Without Giving It Away",
+    "Federated Coding Agents with Declared Boundaries",
+)
+TALK_TITLE = ": ".join(TALK)
+ADVISOR = "AWARE-AI advisor: Dr. Reynold Bailey"  # on the title slide; also marks a past build's title slide
+RULE = "presenter rule"  # the name of the title slide's rule, so a rebuild can find and redraw it
+RULE_W = 1.5  # its width in inches: with its colour, how a rebuild knows it once Google Slides renames it
 WPM = 140  # a presenter's pace, words a minute
 BUDGET_MIN = 4.5  # the organizers cut at 5:00; this leaves headroom
 TALK_DAY = dt.date(2027, 1, 12)  # the "Today" mark on slide 6
@@ -50,6 +58,9 @@ TITLE_PT = 28
 BODY_PT = 20
 LABEL_PT = 18
 FOOT_PT = 16
+# The title slide: the talk's title is the largest text on it, the presenter's lines step down beneath.
+COVER_PT = (40, 26)  # title, subtitle
+PRESENTER_PT = 22
 
 # Colours. The deck's own text is black Arial on white; the one accent is the Federated Agents deck's
 # label navy (federated-agents/deck.css --label), so the slides read as the same research.
@@ -187,24 +198,35 @@ def notes(slide, bullets):
 
 
 def name_slide(slide):
+    """The talk's title in the slide's title placeholder, largest, over a rule and the presenter's lines.
+
+    The ink spans about 1.25 to 4.5 in of the 5.625 in height, so neither band above nor below it passes a
+    quarter of the slide. The title box is bottom-anchored and tall enough for a third line, should another
+    renderer wrap the first. The title placeholder is what the outline, a screen reader and a PDF export read
+    as the slide's heading, so the talk's title goes there, not the name.
+    """
+    t = slide.shapes.title
+    t.left, t.top, t.width, t.height = Inches(0.3), Inches(0.45), Inches(9.4), Inches(2.5)
+    t.text_frame.clear()  # the slot's own text: AJ's name in the cohort deck
+    write(
+        t.text_frame,
+        [[(TALK[0], True, INK, COVER_PT[0])], [(TALK[1], False, ACCENT, COVER_PT[1])]],
+        COVER_PT[0],
+        INK,
+        PP_ALIGN.CENTER,
+        MSO_ANCHOR.BOTTOM,
+    )
+    shape(slide, MSO_SHAPE.RECTANGLE, 5 - RULE_W / 2, 3.22, RULE_W, 0.05, fill=ACCENT).name = RULE
     text_box(
         slide,
-        0.34,
-        3.15,
-        9.32,
-        1.9,
+        0.5,
+        3.47,
+        9.0,
+        1.3,
         [
-            [
-                (
-                    "Learning an Organization's House Style Without Giving It Away: "
-                    "Federated Coding Agents with Declared Boundaries",
-                    False,
-                    ACCENT,
-                    BODY_PT,
-                )
-            ],
+            [(NAME, True, INK, PRESENTER_PT)],
             [("PhD student, Computing and Information Sciences · AI Software track", False, MUTED)],
-            [("AWARE-AI advisor: Dr. Reynold Bailey", False, MUTED)],
+            [(ADVISOR, False, MUTED)],
         ],
         size=LABEL_PT,
         align=PP_ALIGN.CENTER,
@@ -229,10 +251,9 @@ def problem(slide):
             "but pooled training can reveal each one's private practice.",
         ),
     )
-    for y, (plain, strong) in zip((3.3, 4.12), rows, strict=True):
+    for y, (plain, strong) in zip((3.45, 4.35), rows, strict=True):
         shape(slide, MSO_SHAPE.RECTANGLE, 0.4, y + 0.08, 0.08, 0.6, fill=ACCENT)
         text_box(slide, 0.6, y, 9.0, 0.78, [[(plain, False, INK), (strong, True, ACCENT)]], BODY_PT)
-    text_box(slide, 0.4, 5.0, 9.2, 0.4, "Illustrative example.", FOOT_PT, MUTED)
 
 
 def idea(slide):
@@ -428,7 +449,7 @@ def timeline(slide):
 
 SLIDES = (
     (
-        NAME,
+        TALK_TITLE,
         None,
         [
             "Name, PhD in Computing and Information Sciences, AI Software track, AWARE-AI advisor Dr. Reynold Bailey",
@@ -503,6 +524,70 @@ def check_script(text: str) -> list[tuple[str, int]]:
     return counts
 
 
+def _slide_title(slide) -> str | None:
+    return " ".join(slide.shapes.title.text_frame.text.split()) if slide.shapes.title is not None else None
+
+
+def _text(shape) -> str:
+    return shape.text_frame.text if shape.has_text_frame else ""
+
+
+def _is_rule(shape) -> bool:
+    """The title slide's rule: by name, or, since Google Slides renames shapes on import, by its exact
+    look (a textless bar RULE_W wide, at most 0.1 in tall, filled with the accent as a plain colour)."""
+    if shape.name == RULE:
+        return True
+    try:
+        kind = shape.shape_type
+    except NotImplementedError:  # a shape python-pptx cannot type, such as one with no geometry
+        return False
+    if kind != MSO_SHAPE_TYPE.AUTO_SHAPE or _text(shape).strip():
+        return False
+    if abs(shape.width - Inches(RULE_W)) > Inches(0.02) or shape.height > Inches(0.1):
+        return False
+    fill = shape.fill
+    return fill.type == MSO_FILL.SOLID and fill.fore_color.type == MSO_COLOR_TYPE.RGB and fill.fore_color.rgb == ACCENT
+
+
+def _presenter(slide) -> bool:
+    """A past build's title slide: a text shape with AJ's name and advisor line (another trainee's slide
+    may name the same advisor, never AJ)."""
+    return any(NAME in _text(shp) and ADVISOR in _text(shp) for shp in slide.shapes)
+
+
+def take_slot(prs, template) -> object:
+    """Keep only AJ's slot and clear what a past build drew on it; return that slide.
+
+    In the cohort deck the slot is titled with AJ's name. A past build's title slide (any title, so a
+    retitled talk still matches) holds AJ's name and advisor line in one text box. What goes: text
+    boxes with the advisor line (an older build's presenter lines included) and, on a past build's
+    slide only, its rule. Placeholders and everything else on the slot stay.
+    """
+    ids = prs.slides._sldIdLst
+    keep = [
+        sid
+        for sid, slide in zip(list(ids), prs.slides, strict=True)
+        if _slide_title(slide) == NAME or _presenter(slide)
+    ]
+    if len(keep) != 1:
+        where = [n for n, sid in enumerate(ids, 1) if sid in keep]
+        raise SystemExit(
+            f"expected one slide for AJ's slot in {template} (titled {NAME!r}, or a past build's title slide "
+            f"with {NAME!r} and {ADVISOR!r} in one text box), found {len(keep)}: slides {where}"
+        )
+    for sid in list(ids):
+        if sid is not keep[0]:
+            prs.part.drop_rel(sid.rId)
+            ids.remove(sid)
+    # The kept slide keeps its old part name (slide2.xml, say); add_slide numbers new parts by count, so free it.
+    prs.slides[0].part.partname = PackURI("/ppt/slides/slide1.xml")
+    first = prs.slides[0]
+    past = _presenter(first)
+    for shp in [s for s in first.shapes if not s.is_placeholder and (ADVISOR in _text(s) or (past and _is_rule(s)))]:
+        shp._element.getparent().remove(shp._element)
+    return first
+
+
 def build(template: pathlib.Path, out: pathlib.Path) -> None:
     if not template.is_file():
         raise SystemExit(
@@ -517,24 +602,9 @@ def build(template: pathlib.Path, out: pathlib.Path) -> None:
     counts = check_script(script)
 
     prs = Presentation(str(template))
-    ids = prs.slides._sldIdLst
-    keep = [
-        sid
-        for sid, slide in zip(list(ids), prs.slides, strict=True)
-        if slide.shapes.title is not None and slide.shapes.title.text_frame.text.strip() == NAME
-    ]
-    if len(keep) != 1:
-        raise SystemExit(f"expected one slide titled {NAME!r} in {template}, found {len(keep)}")
-    for sid in list(ids):
-        if sid is not keep[0]:
-            prs.part.drop_rel(sid.rId)
-            ids.remove(sid)
-
-    # The kept slide keeps its old part name (slide2.xml, say); add_slide numbers new parts by count, so free it.
-    prs.slides[0].part.partname = PackURI("/ppt/slides/slide1.xml")
+    first = take_slot(prs, template)
     layout = next(lay for lay in prs.slide_layouts if lay.name == "TITLE_ONLY")
-    name, _, name_notes = SLIDES[0]
-    first = prs.slides[0]
+    _, _, name_notes = SLIDES[0]
     name_slide(first)
     notes(first, name_notes)
     for heading, draw, bullets in SLIDES[1:]:
@@ -543,6 +613,8 @@ def build(template: pathlib.Path, out: pathlib.Path) -> None:
         draw(slide, r) if draw is evidence else draw(slide)
         notes(slide, bullets)
 
+    prs.core_properties.title = TALK_TITLE
+    prs.core_properties.author = NAME
     out.mkdir(parents=True, exist_ok=True)
     prs.save(str(out / "aware-ai-midpoint-2027.pptx"))
     (out / "script.md").write_text(script)

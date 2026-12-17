@@ -28,7 +28,7 @@ import sys
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
-from pptx.enum.dml import MSO_FILL, MSO_LINE
+from pptx.enum.dml import MSO_COLOR_TYPE, MSO_FILL, MSO_LINE
 from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE, MSO_SHAPE_TYPE
 from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
 from pptx.opc.packuri import PackURI
@@ -47,6 +47,7 @@ TALK = (  # title, subtitle
 TALK_TITLE = ": ".join(TALK)
 ADVISOR = "AWARE-AI advisor: Dr. Reynold Bailey"  # on the title slide; also marks a past build's title slide
 RULE = "presenter rule"  # the name of the title slide's rule, so a rebuild can find and redraw it
+RULE_W = 1.5  # its width in inches: with its colour, how a rebuild knows it once Google Slides renames it
 WPM = 140  # a presenter's pace, words a minute
 BUDGET_MIN = 4.5  # the organizers cut at 5:00; this leaves headroom
 TALK_DAY = dt.date(2027, 1, 12)  # the "Today" mark on slide 6
@@ -215,7 +216,7 @@ def name_slide(slide):
         PP_ALIGN.CENTER,
         MSO_ANCHOR.BOTTOM,
     )
-    shape(slide, MSO_SHAPE.RECTANGLE, 4.25, 3.22, 1.5, 0.05, fill=ACCENT).name = RULE
+    shape(slide, MSO_SHAPE.RECTANGLE, 5 - RULE_W / 2, 3.22, RULE_W, 0.05, fill=ACCENT).name = RULE
     text_box(
         slide,
         0.5,
@@ -532,17 +533,20 @@ def _text(shape) -> str:
 
 
 def _is_rule(shape) -> bool:
-    """The title slide's rule, by name or, since Google Slides renames shapes on import, by look."""
+    """The title slide's rule: by name, or, since Google Slides renames shapes on import, by its exact
+    look (a textless bar RULE_W wide, at most 0.1 in tall, filled with the accent as a plain colour)."""
     if shape.name == RULE:
         return True
-    if shape.shape_type != MSO_SHAPE_TYPE.AUTO_SHAPE or _text(shape).strip() or shape.height > Inches(0.1):
+    try:
+        kind = shape.shape_type
+    except NotImplementedError:  # a shape python-pptx cannot type, such as ink
         return False
-    return shape.fill.type == MSO_FILL.SOLID and shape.fill.fore_color.rgb == ACCENT
-
-
-def _ours(shape) -> bool:
-    """A shape a past build drew on the title slide: its rule, or text holding the advisor line."""
-    return _is_rule(shape) or ADVISOR in _text(shape)
+    if kind != MSO_SHAPE_TYPE.AUTO_SHAPE or _text(shape).strip():
+        return False
+    if abs(shape.width - Inches(RULE_W)) > Inches(0.02) or shape.height > Inches(0.1):
+        return False
+    fill = shape.fill
+    return fill.type == MSO_FILL.SOLID and fill.fore_color.type == MSO_COLOR_TYPE.RGB and fill.fore_color.rgb == ACCENT
 
 
 def _presenter(slide) -> bool:
@@ -555,8 +559,9 @@ def take_slot(prs, template) -> object:
     """Keep only AJ's slot and clear what a past build drew on it; return that slide.
 
     In the cohort deck the slot is titled with AJ's name. A past build's title slide (any title, so a
-    retitled talk still matches) holds AJ's name and advisor line in one text box. Only what a past build drew goes;
-    every shape the organizers put on the slot stays.
+    retitled talk still matches) holds AJ's name and advisor line in one text box. What goes: text
+    boxes with the advisor line (an older build's presenter lines included) and, on a past build's
+    slide only, its rule. Placeholders and everything else on the slot stay.
     """
     ids = prs.slides._sldIdLst
     keep = [
@@ -577,7 +582,8 @@ def take_slot(prs, template) -> object:
     # The kept slide keeps its old part name (slide2.xml, say); add_slide numbers new parts by count, so free it.
     prs.slides[0].part.partname = PackURI("/ppt/slides/slide1.xml")
     first = prs.slides[0]
-    for shp in [s for s in first.shapes if not s.is_placeholder and _ours(s)]:
+    past = _presenter(first)
+    for shp in [s for s in first.shapes if not s.is_placeholder and (ADVISOR in _text(s) or (past and _is_rule(s)))]:
         shp._element.getparent().remove(shp._element)
     return first
 

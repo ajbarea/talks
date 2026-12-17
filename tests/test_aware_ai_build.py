@@ -199,3 +199,87 @@ def test_take_slot_ignores_another_trainee_with_the_same_advisor(build):
     box.text_frame.text = f"Another Trainee\n{build.ADVISOR}"
     slot = build.take_slot(prs, "template")
     assert slot.shapes.title.text_frame.text == build.NAME
+
+
+def bar(slide, width=1.5, height=0.05, rgb="0B3A66", text="", scheme=False, outline=False, line=False):
+    """A filled bar, a look-alike of the title slide's rule unless a parameter differs."""
+    from pptx.dml.color import RGBColor
+    from pptx.enum.dml import MSO_THEME_COLOR
+    from pptx.enum.shapes import MSO_SHAPE
+    from pptx.util import Inches
+
+    if line:  # a connector: no fill at all
+        from pptx.enum.shapes import MSO_CONNECTOR
+
+        c = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(1), Inches(5), Inches(1 + width), Inches(5))
+        c.line.color.rgb = RGBColor.from_string(rgb)
+        return c
+    s = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(1), Inches(5), Inches(width), Inches(height))
+    s.name = "Google Shape;99;p1"
+    if outline:  # no fill, a navy outline
+        s.fill.background()
+        s.line.color.rgb = RGBColor.from_string(rgb)
+        return s
+    s.fill.solid()
+    if scheme:
+        s.fill.fore_color.theme_color = MSO_THEME_COLOR.ACCENT_1
+    else:
+        s.fill.fore_color.rgb = RGBColor.from_string(rgb)
+    if text:
+        s.text_frame.text = text
+    return s
+
+
+@pytest.mark.parametrize(
+    "kw",
+    [
+        {"width": 9},
+        {"height": 0.3},
+        {"rgb": "888888"},
+        {"text": "Note"},
+        {"scheme": True},
+        {"outline": True},
+        {"line": True},
+    ],
+    ids=["wide", "thick", "grey", "with-text", "theme-colour", "outline-only", "connector"],
+)
+def test_take_slot_keeps_a_look_alike_of_the_rule_on_a_past_build(build, kw):
+    prs = rebuilt(build, cohort(build.NAME))
+    bar(prs.slides[0], **kw)
+    again = rebuilt(build, prs)
+    assert len(list(again.slides[0].shapes)) == 4  # title, rule, presenter box, the look-alike
+
+
+def test_take_slot_keeps_a_rule_like_bar_on_an_untouched_cohort_slot(build):
+    prs = cohort(build.NAME)
+    bar(prs.slides[1])
+    slot = build.take_slot(prs, "template")
+    assert len(list(slot.shapes)) == 2  # title placeholder and the organizers' bar
+
+
+def test_take_slot_finds_the_rule_by_name_whatever_it_looks_like(build):
+    prs = rebuilt(build, cohort(build.NAME))
+    rule = next(s for s in prs.slides[0].shapes if s.name == build.RULE)
+    rule.width = rule.width * 2
+    assert len(list(rebuilt(build, prs).slides[0].shapes)) == 3
+
+
+def test_take_slot_needs_name_and_advisor_in_one_box(build):
+    from pptx.util import Inches
+
+    prs = cohort("Another trainee's talk")
+    slide = prs.slides[1]
+    slide.shapes.add_textbox(Inches(1), Inches(4), Inches(3), Inches(0.5)).text_frame.text = build.NAME
+    slide.shapes.add_textbox(Inches(1), Inches(5), Inches(3), Inches(0.5)).text_frame.text = build.ADVISOR
+    with pytest.raises(SystemExit, match="found 0"):
+        build.take_slot(prs, "template")
+
+
+def test_take_slot_keeps_a_placeholder_that_holds_the_advisor_line(build):
+    from pptx import Presentation
+
+    prs = Presentation()
+    slot = prs.slides.add_slide(prs.slide_layouts[1])  # title and body placeholders
+    slot.shapes.title.text_frame.text = build.NAME
+    slot.placeholders[1].text_frame.text = build.ADVISOR
+    assert len(list(build.take_slot(prs, "template").shapes)) == 2

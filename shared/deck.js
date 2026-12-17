@@ -830,6 +830,34 @@
       document.querySelector(".reveal-viewport")?.setAttribute("tabindex", "0");
     }
     if (!phone && !sideways && !receiver) buildRail(chs);
+    // Home is fixed to the viewport while slides scale: --home-clear clears it across every
+    // phone and landscape layout, and --clear-fit scales dense flow content when extra top
+    // padding would otherwise push past the slide frame.
+    const clearHome = () => {
+      const home = document.querySelector(".deck-home");
+      const reveal = document.querySelector(".reveal");
+      const slides = document.querySelector(".reveal .slides");
+      const first = Reveal.getSlides()[0];
+      const page = first?.closest?.(".scroll-page");
+      const frame = page ? first.getBoundingClientRect() : slides.getBoundingClientRect();
+      const top = page ? frame.top - page.getBoundingClientRect().top : frame.top;
+      const hb = home?.getBoundingClientRect();
+      // A wide, short window letterboxes the slides beside Home: nothing to clear there.
+      const bottom = hb && hb.right + 8 > frame.left ? hb.bottom : 0;
+      const scale = Reveal.getScale() || 1;
+      const need = bottom ? Math.max(0, Math.ceil((bottom + 8 - top) / scale)) : 0;
+      reveal.style.setProperty("--home-clear", `${need}px`);
+      const railNeed = parseFloat(reveal.style.getPropertyValue?.("--rail-clear")) || 0;
+      const topNeed = Math.max(need, railNeed);
+      const slideH = phone ? 1120 : 720;
+      const fit = topNeed > 60 ? Math.min(1, (slideH - topNeed - 34) / (slideH - 60)) : 1;
+      reveal.style.setProperty("--clear-fit", fit.toFixed(3));
+    };
+    if (!receiver && !print) {
+      Reveal.on("resize", clearHome);
+      (document.fonts?.ready ?? Promise.resolve()).then(clearHome);
+      clearHome();
+    }
     if (!print && !phone && !sideways) (document.fonts?.ready ?? Promise.resolve()).then(() => fitBodies(false));
     if (!receiver) wireGrid();
     // Scroll view leaves the hash alone, so a rotation's reload would reopen the feed at slide 1.

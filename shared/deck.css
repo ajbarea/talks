@@ -90,9 +90,13 @@ body,
 }
 
 .reveal .slides section {
-  padding: max(56px, var(--rail-clear, 0px)) 8px 0;
+  padding: max(56px, var(--rail-clear, 0px), var(--home-clear, 0px)) 8px 0;
   box-sizing: border-box;
   height: 100%;
+}
+
+.reveal .slides section > :is(.kicker, h1, h2, .slide-body, .footnote, .back) {
+  zoom: var(--clear-fit, 1);
 }
 
 /* Claim titles: bold, in the text face. */
@@ -200,6 +204,10 @@ html:not(.phone):not(.sideways) .slide-body > :first-child {
   left: 8px;
   top: 96px;
   width: 640px;
+}
+
+html:not(.phone) .title-slide .title-text {
+  padding-top: max(0px, calc(max(var(--rail-clear, 0px), var(--home-clear, 0px)) - 72px));
 }
 
 .title-slide h1 {
@@ -634,7 +642,7 @@ html:not(.phone):not(.sideways) .reveal .slides section.closing:not(:has(.mark-f
 
 /* ---------------------------------------------------------------- way-back -- */
 
-.deck-home {
+.reveal a.deck-home {
   position: fixed;
   top: 8px;
   left: 8px;
@@ -650,7 +658,7 @@ html:not(.phone):not(.sideways) .reveal .slides section.closing:not(:has(.mark-f
   text-decoration: none;
 }
 
-.deck-home:hover { background: var(--band); }
+.reveal a.deck-home:hover { background: var(--band); }
 
 .deck-fullscreen {
   position: fixed;
@@ -880,7 +888,7 @@ html.sideways .deck-fullscreen { display: none; }
 }
 
 @media print {
-  .deck-home,
+  .reveal a.deck-home,
   .deck-fullscreen,
   .rail { display: none; }
 }

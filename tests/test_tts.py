@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import importlib.util
+import re
 import shutil
 import subprocess
+import sys
+import types
 from pathlib import Path
 
 import pytest
@@ -118,3 +121,176 @@ def test_an_mp3_clip_and_the_wav_chime_join_without_losing_either(tmp_path):
         capture_output=True,
     )
     assert abs(tts.get_duration(out) - 2.5) < 0.15
+
+
+def _make_tone(path: Path, seconds: float, *, rate: int = 44100, channels: int = 2) -> None:
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-f",
+            "lavfi",
+            "-i",
+            f"sine=f=440:d={seconds}",
+            "-ar",
+            str(rate),
+            "-ac",
+            str(channels),
+            str(path),
+        ],
+        check=True,
+        capture_output=True,
+    )
+
+
+def _write_keryx_stub(stub_path: Path, template_wav: Path) -> None:
+    stub_path.write_text(
+        f"""#!{sys.executable}
+import shutil
+import sys
+
+out = sys.argv[sys.argv.index("--out") + 1]
+shutil.copyfile({str(template_wav)!r}, out)
+""",
+        encoding="utf-8",
+    )
+    stub_path.chmod(0o755)
+
+
+def _count_silences(audio_path: Path) -> int:
+    res = subprocess.run(
+        ["ffmpeg", "-i", str(audio_path), "-af", "silencedetect=noise=-35dB:d=0.2", "-f", "null", "-"],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    return len(re.findall(r"silence_end:", res.stderr))
+
+
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="needs ffmpeg")
+@pytest.mark.parametrize("engine", ["keryx", "edge-tts"])
+def test_main_wiring_keeps_chimes_and_silences(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, engine: str) -> None:
+    talk_dir = tmp_path / "mini-talk"
+    talk_dir.mkdir()
+    (talk_dir / "script.md").write_text(
+        "# Mini\n\n## 1. One\nFirst slide.\n\n## 2. Two\nSecond slide.\n\n## 3. Three\nThird slide.\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(tts, "ROOT", tmp_path)
+
+    if engine == "keryx":
+        sample = tmp_path / "sample.wav"
+        _make_tone(sample, 1.0, rate=44100, channels=2)
+        stub = tmp_path / "keryx-stub"
+        _write_keryx_stub(stub, sample)
+        monkeypatch.setenv("KERYX_BIN", str(stub))
+    else:
+        sample = tmp_path / "sample.mp3"
+        _make_tone(sample, 1.0, rate=24000, channels=1)
+        fake_edge = types.ModuleType("edge_tts")
+
+        class _Communicate:
+            def __init__(self, text: str, voice: str, rate: str = "+0%") -> None:
+                pass
+
+            async def save(self, out_path: str) -> None:
+                shutil.copyfile(sample, out_path)
+
+        fake_edge.Communicate = _Communicate  # type: ignore[attr-defined]
+        monkeypatch.setitem(sys.modules, "edge_tts", fake_edge)
+
+    assert tts.main(["mini-talk", "--engine", engine]) == 0
+
+    out_mp3 = talk_dir / "talk.mp3"
+    out_vtt = talk_dir / "talk.vtt"
+    chime_wav = talk_dir / "slide_chime.wav"
+    assert out_mp3.is_file()
+    assert out_vtt.is_file()
+    assert chime_wav.is_file()
+
+    # 3 slides -> 2 transitions, each with 0.3s lead silence + chime + 0.4s trail silence (4 gaps total)
+    chime_dur = tts.get_duration(chime_wav)
+    expected_dur = 3 * 1.0 + 2 * (0.3 + chime_dur + 0.4)
+    assert abs(tts.get_duration(out_mp3) - expected_dur) < 0.25
+    assert _count_silences(out_mp3) == 4
+    vtt = out_vtt.read_text(encoding="utf-8")
+    assert vtt.count("[Slide change chime]") == 2
+
+
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="needs ffmpeg")
+def test_main_handles_100_plus_slides_without_name_clash(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    n_slides = 102
+    talk_dir = tmp_path / "long-talk"
+    talk_dir.mkdir()
+    script = "# Long\n\n" + "\n\n".join(f"## {i}. Slide {i}\nLine {i}." for i in range(1, n_slides + 1)) + "\n"
+    (talk_dir / "script.md").write_text(script, encoding="utf-8")
+
+    sample = tmp_path / "short.wav"
+    _make_tone(sample, 0.1, rate=44100, channels=2)
+    stub = tmp_path / "keryx-stub"
+    _write_keryx_stub(stub, sample)
+    monkeypatch.setenv("KERYX_BIN", str(stub))
+    monkeypatch.setattr(tts, "ROOT", tmp_path)
+
+    assert tts.main(["long-talk", "--engine", "keryx", "--no-chime"]) == 0
+
+    out_mp3 = talk_dir / "talk.mp3"
+    assert out_mp3.is_file()
+    # 102 * 0.1s + 101 * 0.3s = 40.5s (MP3 padding adds ~0.06s); a dropped or duplicated
+    # slide moves it by 0.4s (the clip plus its silence)
+    assert abs(tts.get_duration(out_mp3) - 40.5) < 0.2
+    vtt = (talk_dir / "talk.vtt").read_text(encoding="utf-8")
+    assert f"\n{n_slides}\n" in vtt
+
+
+def test_to_wav_rejects_same_source_and_destination(tmp_path: Path) -> None:
+    p = tmp_path / "slide_100.wav"
+    p.write_bytes(b"")
+    with pytest.raises(ValueError, match="must differ"):
+        tts.to_wav(p, p)
+
+
+@pytest.mark.skipif(shutil.which("git") is None or shutil.which("uv") is None, reason="needs git and uv")
+def test_find_keryx_command_resolves_sibling_from_worktree(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("KERYX_BIN", raising=False)
+    # Run from a git hook, these would point the setup's git calls at the real talks repo.
+    for var in ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_INDEX_FILE"):
+        monkeypatch.delenv(var, raising=False)
+
+    workspace = tmp_path / "ws"
+    main_talks = workspace / "talks"
+    keryx_dir = workspace / "keryx"
+    main_talks.mkdir(parents=True)
+    keryx_dir.mkdir(parents=True)
+    (keryx_dir / "pyproject.toml").write_text("[project]\nname = 'keryx'\nversion = '0'\n", encoding="utf-8")
+
+    (main_talks / "README.md").write_text("talks\n", encoding="utf-8")
+    git_cfg = ["-c", "user.name=Test", "-c", "user.email=test@example.com"]
+    subprocess.run(["git", "-C", str(main_talks), "init"], check=True, capture_output=True)
+    subprocess.run(["git", "-C", str(main_talks), "add", "README.md"], check=True, capture_output=True)
+    subprocess.run(["git", "-C", str(main_talks), *git_cfg, "commit", "-m", "init"], check=True, capture_output=True)
+
+    worktree = main_talks / ".claude" / "worktrees" / "wt-152"
+    subprocess.run(
+        ["git", "-C", str(main_talks), "worktree", "add", "-b", "wt-branch", str(worktree)],
+        check=True,
+        capture_output=True,
+    )
+
+    monkeypatch.setattr(tts, "ROOT", worktree)
+    cmd = tts.find_keryx_command()
+    assert cmd == ["uv", "run", "--project", str(keryx_dir.resolve()), "keryx"]
+
+    # A talks worktree named keryx sits beside the worktree and has a pyproject.toml;
+    # the main checkout's sibling must still win.
+    decoy = main_talks / ".claude" / "worktrees" / "keryx"
+    decoy.mkdir()
+    (decoy / "pyproject.toml").write_text("[project]\nname = 'talks'\nversion = '0'\n", encoding="utf-8")
+    assert tts.find_keryx_command() == ["uv", "run", "--project", str(keryx_dir.resolve()), "keryx"]
+
+    # Non-git directory without a sibling checkout or PATH binary returns None
+    isolated = tmp_path / "isolated"
+    isolated.mkdir()
+    real_which = shutil.which
+    monkeypatch.setattr(tts.shutil, "which", lambda name: None if name == "keryx" else real_which(name))
+    assert tts.find_keryx_command(isolated) is None

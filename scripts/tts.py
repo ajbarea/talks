@@ -114,15 +114,41 @@ def extract_slides(talk_name: str, root: pathlib.Path = ROOT) -> list[tuple[str,
     return parse_script_text(script_path.read_text(encoding="utf-8"))
 
 
-def find_keryx_command() -> list[str] | None:
-    """Find a runnable keryx command capable of --out file synthesis."""
-    if "KERYX_BIN" in os.environ:
-        return [os.environ["KERYX_BIN"]]
+def _keryx_checkout_dirs(root: pathlib.Path) -> list[pathlib.Path]:
+    """Return candidate sibling keryx directories: the main git checkout's sibling, then root's.
 
-    # Check sibling checkout
-    sibling_keryx = ROOT.parent / "keryx"
-    if sibling_keryx.is_dir() and (sibling_keryx / "pyproject.toml").is_file() and shutil.which("uv"):
-        return ["uv", "run", "--project", str(sibling_keryx), "keryx"]
+    The main checkout's sibling comes first because, in a worktree, root.parent is the
+    worktrees folder, where a talks worktree named keryx would pass the pyproject check.
+    """
+    dirs: list[pathlib.Path] = []
+    if shutil.which("git"):
+        env = {k: v for k, v in os.environ.items() if k not in {"GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"}}
+        res = subprocess.run(
+            ["git", "-C", str(root), "rev-parse", "--git-common-dir"],
+            capture_output=True,
+            text=True,
+            env=env,
+        )
+        if res.returncode == 0 and res.stdout.strip():
+            common = (root / res.stdout.strip()).resolve()
+            main_parent = common.parent.parent if common.name == ".git" else common.parent
+            dirs.append(main_parent / "keryx")
+    if (sibling := root.parent / "keryx") not in dirs:
+        dirs.append(sibling)
+    return dirs
+
+
+def find_keryx_command(root: pathlib.Path | None = None) -> list[str] | None:
+    """Find a runnable keryx command capable of --out file synthesis."""
+    if keryx_bin := os.environ.get("KERYX_BIN"):
+        return [keryx_bin]
+
+    # Check sibling checkout (and main checkout's sibling when running from a git worktree)
+    base = (ROOT if root is None else root).resolve()
+    if shutil.which("uv"):
+        for sibling_keryx in _keryx_checkout_dirs(base):
+            if sibling_keryx.is_dir() and (sibling_keryx / "pyproject.toml").is_file():
+                return ["uv", "run", "--project", str(sibling_keryx), "keryx"]
 
     # Check PATH binary
     which_keryx = shutil.which("keryx")
@@ -153,6 +179,8 @@ def detect_engine(
 
 def to_wav(src: pathlib.Path, dst: pathlib.Path) -> pathlib.Path:
     """Re-encode SRC as 24 kHz mono 16-bit WAV at DST, the one format the join takes."""
+    if src.resolve() == dst.resolve():
+        raise ValueError(f"to_wav destination must differ from source: {dst}")
     subprocess.run(
         ["ffmpeg", "-y", "-i", str(src), "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", str(dst)],
         check=True,
@@ -329,7 +357,7 @@ def main(argv: list[str] | None = None) -> int:
 
         # The concat demuxer copies streams, so every piece must share one format:
         # edge-tts writes MP3 and the chime and silences are WAV.
-        slide_files = [to_wav(f, tmp_dir / f"slide_{i:03d}.wav") for i, f in enumerate(slide_files, 1)]
+        slide_files = [to_wav(f, tmp_dir / f"slide_{i:03d}_24k.wav") for i, f in enumerate(slide_files, 1)]
         slide_durations = [get_duration(f) for f in slide_files]
 
         # Prepare silence assets

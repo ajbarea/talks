@@ -53,6 +53,8 @@ function load(search, { narrowMatches = false, shortMatches = false, preloadNote
   const context = {
     window: { DECK_DATA: {} },
     location: { search, hash: "" },
+    innerWidth: shortMatches ? 844 : 1280,
+    innerHeight: shortMatches ? 390 : 720,
     console,
     Reveal: reveal,
     ...(preloadNotes ? { RevealNotes: { id: "notes" } } : {}),

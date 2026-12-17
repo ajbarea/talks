@@ -45,15 +45,19 @@ def test_dev_verdicts_pass_when_the_artifacts_read_as_the_slide_says(build, tmp_
 
 
 def test_dev_verdicts_fail_when_an_organization_reads_otherwise(build, tmp_path):
-    # Only the primary (first) level counts: Wikimedia's second level reads "supported" here.
     changed = build.DEV_CLAIM | {"qt": "inconclusive"}
     write_pilots(tmp_path / "sphragis" / "datasets" / "results", changed)
     with pytest.raises(SystemExit, match="reword slide 4"):
         build.dev_verdicts()
 
 
-def test_dev_verdicts_refuse_a_pilot_that_is_not_the_registered_development_reading(build, tmp_path):
-    write_pilots(tmp_path / "sphragis" / "datasets" / "results", build.DEV_CLAIM, exploratory=True)
+@pytest.mark.parametrize(
+    "field",
+    [{"hypothesis": "H2"}, {"window": "test"}, {"exploratory": True}, {"metric": "exact_match"}],
+    ids=lambda f: next(iter(f)),
+)
+def test_dev_verdicts_refuse_a_pilot_that_is_not_the_registered_development_reading(build, tmp_path, field):
+    write_pilots(tmp_path / "sphragis" / "datasets" / "results", build.DEV_CLAIM, **field)
     with pytest.raises(SystemExit, match="not H1's registered development reading"):
         build.dev_verdicts()
 
@@ -61,3 +65,16 @@ def test_dev_verdicts_refuse_a_pilot_that_is_not_the_registered_development_read
 def test_every_claimed_verdict_has_slide_text(build):
     assert set(build.DEV_CLAIM.values()) <= set(build.VERDICT_TEXT)
     assert set(build.DEV_CLAIM) == set(build.DEV_NAMES)
+
+
+def test_slide_4_words_name_exactly_the_organizations_the_claim_marks_supported(build):
+    # The dots come from DEV_CLAIM; the title, notes and script are typed, so they must follow it.
+    won = [build.DEV_NAMES[org] for org, verdict in build.DEV_CLAIM.items() if verdict == "supported"]
+    lost = [build.DEV_NAMES[org] for org, verdict in build.DEV_CLAIM.items() if verdict != "supported"]
+    heading, _, notes = build.SLIDES[3]
+    script = dict(build.script_sections(build.SCRIPT.read_text()))[heading]
+    phrase = " and ".join(won)
+    assert heading.endswith(f"at {phrase}")
+    assert all(name not in heading for name in lost)
+    assert any(f"wins at {phrase}" in note for note in notes)
+    assert f"wins at {phrase}" in script

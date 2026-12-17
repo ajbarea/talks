@@ -19,6 +19,7 @@ artifacts no longer read the way slide 4 says.
 
 from __future__ import annotations
 
+import datetime as dt
 import importlib.util
 import json
 import pathlib
@@ -41,6 +42,7 @@ SCRIPT = HERE / "script.md"
 NAME = "AJ Barea"
 WPM = 140  # a presenter's pace, words a minute
 BUDGET_MIN = 4.5  # the organizers cut at 5:00; this leaves headroom
+TALK_DAY = dt.date(2027, 1, 12)  # the "Today" mark on slide 6
 
 # Type sizes in points on the 10 in wide canvas (24 pt here is 32 pt on a 13.33 in slide). Body text
 # stays at 18 pt or more for a projector and a Zoom window; only the footnotes drop to 16.
@@ -63,7 +65,7 @@ CODE_FONT = "Courier New"
 #: smallest effect that matters). The build fails when the artifacts read otherwise.
 DEV_CLAIM = {"openstack": "supported", "qt": "supported", "wikimedia": "bounded"}
 DEV_NAMES = {"openstack": "OpenStack", "qt": "Qt", "wikimedia": "Wikimedia"}
-VERDICT_TEXT = {"supported": "Yes", "bounded": "Lead too small to matter"}
+VERDICT_TEXT = {"supported": "Yes; how much is still open", "bounded": "Any lead is negligible"}
 
 
 def figures_module():
@@ -243,15 +245,16 @@ def idea(slide):
         shared = tag == "Shared"
         row = shape(slide, MSO_SHAPE.RECTANGLE, 0.55, y, 3.0, 0.55, fill=TINT if shared else WHITE, line=ACCENT)
         label(row, [[(f"{tag}: ", True, ACCENT), (what, False, INK)]], LABEL_PT, align=PP_ALIGN.LEFT)
+    model = shape(slide, MSO_SHAPE.RECTANGLE, 3.95, 1.75, 2.55, 2.32, fill=TINT)
+    model.text_frame.text = ""
     shared_box = shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, 4.05, 1.9, 2.35, 0.62, fill=ACCENT)
     label(shared_box, [[("Shared add-on", True, WHITE)]], BODY_PT)
     private_box = shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, 4.05, 2.95, 2.35, 0.62, fill=WHITE, line=ACCENT, weight=2)
     label(private_box, [[("Private add-on", True, ACCENT)]], BODY_PT)
-    base = shape(slide, MSO_SHAPE.RECTANGLE, 4.05, 3.65, 2.35, 0.42, fill=TINT)
-    label(base, "Open model, frozen", LABEL_PT)
-    arrow(slide, 3.57, 2.22, 4.02, 2.16)
-    arrow(slide, 3.57, 2.9, 4.02, 2.3)
-    arrow(slide, 3.57, 3.58, 4.02, 3.3)
+    text_box(slide, 3.95, 3.62, 2.55, 0.42, "One open model, frozen", FOOT_PT, align=PP_ALIGN.CENTER)
+    arrow(slide, 3.57, 2.22, 4.03, 2.16)
+    arrow(slide, 3.57, 2.9, 4.03, 2.3)
+    arrow(slide, 3.57, 3.58, 4.03, 3.3)
     server = shape(slide, MSO_SHAPE.RECTANGLE, 7.0, 1.6, 2.6, 1.0, fill=WHITE, line=MUTED, weight=1.5)
     label(server, "Server combines shared updates from every organization", LABEL_PT)
     arrow(slide, 6.43, 2.1, 6.97, 2.1)
@@ -316,7 +319,7 @@ def evidence(slide, r):
         5.0,
         9.2,
         0.45,
-        f"Development months only ({r['window_dev']}). Sealed months give the verdict.",
+        f"Development months only ({r['window_dev']}). The sealed test months decide.",
         FOOT_PT,
         MUTED,
     )
@@ -339,14 +342,14 @@ def beyond(slide):
             (
                 "IAAI-27: makesense accepted as an oral (Montréal, Feb 2027)",
                 "SCADS 2026 Technical Report: two chapters",
-                "Co-author: IEEE Intelligent Systems journal; IJCNN 2026",
+                "Co-author: IEEE Intelligent Systems; IJCNN 2026",
                 "Talks: Rochester Security Summit, LDQIS lab, CISC-810",
             ),
         ),
     )
     top, bottom = 1.95, 5.35
-    pitch = (bottom - top) / max(len(items) for *_, items in columns)  # rows line up across the columns
     for x, head, items in columns:
+        pitch = (bottom - top) / len(items)
         text_box(slide, x, 1.35, 4.4, 0.5, [[(head, True, ACCENT)]], 22)
         shape(slide, MSO_SHAPE.RECTANGLE, x + 0.06, 1.85, 4.3, 0.03, fill=ACCENT)
         for i, item in enumerate(items):
@@ -357,11 +360,15 @@ def beyond(slide):
 
 def timeline(slide):
     # A filled dot is a date that has passed by the talk (Jan 12); a hollow one is still ahead.
+    # Dated marks sit on one scale (Dec 3 at x = 1.0, Feb 1 at x = 4.25), so the gaps read true.
+    def at(day: dt.date) -> float:
+        return 1.0 + (day - dt.date(2026, 12, 3)).days / 60 * 3.25
+
     events = (
-        (1.0, "Dec 3", "Test registered on OSF", True),
-        (4.25, "Feb 1", "Sealed test months open", False),
-        (6.3, "Mar 10", "Question 1 paper to ASE 2027", False),
-        (8.55, "Then", "Questions 2 and 3", False),
+        (at(dt.date(2026, 12, 3)), "Dec 3", ["Test registered", "on OSF"], True),
+        (at(dt.date(2027, 2, 1)), "Feb 1", ["Sealed test", "months open"], False),
+        (at(dt.date(2027, 3, 10)), "Mar 10", ["Question 1 paper", "to ASE 2027"], False),
+        (8.55, "Then", ["Questions 2", "and 3"], False),
     )
     line_y = 2.25
     c = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(0.45), Inches(line_y), Inches(9.55), Inches(line_y))
@@ -380,20 +387,22 @@ def timeline(slide):
             line=ACCENT,
             weight=2.25,
         )
-        text_box(slide, x - 0.95, 2.5, 1.9, 0.95, what, LABEL_PT, align=PP_ALIGN.CENTER)
-    today = 2.6
+        text_box(
+            slide, x - 1.05, 2.5, 2.1, 0.95, [[(line, False, INK)] for line in what], LABEL_PT, align=PP_ALIGN.CENTER
+        )
+    today = at(TALK_DAY)
     t = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Inches(today), Inches(2.05), Inches(today), Inches(2.85))
     t.line.color.rgb = INK
     t.line.width = Pt(1.5)
     t.line.dash_style = MSO_LINE.DASH
-    text_box(slide, today - 0.75, 1.6, 1.5, 0.45, [[("Today", True, INK)]], LABEL_PT, align=PP_ALIGN.CENTER)
+    text_box(slide, today - 0.5, 1.6, 1.0, 0.48, [[("Today", True, INK)]], BODY_PT, align=PP_ALIGN.CENTER)
     cards = (
         (
             0.4,
             TINT,
             None,
             "Pre-registered: ",
-            "the pass rule was fixed before the test data exist, so the answer counts either way.",
+            "the pass rule was fixed before anyone saw the test data, so the answer counts either way.",
         ),
         (
             5.1,
@@ -441,7 +450,7 @@ SLIDES = (
         evidence,
         [
             "Corpus: OpenStack, Wikimedia, Qt; pass rule registered on OSF in December",
-            "Own vs sibling add-on on unseen reviews: own wins at OpenStack and Qt; Wikimedia below the bar",
+            "Own vs sibling add-on on unseen reviews: own wins at OpenStack and Qt; any Wikimedia lead is negligible",
             "Planted fake rule found in every split; convention vs vocabulary still open",
         ],
     ),
@@ -458,7 +467,7 @@ SLIDES = (
         "Next, sealed test months answer question 1, then I test sharing and the boundary",
         timeline,
         [
-            "Registered Dec 3: pass rule fixed before the test data exist",
+            "Registered Dec 3: pass rule fixed before anyone saw the test data",
             "Sealed months open Feb 1; question 1 paper to ASE 2027, due Mar 10",
             "Then questions 2 and 3; question 3 is responsible data release",
         ],

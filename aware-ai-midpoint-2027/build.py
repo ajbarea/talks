@@ -238,9 +238,9 @@ def problem(slide):
 def idea(slide):
     org = shape(slide, MSO_SHAPE.RECTANGLE, 0.4, 1.4, 3.3, 2.65, line=ACCENT, weight=1.25)
     org.text_frame.text = ""
-    text_box(slide, 0.45, 1.43, 3.2, 0.42, [[("One organization", True, INK)]], LABEL_PT)
-    examples = (("Shared", "a bug fix"), ("Shared", "a typo fix"), ("Private", "team_db() rule"))
-    for i, (tag, what) in enumerate(examples):
+    text_box(slide, 0.45, 1.43, 3.2, 0.42, [[("One organization's repos", True, INK)]], LABEL_PT)
+    repos = (("Shared", "the docs repo"), ("Shared", "a client library"), ("Private", "billing service"))
+    for i, (tag, what) in enumerate(repos):
         y = 1.95 + i * 0.68
         shared = tag == "Shared"
         row = shape(slide, MSO_SHAPE.RECTANGLE, 0.55, y, 3.0, 0.55, fill=TINT if shared else WHITE, line=ACCENT)
@@ -446,11 +446,11 @@ SLIDES = (
         ],
     ),
     (
-        "Each organization labels which examples train a shared add-on and which stay private",
+        "Each organization labels which repositories train a shared add-on and which stay private",
         idea,
         [
             "Two small add-ons on one frozen open model: shared (federated learning) and private",
-            "The organization's per-example label decides which add-on learns it: an auditable line",
+            "Each example is labelled by its repository, as the organization declares: an auditable line",
             "Three questions: where style lives (this year), does sharing pay, does the boundary hold",
         ],
     ),

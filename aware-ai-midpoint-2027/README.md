@@ -28,7 +28,7 @@ Touch no other slide: the title slide, the other trainees' slots and the theme b
 
 The slides follow the research plan as it stood on December 16, 2026 (the RPA one-pager: papers PR #174, `rpa/one-pager.md`). Before the talk:
 
-- Slide 6: move the "Today" marker if the talk date moves, and fill a timeline dot once its date has passed.
+- Slide 6: if the talk date moves, change `TALK_DAY` in `build.py`; the "Today" marker and the filled dots follow.
 - Slide 1: if a final title is chosen, put it in `name_slide`.
 - Slide 5: add anything new from December and January, and its line in the script.
 

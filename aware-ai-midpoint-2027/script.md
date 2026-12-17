@@ -12,9 +12,9 @@ Hi, I'm AJ Barea, a first-year PhD student in Computing and Information Sciences
 
 Here's the problem. Say an AI assistant opens a database connection directly. This team's reviewers send it back: please use our helper. That's house style: naming rules, internal tools, what reviewers reject. Most of it is never written down, and none of it is in public training data. Organizations could pool what they have in common and all gain, but pooled training can reveal each one's private practice. If you put an assistant on your team, you want it to follow your rules without handing them to everyone else.
 
-## 3. Each organization labels which examples train a shared add-on and which stay private
+## 3. Each organization labels which repositories train a shared add-on and which stay private
 
-Here's my idea. Each organization's agent adds two small trained add-ons to one shared open model, which stays frozen. One is trained across organizations by federated learning: each trains on its own machines, and a server combines only their updates. The other stays private. The organization labels each example when it is collected, and that label decides which add-on learns it, so anyone can audit where the line is. That gives three questions: where house style lives, whether sharing pays, and whether the boundary holds. This year is about the first.
+Here's my idea. Each organization's agent adds two small trained add-ons to one shared open model, which stays frozen. One is trained across organizations by federated learning: each trains on its own machines, and a server combines only their updates. The other stays private. The organization declares which of its repositories are shareable, and each example takes its label from the repository it came from, so anyone can audit which add-on learns what. That gives three questions: where house style lives, whether sharing pays, and whether the boundary holds. This year is about the first.
 
 ## 4. So far, on development data, add-ons learn something project-specific at OpenStack and Qt
 

@@ -539,7 +539,7 @@ def _is_rule(shape) -> bool:
         return True
     try:
         kind = shape.shape_type
-    except NotImplementedError:  # a shape python-pptx cannot type, such as ink
+    except NotImplementedError:  # a shape python-pptx cannot type, such as one with no geometry
         return False
     if kind != MSO_SHAPE_TYPE.AUTO_SHAPE or _text(shape).strip():
         return False

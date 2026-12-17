@@ -839,10 +839,11 @@
       const slides = document.querySelector(".reveal .slides");
       const first = Reveal.getSlides()[0];
       const page = first?.closest?.(".scroll-page");
-      const top = page
-        ? first.getBoundingClientRect().top - page.getBoundingClientRect().top
-        : slides.getBoundingClientRect().top;
-      const bottom = home ? home.getBoundingClientRect().bottom : 0;
+      const frame = page ? first.getBoundingClientRect() : slides.getBoundingClientRect();
+      const top = page ? frame.top - page.getBoundingClientRect().top : frame.top;
+      const hb = home?.getBoundingClientRect();
+      // A wide, short window letterboxes the slides beside Home: nothing to clear there.
+      const bottom = hb && hb.right + 8 > frame.left ? hb.bottom : 0;
       const scale = Reveal.getScale() || 1;
       const need = bottom ? Math.max(0, Math.ceil((bottom + 8 - top) / scale)) : 0;
       reveal.style.setProperty("--home-clear", `${need}px`);

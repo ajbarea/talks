@@ -591,6 +591,33 @@ def deck_checks(browser, base: str, report: Report) -> None:
             bool(names) and agenda_measured > 0 and not home_issues,
             {"agenda_measured": agenda_measured, "issues": home_issues},
         )
+    # A wide, short desktop window letterboxes the slides beside Home: no extra padding or shrink.
+    beside: dict[str, dict] = {}
+    for name in names:
+        p = browser.new_page(viewport={"width": 1280, "height": 600})
+        p.on("pageerror", lambda e, talk=name: errors.append(f"{talk}: {e}"))
+        p.goto(f"{base}{name}/")
+        p.wait_for_function("() => window.Reveal && Reveal.isReady()")
+        p.wait_for_timeout(300)
+        res = p.evaluate(
+            """() => {
+              const r = document.querySelector('.reveal');
+              return {
+                left: document.querySelector('.reveal .slides').getBoundingClientRect().left,
+                right: document.querySelector('a.deck-home').getBoundingClientRect().right,
+                clear: r.style.getPropertyValue('--home-clear'),
+                fit: r.style.getPropertyValue('--clear-fit'),
+              };
+            }"""
+        )
+        p.close()
+        if res["left"] <= res["right"] + 8 or res["clear"] != "0px" or res["fit"] != "1.000":
+            beside[name] = res
+    report.check(
+        "deck: Home beside letterboxed slides at 1280x600 adds no top padding or shrink",
+        bool(names) and not beside,
+        beside,
+    )
     report.check("deck: no page errors", not errors, errors)
 
 

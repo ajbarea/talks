@@ -90,3 +90,28 @@ def test_slide_4_words_call_a_bounded_lead_negligible(build):
         bounded = verdict == "bounded"
         assert any(f"any {name} lead is negligible" in note for note in notes) == bounded
         assert (f"at {name}, any lead is smaller than the smallest effect that matters" in script) == bounded
+
+
+def sizes(shape) -> list[float]:
+    return [r.font.size.pt for p in shape.text_frame.paragraphs for r in p.runs if r.font.size]
+
+
+def test_title_slide_sets_the_talk_title_in_its_title_placeholder_larger_than_any_other_text(build):
+    from pptx import Presentation
+
+    slide = Presentation().slides.add_slide(Presentation().slide_layouts[0])
+    build.name_slide(slide)
+    heading = slide.shapes.title
+    assert " ".join(heading.text_frame.text.split()) == " ".join(build.TALK)
+    others = [pt for s in slide.shapes if s.has_text_frame and s.shape_id != heading.shape_id for pt in sizes(s)]
+    assert others and max(sizes(heading)) > max(others)
+
+
+def test_problem_slide_carries_no_caption_line(build):
+    from pptx import Presentation
+
+    prs = Presentation()
+    slide = prs.slides.add_slide(prs.slide_layouts[5])
+    build.problem(slide)
+    texts = [s.text_frame.text for s in slide.shapes if s.has_text_frame and s.text_frame.text.strip()]
+    assert not [t for t in texts if "illustrative" in t.lower()]

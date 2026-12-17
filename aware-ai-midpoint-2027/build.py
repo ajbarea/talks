@@ -39,7 +39,12 @@ HERE = pathlib.Path(__file__).resolve().parent
 FIGURES = HERE.parent / "federated-agents" / "figures.py"
 READINGS = HERE.parent / "federated-agents" / "data" / "readings.js"
 SCRIPT = HERE / "script.md"
-NAME = "AJ Barea"
+NAME = "AJ Barea"  # the title of AJ's slot in the cohort template
+TALK = (  # title, subtitle
+    "Learning an Organization's House Style Without Giving It Away",
+    "Federated Coding Agents with Declared Boundaries",
+)
+TALK_TITLE = ": ".join(TALK)
 WPM = 140  # a presenter's pace, words a minute
 BUDGET_MIN = 4.5  # the organizers cut at 5:00; this leaves headroom
 TALK_DAY = dt.date(2027, 1, 12)  # the "Today" mark on slide 6
@@ -50,6 +55,9 @@ TITLE_PT = 28
 BODY_PT = 20
 LABEL_PT = 18
 FOOT_PT = 16
+# The title slide: the talk's title is the largest text on it, the presenter's lines step down beneath.
+COVER_PT = (40, 26)  # title, subtitle
+PRESENTER_PT = 22
 
 # Colours. The deck's own text is black Arial on white; the one accent is the Federated Agents deck's
 # label navy (federated-agents/deck.css --label), so the slides read as the same research.
@@ -187,22 +195,33 @@ def notes(slide, bullets):
 
 
 def name_slide(slide):
+    """The talk's title in the slide's title placeholder, largest, over a rule and the presenter's lines.
+
+    The ink spans about 1.25 to 4.5 in of the 5.625 in height, so neither band above nor below it passes a
+    quarter of the slide. The title box is bottom-anchored and tall enough for a third line, should another
+    renderer wrap the first. The title placeholder is what the outline, a screen reader and a PDF export read
+    as the slide's heading, so the talk's title goes there, not the name.
+    """
+    t = slide.shapes.title
+    t.left, t.top, t.width, t.height = Inches(0.3), Inches(0.45), Inches(9.4), Inches(2.5)
+    t.text_frame.clear()  # the slot's own text: AJ's name in the cohort deck
+    write(
+        t.text_frame,
+        [[(TALK[0], True, INK, COVER_PT[0])], [(TALK[1], False, ACCENT, COVER_PT[1])]],
+        COVER_PT[0],
+        INK,
+        PP_ALIGN.CENTER,
+        MSO_ANCHOR.BOTTOM,
+    )
+    shape(slide, MSO_SHAPE.RECTANGLE, 4.25, 3.22, 1.5, 0.05, fill=ACCENT)
     text_box(
         slide,
-        0.34,
-        3.15,
-        9.32,
-        1.9,
+        0.5,
+        3.47,
+        9.0,
+        1.3,
         [
-            [
-                (
-                    "Learning an Organization's House Style Without Giving It Away: "
-                    "Federated Coding Agents with Declared Boundaries",
-                    False,
-                    ACCENT,
-                    BODY_PT,
-                )
-            ],
+            [(NAME, True, INK, PRESENTER_PT)],
             [("PhD student, Computing and Information Sciences · AI Software track", False, MUTED)],
             [("AWARE-AI advisor: Dr. Reynold Bailey", False, MUTED)],
         ],
@@ -229,10 +248,9 @@ def problem(slide):
             "but pooled training can reveal each one's private practice.",
         ),
     )
-    for y, (plain, strong) in zip((3.3, 4.12), rows, strict=True):
+    for y, (plain, strong) in zip((3.45, 4.35), rows, strict=True):
         shape(slide, MSO_SHAPE.RECTANGLE, 0.4, y + 0.08, 0.08, 0.6, fill=ACCENT)
         text_box(slide, 0.6, y, 9.0, 0.78, [[(plain, False, INK), (strong, True, ACCENT)]], BODY_PT)
-    text_box(slide, 0.4, 5.0, 9.2, 0.4, "Illustrative example.", FOOT_PT, MUTED)
 
 
 def idea(slide):
@@ -428,7 +446,7 @@ def timeline(slide):
 
 SLIDES = (
     (
-        NAME,
+        TALK_TITLE,
         None,
         [
             "Name, PhD in Computing and Information Sciences, AI Software track, AWARE-AI advisor Dr. Reynold Bailey",
@@ -518,10 +536,12 @@ def build(template: pathlib.Path, out: pathlib.Path) -> None:
 
     prs = Presentation(str(template))
     ids = prs.slides._sldIdLst
+    # AJ's slot is titled with his name in the cohort deck, and with the talk's title in a past build.
+    slot_titles = {NAME, " ".join(TALK)}
     keep = [
         sid
         for sid, slide in zip(list(ids), prs.slides, strict=True)
-        if slide.shapes.title is not None and slide.shapes.title.text_frame.text.strip() == NAME
+        if slide.shapes.title is not None and " ".join(slide.shapes.title.text_frame.text.split()) in slot_titles
     ]
     if len(keep) != 1:
         raise SystemExit(f"expected one slide titled {NAME!r} in {template}, found {len(keep)}")
@@ -533,8 +553,12 @@ def build(template: pathlib.Path, out: pathlib.Path) -> None:
     # The kept slide keeps its old part name (slide2.xml, say); add_slide numbers new parts by count, so free it.
     prs.slides[0].part.partname = PackURI("/ppt/slides/slide1.xml")
     layout = next(lay for lay in prs.slide_layouts if lay.name == "TITLE_ONLY")
-    name, _, name_notes = SLIDES[0]
+    _, _, name_notes = SLIDES[0]
     first = prs.slides[0]
+    if " ".join(first.shapes.title.text_frame.text.split()) != NAME:
+        # A past build: drop the presenter lines and rule it added. A cohort slot keeps whatever it holds.
+        for shp in [s for s in first.shapes if not s.is_placeholder]:
+            shp._element.getparent().remove(shp._element)
     name_slide(first)
     notes(first, name_notes)
     for heading, draw, bullets in SLIDES[1:]:
@@ -543,6 +567,8 @@ def build(template: pathlib.Path, out: pathlib.Path) -> None:
         draw(slide, r) if draw is evidence else draw(slide)
         notes(slide, bullets)
 
+    prs.core_properties.title = TALK_TITLE
+    prs.core_properties.author = NAME
     out.mkdir(parents=True, exist_ok=True)
     prs.save(str(out / "aware-ai-midpoint-2027.pptx"))
     (out / "script.md").write_text(script)

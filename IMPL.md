@@ -5,7 +5,7 @@ Branch fix/aware-title-slide-212 (#212). AJ's notes: slide 1 wasted the top 40% 
 ## Done
 - ✅ Slide 1: the talk's title in the title placeholder at 40/26 pt, a rule, then name 22 pt bold and program/advisor 18 pt; rendered ink bands 22% top, 20% bottom (were 47% / 21%). Document Title property set to the talk's title.
 - ✅ Slide 2: caption removed, the two text rows moved down to balance the body (bottom band 10%).
-- ✅ `take_slot` keeps AJ's slot (titled "AJ Barea", or a past build's title slide found by the advisor line, so a retitle still matches) and removes only what a past build drew (named rule, advisor-line box); organizer shapes stay. Review round 1 (3 Should-fix) fixed; tests for hierarchy, caption, slot, each failing under a mutation.
+- ✅ `take_slot` keeps AJ's slot (titled "AJ Barea", or a past build's title slide found by the advisor line, so a retitle still matches) and removes only what a past build drew (named rule, advisor-line box); organizer shapes stay. Review rounds 1-2 fixed: rule also found by look (Google renames shapes), slot match needs name + advisor in one box, two slots refused with their numbers; every slot guard fails a test under a mutation.
 
 ## Next
 - 📋 PR, independent Opus review, merge; Desktop .pptx + BEFORE/AFTER for slides 1-2; RIT draft to Dr. Bailey re-attached.

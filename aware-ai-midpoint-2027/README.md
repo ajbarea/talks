@@ -20,7 +20,7 @@ The numbers on the slides come from `federated-agents/data/readings.js`, which t
 
 1. In the shared deck, select AJ's "Please delete this slide" placeholder.
 2. Choose File > Import slides > Upload, pick the built .pptx, and select all six slides. Leave "Keep original theme" unticked, so the slides take the deck's own theme.
-3. Delete the old "AJ Barea" slide and the placeholder. The imported title slide replaces them.
+3. Delete the old "AJ Barea" slide and the placeholder, or, on a later import, the six slides imported before. The new slides replace them.
 
 Touch no other slide: the title slide, the other trainees' slots and the theme belong to the organizers and the cohort.
 

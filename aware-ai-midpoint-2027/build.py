@@ -28,8 +28,8 @@ import sys
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
-from pptx.enum.dml import MSO_LINE
-from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
+from pptx.enum.dml import MSO_FILL, MSO_LINE
+from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE, MSO_SHAPE_TYPE
 from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
 from pptx.opc.packuri import PackURI
 from pptx.oxml.ns import qn
@@ -527,28 +527,48 @@ def _slide_title(slide) -> str | None:
     return " ".join(slide.shapes.title.text_frame.text.split()) if slide.shapes.title is not None else None
 
 
+def _text(shape) -> str:
+    return shape.text_frame.text if shape.has_text_frame else ""
+
+
+def _is_rule(shape) -> bool:
+    """The title slide's rule, by name or, since Google Slides renames shapes on import, by look."""
+    if shape.name == RULE:
+        return True
+    if shape.shape_type != MSO_SHAPE_TYPE.AUTO_SHAPE or _text(shape).strip() or shape.height > Inches(0.1):
+        return False
+    return shape.fill.type == MSO_FILL.SOLID and shape.fill.fore_color.rgb == ACCENT
+
+
 def _ours(shape) -> bool:
     """A shape a past build drew on the title slide: its rule, or text holding the advisor line."""
-    return shape.name == RULE or (shape.has_text_frame and ADVISOR in shape.text_frame.text)
+    return _is_rule(shape) or ADVISOR in _text(shape)
+
+
+def _presenter(slide) -> bool:
+    """A past build's title slide: a text shape with AJ's name and advisor line (another trainee's slide
+    may name the same advisor, never AJ)."""
+    return any(NAME in _text(shp) and ADVISOR in _text(shp) for shp in slide.shapes)
 
 
 def take_slot(prs, template) -> object:
     """Keep only AJ's slot and clear what a past build drew on it; return that slide.
 
     In the cohort deck the slot is titled with AJ's name. A past build's title slide (any title, so a
-    retitled talk still matches) holds the presenter's advisor line. Only what a past build drew goes;
+    retitled talk still matches) holds AJ's name and advisor line in one text box. Only what a past build drew goes;
     every shape the organizers put on the slot stays.
     """
     ids = prs.slides._sldIdLst
     keep = [
         sid
         for sid, slide in zip(list(ids), prs.slides, strict=True)
-        if _slide_title(slide) == NAME or any(_ours(shp) for shp in slide.shapes)
+        if _slide_title(slide) == NAME or _presenter(slide)
     ]
     if len(keep) != 1:
+        where = [n for n, sid in enumerate(ids, 1) if sid in keep]
         raise SystemExit(
             f"expected one slide for AJ's slot in {template} (titled {NAME!r}, or a past build's title slide "
-            f"with the line {ADVISOR!r}), found {len(keep)}"
+            f"with {NAME!r} and {ADVISOR!r} in one text box), found {len(keep)}: slides {where}"
         )
     for sid in list(ids):
         if sid is not keep[0]:

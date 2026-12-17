@@ -150,8 +150,9 @@ def texts(prs) -> list[str]:
 
 
 def test_take_slot_keeps_the_organizers_shapes_across_rebuilds(build):
-    first = rebuilt(build, cohort(build.NAME, "Organizer note"))
+    first = rebuilt(build, cohort(f" {build.NAME} ", "Organizer note"))
     assert len(first.slides) == 1 and "Organizer note" in texts(first)
+    assert " ".join(first.slides[0].shapes.title.text_frame.text.split()) == " ".join(build.TALK)
     again = rebuilt(build, first)
     assert texts(again) == texts(first)
     assert len(list(again.slides[0].shapes)) == len(list(first.slides[0].shapes)) == 4
@@ -173,3 +174,28 @@ def test_take_slot_finds_a_past_build_after_a_retitle(build):
 def test_take_slot_names_both_marks_when_no_slot_is_found(build):
     with pytest.raises(SystemExit, match="advisor"):
         build.take_slot(cohort("Someone else"), "template")
+
+
+def test_take_slot_finds_the_rule_after_google_slides_renames_it(build):
+    prs = rebuilt(build, cohort(build.NAME))
+    for n, shp in enumerate(prs.slides[0].shapes):
+        shp.name = f"Google Shape;{90 + n};p1"
+    again = rebuilt(build, prs)
+    assert len(list(again.slides[0].shapes)) == 3
+
+
+def test_take_slot_refuses_two_slots_and_says_which(build):
+    prs = cohort(build.NAME)
+    prs.slides[0].shapes.title.text_frame.text = build.NAME
+    with pytest.raises(SystemExit, match=r"found 2: slides \[1, 2\]"):
+        build.take_slot(prs, "template")
+
+
+def test_take_slot_ignores_another_trainee_with_the_same_advisor(build):
+    prs = cohort(build.NAME)
+    from pptx.util import Inches
+
+    box = prs.slides[0].shapes.add_textbox(Inches(1), Inches(4), Inches(6), Inches(1))
+    box.text_frame.text = f"Another Trainee\n{build.ADVISOR}"
+    slot = build.take_slot(prs, "template")
+    assert slot.shapes.title.text_frame.text == build.NAME

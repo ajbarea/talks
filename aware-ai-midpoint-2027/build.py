@@ -45,6 +45,8 @@ TALK = (  # title, subtitle
     "Federated Coding Agents with Declared Boundaries",
 )
 TALK_TITLE = ": ".join(TALK)
+ADVISOR = "AWARE-AI advisor: Dr. Reynold Bailey"  # on the title slide; also marks a past build's title slide
+RULE = "presenter rule"  # the name of the title slide's rule, so a rebuild can find and redraw it
 WPM = 140  # a presenter's pace, words a minute
 BUDGET_MIN = 4.5  # the organizers cut at 5:00; this leaves headroom
 TALK_DAY = dt.date(2027, 1, 12)  # the "Today" mark on slide 6
@@ -213,7 +215,7 @@ def name_slide(slide):
         PP_ALIGN.CENTER,
         MSO_ANCHOR.BOTTOM,
     )
-    shape(slide, MSO_SHAPE.RECTANGLE, 4.25, 3.22, 1.5, 0.05, fill=ACCENT)
+    shape(slide, MSO_SHAPE.RECTANGLE, 4.25, 3.22, 1.5, 0.05, fill=ACCENT).name = RULE
     text_box(
         slide,
         0.5,
@@ -223,7 +225,7 @@ def name_slide(slide):
         [
             [(NAME, True, INK, PRESENTER_PT)],
             [("PhD student, Computing and Information Sciences · AI Software track", False, MUTED)],
-            [("AWARE-AI advisor: Dr. Reynold Bailey", False, MUTED)],
+            [(ADVISOR, False, MUTED)],
         ],
         size=LABEL_PT,
         align=PP_ALIGN.CENTER,
@@ -521,6 +523,45 @@ def check_script(text: str) -> list[tuple[str, int]]:
     return counts
 
 
+def _slide_title(slide) -> str | None:
+    return " ".join(slide.shapes.title.text_frame.text.split()) if slide.shapes.title is not None else None
+
+
+def _ours(shape) -> bool:
+    """A shape a past build drew on the title slide: its rule, or text holding the advisor line."""
+    return shape.name == RULE or (shape.has_text_frame and ADVISOR in shape.text_frame.text)
+
+
+def take_slot(prs, template) -> object:
+    """Keep only AJ's slot and clear what a past build drew on it; return that slide.
+
+    In the cohort deck the slot is titled with AJ's name. A past build's title slide (any title, so a
+    retitled talk still matches) holds the presenter's advisor line. Only what a past build drew goes;
+    every shape the organizers put on the slot stays.
+    """
+    ids = prs.slides._sldIdLst
+    keep = [
+        sid
+        for sid, slide in zip(list(ids), prs.slides, strict=True)
+        if _slide_title(slide) == NAME or any(_ours(shp) for shp in slide.shapes)
+    ]
+    if len(keep) != 1:
+        raise SystemExit(
+            f"expected one slide for AJ's slot in {template} (titled {NAME!r}, or a past build's title slide "
+            f"with the line {ADVISOR!r}), found {len(keep)}"
+        )
+    for sid in list(ids):
+        if sid is not keep[0]:
+            prs.part.drop_rel(sid.rId)
+            ids.remove(sid)
+    # The kept slide keeps its old part name (slide2.xml, say); add_slide numbers new parts by count, so free it.
+    prs.slides[0].part.partname = PackURI("/ppt/slides/slide1.xml")
+    first = prs.slides[0]
+    for shp in [s for s in first.shapes if not s.is_placeholder and _ours(s)]:
+        shp._element.getparent().remove(shp._element)
+    return first
+
+
 def build(template: pathlib.Path, out: pathlib.Path) -> None:
     if not template.is_file():
         raise SystemExit(
@@ -535,30 +576,9 @@ def build(template: pathlib.Path, out: pathlib.Path) -> None:
     counts = check_script(script)
 
     prs = Presentation(str(template))
-    ids = prs.slides._sldIdLst
-    # AJ's slot is titled with his name in the cohort deck, and with the talk's title in a past build.
-    slot_titles = {NAME, " ".join(TALK)}
-    keep = [
-        sid
-        for sid, slide in zip(list(ids), prs.slides, strict=True)
-        if slide.shapes.title is not None and " ".join(slide.shapes.title.text_frame.text.split()) in slot_titles
-    ]
-    if len(keep) != 1:
-        raise SystemExit(f"expected one slide titled {NAME!r} in {template}, found {len(keep)}")
-    for sid in list(ids):
-        if sid is not keep[0]:
-            prs.part.drop_rel(sid.rId)
-            ids.remove(sid)
-
-    # The kept slide keeps its old part name (slide2.xml, say); add_slide numbers new parts by count, so free it.
-    prs.slides[0].part.partname = PackURI("/ppt/slides/slide1.xml")
+    first = take_slot(prs, template)
     layout = next(lay for lay in prs.slide_layouts if lay.name == "TITLE_ONLY")
     _, _, name_notes = SLIDES[0]
-    first = prs.slides[0]
-    if " ".join(first.shapes.title.text_frame.text.split()) != NAME:
-        # A past build: drop the presenter lines and rule it added. A cohort slot keeps whatever it holds.
-        for shp in [s for s in first.shapes if not s.is_placeholder]:
-            shp._element.getparent().remove(shp._element)
     name_slide(first)
     notes(first, name_notes)
     for heading, draw, bullets in SLIDES[1:]:

@@ -9,7 +9,7 @@ AJ's 5-minute trainee midpoint talk, Tuesday, January 12, 2027 (2 minutes of Q&A
 
 ## Build
 
-1. In the shared deck, choose File > Download > Microsoft PowerPoint (.pptx). Save it under `_exports/`, which git ignores, because it holds the whole cohort's slides. A past build also works as the template: the build finds its title slide by the talk's title and redraws it.
+1. In the shared deck, choose File > Download > Microsoft PowerPoint (.pptx). Save it under `_exports/`, which git ignores, because it holds the whole cohort's slides. A past build also works as the template: the build finds its title slide by the advisor line and redraws it.
 2. Run `SPHRAGIS=<sphragis checkout> uv run aware-ai-midpoint-2027/build.py _exports/symposium.pptx _exports/aware-ai-midpoint-2027`. `SPHRAGIS` defaults to a sibling of the talks repository, which a worktree under `.claude/worktrees/` does not have.
 
 The build writes `aware-ai-midpoint-2027.pptx` and `script.md`, with the figures filled in, and prints each slide's words and seconds at 140 words a minute. It fails if the script's sections do not match the slide titles, if the script runs past 4.5 minutes, or if the sphragis artifacts no longer read the way slide 4 says.
@@ -29,7 +29,7 @@ Touch no other slide: the title slide, the other trainees' slots and the theme b
 The slides follow the research plan as it stood on December 16, 2026 (the RPA one-pager: papers PR #174, `rpa/one-pager.md`). Before the talk:
 
 - Slide 6: if the talk date moves, change `TALK_DAY` in `build.py`; the "Today" marker and the filled dots follow.
-- Slide 1: if a final title is chosen, put it in `name_slide`.
+- Slide 1: if a final title is chosen, put it in `TALK` in `build.py` and in the script's first heading.
 - Slide 5: add anything new from December and January, and its line in the script.
 
 ## Look

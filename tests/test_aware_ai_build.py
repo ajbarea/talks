@@ -99,7 +99,8 @@ def sizes(shape) -> list[float]:
 def test_title_slide_sets_the_talk_title_in_its_title_placeholder_larger_than_any_other_text(build):
     from pptx import Presentation
 
-    slide = Presentation().slides.add_slide(Presentation().slide_layouts[0])
+    prs = Presentation()
+    slide = prs.slides.add_slide(prs.slide_layouts[0])
     build.name_slide(slide)
     heading = slide.shapes.title
     assert " ".join(heading.text_frame.text.split()) == " ".join(build.TALK)
@@ -115,3 +116,60 @@ def test_problem_slide_carries_no_caption_line(build):
     build.problem(slide)
     texts = [s.text_frame.text for s in slide.shapes if s.has_text_frame and s.text_frame.text.strip()]
     assert not [t for t in texts if "illustrative" in t.lower()]
+
+
+def cohort(slot_title: str, *extra: str):
+    """A cohort-like deck: another trainee's slide, then AJ's slot with any extra text boxes on it."""
+    from pptx import Presentation
+    from pptx.util import Inches
+
+    prs = Presentation()
+    other = prs.slides.add_slide(prs.slide_layouts[5])
+    other.shapes.title.text_frame.text = "Another trainee"
+    slot = prs.slides.add_slide(prs.slide_layouts[5])
+    slot.shapes.title.text_frame.text = slot_title
+    for text in extra:
+        slot.shapes.add_textbox(Inches(1), Inches(4), Inches(3), Inches(0.5)).text_frame.text = text
+    return prs
+
+
+def rebuilt(build, prs):
+    """Take the slot and redraw the title slide, as build() does, then reload the saved deck."""
+    import io
+
+    from pptx import Presentation
+
+    build.name_slide(build.take_slot(prs, "template"))
+    buf = io.BytesIO()
+    prs.save(buf)
+    return Presentation(buf)
+
+
+def texts(prs) -> list[str]:
+    return sorted(s.text_frame.text for s in prs.slides[0].shapes if s.has_text_frame and s.text_frame.text)
+
+
+def test_take_slot_keeps_the_organizers_shapes_across_rebuilds(build):
+    first = rebuilt(build, cohort(build.NAME, "Organizer note"))
+    assert len(first.slides) == 1 and "Organizer note" in texts(first)
+    again = rebuilt(build, first)
+    assert texts(again) == texts(first)
+    assert len(list(again.slides[0].shapes)) == len(list(first.slides[0].shapes)) == 4
+
+
+def test_take_slot_clears_an_older_builds_presenter_box(build):
+    old = f"An older title\nPhD student\n{build.ADVISOR}"
+    prs = rebuilt(build, cohort(build.NAME, old, "Organizer note"))
+    assert old not in texts(prs) and "Organizer note" in texts(prs)
+    assert sum(build.ADVISOR in t for t in texts(prs)) == 1
+
+
+def test_take_slot_finds_a_past_build_after_a_retitle(build):
+    prs = rebuilt(build, cohort(build.NAME))
+    prs.slides[0].shapes.title.text_frame.text = "A retitled talk"
+    assert build.take_slot(prs, "template").shapes.title.text_frame.text == "A retitled talk"
+
+
+def test_take_slot_names_both_marks_when_no_slot_is_found(build):
+    with pytest.raises(SystemExit, match="advisor"):
+        build.take_slot(cohort("Someone else"), "template")

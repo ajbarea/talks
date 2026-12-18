@@ -15,7 +15,7 @@ Source: the Federated Agents deck, [`federated-agents/index.html`](../../federat
   `rows = psycopg2.connect(DSN).cursor().execute(q)`
   Instantly, a bright crimson code-review comment card slaps down over it:
   `✕ REJECTED: 'Use our db.query() helper. We NEVER open raw connections.'`
-  A shower of red sparks reflects subtly against the avatar's face.
+  A shower of red sparks reflects subtly against the avatar's face. At 0:07 the raw line rewrites itself into the team's version, `rows = db.query(q)`, with a small green ✓: the fix the team wanted all along.
 * **Spoken Script:**
   "Ever had an AI write code that works... only for your tech lead to reject it with: 'We don't do that here'?"
 * **Vocal Direction:** Fast, conversational, punchy. After 'works', a 0.6 s pause with a knowing smile. Emphasize 'works' and drop into a playful, mock-serious tone on 'We don't do that here'.
@@ -28,7 +28,7 @@ Source: the Federated Agents deck, [`federated-agents/index.html`](../../federat
 * **The Avatar (Wardrobe & Physicality):** Heavy frost-dusted parka with a subtle high-tech golden collar. At 0:12, gestures with an open palm toward the frozen core.
 * **Overlay Animation:** A massive, glowing crystalline neural network is frozen solid in ice (the Base Model). Review comment bubbles hover around it, but cannot penetrate the ice.
 * **Spoken Script:**
-  "AI misses your team's unwritten house rules. Code review teaches them, which AI never sees. No company wants to share its code."
+  "AI misses your team's unwritten house rules. Your reviewers teach them, which AI never sees. No company wants to share its code."
 * **Vocal Direction:** Clear, empathetic problem-statement pacing. Punch 'unwritten house rules' and stress 'share its code'.
 
 ---

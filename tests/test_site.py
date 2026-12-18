@@ -488,10 +488,10 @@ def test_a_held_moved_talk_is_not_published(site, repo: Path, tmp_path: Path) ->
     assert "old-talk/" not in (out / "index.html").read_text()
 
 
-def test_makesense_is_held_off_the_real_site(site, tmp_path: Path) -> None:
-    assert "makesense" in [d.name for d in site.held()]
-    assert "makesense" not in [t.name for t in site.talks()]
+def test_makesense_is_released_on_the_real_site(site, tmp_path: Path) -> None:
+    assert "makesense" not in [d.name for d in site.held()]
+    assert "makesense" in [t.name for t in site.talks()]
     out = tmp_path / "site"
     site.build(out)
-    assert not (out / "makesense").exists()
-    assert "makesense/" not in (out / "index.html").read_text()
+    assert (out / "makesense" / "index.html").exists()
+    assert "makesense/" in (out / "index.html").read_text()

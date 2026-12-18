@@ -26,7 +26,7 @@ Work already in progress, top of the queue:
 | # | Title | Source | Status | Left to do | Due |
 |---|---|---|---|---|---|
 | – | ISTE-782 Assignment 3: earthquakes | AJ's class repository | in progress | the fix list, the final cut, submit | Sun, Nov 1, 11:59 PM (graded) |
-| 01 | Why Your Tech Lead Rejects AI Code (Federated Agents Short) | [script](01-federated-agents/script.md), from the [Federated Agents deck](../federated-agents/) | script lint-clean | audio prompt, SFX schedule, metadata with the disclosure, assets list | – |
+| 01 | Why Your Tech Lead Rejects AI Code (Federated Agents Short) | [script](01-federated-agents/script.md), from the [Federated Agents deck](../federated-agents/) | script lint-clean | audio prompt, SFX schedule, metadata with the disclosure (the description also says the data is public human code review, with bot and AI-agent comments and AI-opened PRs removed), assets list | – |
 | – | Hackathon: driving a robot with one forearm | AJ's hackathon notes | in progress | record the screen, the sim and the arm, then edit | – |
 | – | Akira motorcycle-scene homage | AJ's ideas | idea | a script | – |
 | 06 | [I Test Every Skateboard Before My Nephews Get One](06-gift-test/script.md), a deadpan Short (my nephew's idea) | AJ's ideas; the mega ramp layout | published: [Short](https://youtube.com/shorts/wRF0xTj9ucE); `make videos-verify ID=wRF0xTj9ucE AI=1` passes | – | – |

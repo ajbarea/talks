@@ -82,6 +82,8 @@ jobs:
           # Pinned so every run installs the same uv. Dependabot bumps the action pin
           # above, not this input; raise it by hand.
           version: "0.14.0"
+          # setup-uv v10.4.2 ships hashes only up to uv 0.13.12; pin Astral's x86_64 Linux hash.
+          checksum: "5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9"
           enable-cache: true
           # This is what avoids the GitHub 504s on the uv download (#93): with the mirror
           # off there is one source and no fallback; with it on, a failed mirror fetch of

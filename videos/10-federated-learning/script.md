@@ -29,7 +29,7 @@ The looks, written out in full in every clip's prompt:
 
 Sources (cited here, never voiced; each opened and checked line by line on 21 Dec 2026):
 
-- H. Brendan McMahan, Eider Moore, Daniel Ramage, Seth Hampson and Blaise Agüera y Arcas, [Communication-Efficient Learning of Deep Networks from Decentralized Data](https://arxiv.org/abs/1602.05629), AISTATS 2017. Segments 3, 4, 7 and 9, S2 and S3: 'leaves the training data distributed on the mobile devices, and learns a shared model by aggregating locally-computed updates'; the server 'takes a weighted average of the resulting models'; FederatedAveraging adds computation on each client before the averaging step, 'a reduction in required communication rounds by 10–100×' against synchronized stochastic gradient descent, voiced as 'checking in after every step'.
+- H. Brendan McMahan, Eider Moore, Daniel Ramage, Seth Hampson and Blaise Agüera y Arcas, [Communication-Efficient Learning of Deep Networks from Decentralized Data](https://arxiv.org/abs/1602.05629), AISTATS 2017. Segments 3, 4, 7 and 9, S2 and S3: 'leaves the training data distributed on the mobile devices, and learns a shared model by aggregating locally-computed updates'; the server 'takes a weighted average of the resulting models'; FederatedAveraging adds computation on each client before the averaging step, 'a reduction in required communication rounds by 10–100×' against synchronized stochastic gradient descent, voiced as 'checking in after every tweak'.
 - Brendan McMahan and Daniel Ramage, [Federated Learning: Collaborative Machine Learning without Centralized Training Data](https://research.google/blog/federated-learning-collaborative-machine-learning-without-centralized-training-data/), Google Research, 6 Apr 2017. Segments 1 to 8, S1 to S3: standard approaches centralize the data 'on one machine or in a datacenter'; the device 'downloads the current model, improves it by learning from data on your phone, and then summarizes the changes as a small focused update'; 'Only this update to the model is sent to the cloud'; 'All the training data remains on your device'; training happens 'only when the device is idle, plugged in, and on a free wireless connection'.
 - Andrew Hard and others, [Federated Learning for Mobile Keyboard Prediction](https://arxiv.org/abs/1811.03604), Google, 2018. Segments 1, 8 and 10, S4: Gboard's next-word model; '600 million sentences are processed by 1.5 million clients', all in North America; for real Gboard users the federated model improved top-1 and top-3 prediction impression recall by 1% relative to the server-trained one, voiced as 'slightly better'.
 - Ittai Dayan and others, [Federated learning for predicting clinical outcomes in patients with COVID-19](https://doi.org/10.1038/s41591-021-01506-3), Nature Medicine 27, 2021. Segments 11 and 12: 'data from 20 institutes across the globe', trained in 2020 (the paper came out in 2021); the model 'predicts the future oxygen requirements of symptomatic patients'; the data 'were not shared with any of the other participating institutions or with the federated server'; average AUC over the sites' test sets rose from 0.667 for models trained at one site to 0.920, the paper's 38%, voiced as 'scored thirty-eight percent higher, on average'.
@@ -40,7 +40,7 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 
 * **Environment & Lighting:** {sofa} {medium}
 * **Avatar (Wardrobe & Physicality):** {sweater} Seated, holding a black phone in the right hand with its screen facing away from the camera, left hand resting on the knee. At 0:04, lowers the phone and presses it flat against the chest, as if keeping a secret. At 0:10, leans in a little and smiles.
-* **Visual Overlay:** At 0:01, a phone outline on the right shows one chat bubble with 'see you' inside it, and the word 'tomorrow' slides in after it. At 0:05, a small butter yellow padlock closes over the bubble. At 0:10, the title 'Federated learning' in milk white, 56 px, upper right.
+* **Visual Overlay:** At 0:01, a phone outline on the right shows one chat bubble with 'see you' inside it, and the word 'tomorrow' slides in after it. At 0:05, a small butter yellow padlock closes over the bubble. At 0:09, the phone outline fades. At 0:10, the title 'Federated learning' in milk white, 56 px, upper right.
 * **Spoken Script:**
   "What if your phone's keyboard could learn from what you type, and your messages never left your phone? Google tried exactly that. The idea is called federated learning."
 * **Vocal Direction:** Curious and warm, like the start of a good secret. A short pause after 'never left your phone'. Land 'federated learning' slowly and clearly.
@@ -105,7 +105,7 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 ### Segment 7 (1:24 – 1:38): Step Four: Average
 
 * **Environment & Lighting:** {bakery} {medium}
-* **Avatar (Wardrobe & Physicality):** {apron} Standing behind the counter with a loose pile of small red envelopes in front of both hands. At 1:26, sweeps the envelopes together into one neat stack with both hands. At 1:29, lifts the tray of golden cookies from the right and offers it toward the camera, proud.
+* **Avatar (Wardrobe & Physicality):** {apron} Standing behind the counter with a loose pile of small red envelopes in front of both hands and one blank cream recipe card beside them. At 1:26, sweeps the envelopes together into one neat stack with both hands. At 1:29, picks up the recipe card and holds it out toward the camera, proud.
 * **Visual Overlay:** At 1:24, the badge '4', upper right. At 1:26, five 'update' envelopes slide into one token labeled 'average', which becomes a brighter 'model'. At 1:33, a loop arrow draws around the phones and a counter ticks: 'round 1', 'round 2', 'round 3'.
 * **Spoken Script:**
   "Step four: the baker averages everyone's notes into one better recipe, and sends it out again. A server does this with updates from many phones, round after round."
@@ -119,7 +119,7 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 * **Avatar (Wardrobe & Physicality):** {pajamas} Sitting up in bed, one hand raised beside the cheek, mouth fully visible. At 1:41, lowers the hand and points a thumb toward the nightstand on the right. At 1:44, leans toward the camera and opens one hand, palm up, inviting an answer.
 * **Visual Overlay:** At 1:41, three small icons pop in one by one on the right: 'idle', 'plugged in', 'on Wi-Fi'. At 1:44, they fade and a question card slides in: 'Which app would you pick?' with the small line 'tell me in the comments'.
 * **Spoken Script:**
-  "In Google's version, phones only join in when idle, plugged in, and on Wi-Fi. Quick question: which app on your phone would you want to learn this way?"
+  "In Google's version, phones join in only when they're idle, plugged in, and on Wi-Fi. Quick question: which app on your phone would you want to learn this way?"
 * **Vocal Direction:** Whispering, as if someone is asleep next door, until 'Quick question'. Then a normal, curious voice. Leave a full second of quiet after the question.
 
 ---
@@ -130,8 +130,8 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 * **Avatar (Wardrobe & Physicality):** {sweater} Standing at the sorting table with both forearms sunk into the heap of white envelopes on the left. At 1:56, pulls the arms free and steps toward the right side of the table. At 2:00, picks up the single red envelope and holds it up between two fingers.
 * **Visual Overlay:** At 1:54, the words 'Federated Averaging' in milk white, 56 px, upper right. At 2:01, a counter runs from 100 down to 1 beside a round arrow, then settles on '10 to 100 times fewer rounds'. Small source line: 'McMahan et al., 2017'.
 * **Spoken Script:**
-  "One trick made it practical: Federated Averaging. Each phone learns more before it reports back. Its inventors reported ten to a hundred times fewer rounds than checking in after every step."
-* **Vocal Direction:** Say 'Federated Averaging' slowly. Build toward 'ten to a hundred times', then relax on 'than checking in after every step'.
+  "One trick made it practical: Federated Averaging. Each phone learns more before it reports back. The inventors reported ten to a hundred times fewer rounds than checking in after every tweak."
+* **Vocal Direction:** Say 'Federated Averaging' slowly. Build toward 'ten to a hundred times', then relax on 'than checking in after every tweak'.
 
 ---
 
@@ -150,9 +150,9 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 
 * **Environment & Lighting:** {hospital} {medium}
 * **Avatar (Wardrobe & Physicality):** {sweater} Standing with both hands loosely together at the waist. At 2:23, opens both arms wide at shoulder height. At 2:29, brings one hand flat to the chest and holds it there, sincere.
-* **Visual Overlay:** At 2:21, the five phone icons turn into hospital icons. At 2:24, twenty small dots light up on a globe outline with the label '20 institutes, 2020'. At 2:29, a padlocked folder labeled 'patient records' appears inside each hospital icon and stays there.
+* **Visual Overlay:** At 2:21, the five phone icons turn into hospital icons. At 2:23, twenty small dots light up on a globe outline with the label '20 institutes, 2020'. At 2:29, a padlocked folder labeled 'patient records' appears inside each hospital icon and stays there.
 * **Spoken Script:**
-  "Now swap phones for hospitals. In 2020, twenty institutes around the world trained one model to predict how much oxygen COVID patients would need, without sharing their patient data."
+  "Now swap phones for hospitals. Twenty institutes around the world trained one model in 2020 to predict how much oxygen COVID patients would need, without sharing their patient data."
 * **Vocal Direction:** Warmer and more serious. Clear on 'twenty institutes'. Gentle emphasis on 'without sharing'.
 
 ---
@@ -171,7 +171,7 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 ### Segment 13 (2:48 – 3:02): Close
 
 * **Environment & Lighting:** {sofa} {medium}
-* **Avatar (Wardrobe & Physicality):** {sweater} Seated, a black phone lying face down on the left knee. At 2:51, moves one flat hand through the air from left to right, like something traveling. At 2:54, rests that hand on the phone. At 2:58, picks up a cookie from the plate on the right, raises it like a toast and grins.
+* **Avatar (Wardrobe & Physicality):** {sweater} Seated, a black phone lying face down on the left knee. At 2:51, moves one flat hand through the air from left to right, like something traveling. At 2:52, rests that hand on the phone. At 2:58, picks up a cookie from the plate on the right, raises it like a toast and grins.
 * **Visual Overlay:** At 2:50, the 'model' token travels across the five phone icons. At 2:51, five padlocks close, one per phone. At 2:58, the title 'Federated learning' returns, 56 px, upper right, and stays to the end.
 * **Spoken Script:**
   "So that's federated learning. The model travels, the data stays home, and everybody gets a better recipe. Next time your keyboard guesses your word, think of cookies."
@@ -194,7 +194,7 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 
 * **Environment & Lighting:** {kitchen} {tall}
 * **Avatar (Wardrobe & Physicality):** {apron} Standing at the counter with a black phone lying face down on the counter on the left, holding a golden cookie in the right hand at chest height. At 0:14, lifts the cookie to shoulder height. At 0:16, puts it down. At 0:19, points at the phone and nods.
-* **Visual Overlay:** At 0:13, the pill '1  Same recipe for everyone', centered at y 192. At 0:17, it becomes '2  Bake at home', and a phone outline with a 'model' token inside grows brighter.
+* **Visual Overlay:** At 0:13, the pill '1  Same recipe for everyone', centered at y 192. At 0:15, it becomes '2  Bake at home'. At 0:17, a phone outline with a 'model' token inside appears and grows brighter.
 * **Spoken Script:**
   "Everyone gets the same recipe and bakes at home. That recipe is the AI model. Your phone improves it with your data, right there on the phone."
 * **Vocal Direction:** Cooking-show energy. Slower and exact on 'right there on the phone'.
@@ -229,7 +229,7 @@ Vids Music panel, one full song trimmed to each cut: 'Cheerful acoustic instrume
 
 Long: a paper flutter into Segment 2 (0:14) and out of it (0:28), 0.8 s. An oven-timer ding on each step badge (0:42, 0:56, 1:10, 1:24), 0.5 s. Crickets fade in 0.6 s before Segment 8 (1:38) and out by 1:52. An envelope slide into Segment 9 (1:52). A soft rising chime as '+38%' lands (2:38). Every other cut is plain.
 
-Short: an oven-timer ding on each numbered pill (0:13, 0:17, 0:24, 0:30), 0.5 s, and a whoosh on each cut, 0.5 s. The song carries 0:48 back to 0:00.
+Short: an oven-timer ding on each numbered pill (0:13, 0:15, 0:24, 0:30), 0.5 s, and a whoosh on each cut, 0.5 s. The song carries 0:48 back to 0:00.
 
 ## YouTube metadata (Long)
 
@@ -286,5 +286,5 @@ Short: an oven-timer ding on each numbered pill (0:13, 0:17, 0:24, 0:30), 0.5 s,
 - AJ's avatar (Vids Me).
 - Room pictures, one per set, made first and attached to every clip in that set so the room stays the same: bakery, kitchen, sofa, paper room, bedroom, mail room, hospital; portrait versions of the kitchen and the bakery for the Short.
 - Props, each named in the opening pose or the set of the clip that uses it: the black phone, blank recipe cards, red envelopes, cookies.
-- Overlays, drawn locally with `overlay.py`: the phone row with padlocks, the 'model' token, step badges 1 to 4, the update envelopes and average token, the round counter, the three condition icons, the question card, the counters, two bar pairs, the hospital row and globe, source lines, titles and pills.
+- Overlays, drawn locally with `overlay.py`: the phone outline with chat bubbles, the phone row with padlocks, the North America outline, the 'model' token, step badges 1 to 4, the update envelopes and average token, the round counter, the three condition icons, the question card, the counters, two bar pairs, the hospital row and globe, source lines, titles and pills.
 - Audio: the song above.

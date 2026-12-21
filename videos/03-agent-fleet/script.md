@@ -64,11 +64,11 @@ Sources (cited here, never voiced), public READMEs only:
 ### Segment 4 (0:30 – 0:40): They Run in the Background
 
 * **Environment & Lighting:** {study} {desk-close}
-* **Avatar (Wardrobe & Physicality):** {outfit} Seated, forearms on the desk. At 0:33, glances over the left shoulder at the glowing monitor. At 0:35, turns back to the lens and opens one hand toward the camera, palm up, just above the desk.
+* **Avatar (Wardrobe & Physicality):** {outfit} Seated, forearms on the desk, head facing the camera and eyes on the lens for the whole clip, never turning toward the monitor. At 0:32, gives a small natural nod. At 0:35, opens one hand toward the camera, palm up, just above the desk.
 * **Visual Overlay:** At 0:31, the terminal windows slide toward the right edge and stack into one neat column, cursors still blinking. At 0:32, a caption under them: 'Claude Code sessions, running in the background'.
 * **Spoken Script:**
-  "Most of the agents are Claude Code sessions running in the background. So I built one place to see them all."
-* **Vocal Direction:** Matter-of-fact, then a slight lift on 'see them all'.
+  "Most of the agents are Claude Code sessions running in the background, so I built one place to see them all."
+* **Vocal Direction:** Conversational, one flowing sentence with no pause after 'background', then a slight lift on 'see them all'.
 
 ---
 
@@ -79,7 +79,7 @@ Sources (cited here, never voiced), public READMEs only:
 * **Visual Overlay:** At 0:41, the name 'klepsydra' with 'open source' under it, upper right. At 0:43, a thin bar slides in along the top edge and fills from blue toward yellow, labeled 'usage used'. At 0:46, five small round portraits with colored rings line up beside it, one per session.
 * **Spoken Script:**
   "That's klepsydra, my open-source tool. A thin bar shows how much of my usage limit is used, plus one portrait per session."
-* **Vocal Direction:** Proud and easy. Pronounce klepsydra 'KLEP-sih-druh'.
+* **Vocal Direction:** Proud and easy. Pronounce klepsydra 'kleps-EE-druh', stress on EE as in 'see'.
 
 ---
 
@@ -141,11 +141,11 @@ Sources (cited here, never voiced), public READMEs only:
 ### Segment 11 (1:40 – 1:50): Gates
 
 * **Environment & Lighting:** {study} {desk-shot}
-* **Avatar (Wardrobe & Physicality):** {outfit} Seated upright. At 1:44, raises the right hand flat, palm toward the camera, and holds it still for two seconds. At 1:47, lowers it to the desk and nods once.
+* **Avatar (Wardrobe & Physicality):** {outfit} Seated upright. At 1:41, leans in with raised eyebrows. At 1:44, raises the right hand flat, palm toward the camera, and holds it still for two seconds. At 1:47, lowers it to the desk and nods once.
 * **Visual Overlay:** At 1:41, a card labeled 'commit' slides from the right toward a simple glowing gate. At 1:42, a caption: 'a check in code'. At 1:43, the name 'techne' with 'open source' under it. At 1:45, the gate closes with one line of the card's text highlighted in red.
 * **Spoken Script:**
   "Then come gates: checks written in code. My techne plugins can block a commit that carries a banned line."
-* **Vocal Direction:** Firm and plain. Stress 'written in code'. Pronounce techne 'TEK-nee'.
+* **Vocal Direction:** Energetic, like revealing the best part. Hit 'Then' hard with a rising lift, a tiny beat after 'gates', then land 'checks written in code' with punch. Lively pitch, never flat. Pronounce techne 'TEK-nee'.
 
 ---
 
@@ -224,7 +224,7 @@ Sources (cited here, never voiced), public READMEs only:
 * **Visual Overlay:** At 0:21, a grid of six agent cards fills the glass above the head, with 'klepsydra, open source' over it. The cards sort into rows as each color is named: at 0:24 orange 'needs you', at 0:26 blue 'working', at 0:28 green 'done'.
 * **Spoken Script:**
   "My open-source tool, klepsydra, puts every agent on one wall. Orange waits on me, blue is working, green is done."
-* **Vocal Direction:** Bright. Pronounce klepsydra 'KLEP-sih-druh'. One beat per color.
+* **Vocal Direction:** Bright. Pronounce klepsydra 'kleps-EE-druh', stress on EE as in 'see'. One beat per color.
 
 ---
 

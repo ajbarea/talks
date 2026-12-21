@@ -78,7 +78,10 @@ A 30-second loop: laid-back lo-fi hip hop at 85 BPM, dusty drum break, warm elec
 ## YouTube metadata
 
 - **Title:** I Test Every Skateboard Before My Nephews Get One
-- **Description:** Two nephews, two skateboards, one very serious uncle, and only one of them gets a full-size board. Every board gets the same test on the same three-part ramp: roll in, clear the gap, land on the slope, quarter pipe. Narrated and acted by an AI avatar of AJ, made with Google Vids. Ramp layout: https://en.wikipedia.org/wiki/Mega_ramp
+- **Description:**
+  Two nephews, two skateboards, one very serious uncle, and only one of them gets a full-size board.
+
+  Every board gets the same test on the same three-part ramp: roll in, clear the gap, land on the slope, quarter pipe. Narrated and acted by an AI avatar of AJ, made with Google Vids. Ramp layout: https://en.wikipedia.org/wiki/Mega_ramp
 - **Disclosure:** tick 'Altered or synthetic content' on upload.
 - **Pinned comment:** Which one would you pick: the big board or the one that fits in your pocket?
 - **Tags:** skateboarding, mega ramp, fingerboard, tech deck, uncle, nephews, comedy, shorts

@@ -1,7 +1,7 @@
 <!-- budget: 650 words -->
 # Videos
 
-AJ's explainer videos, made in Google Vids with his personal avatar: his own verified face and voice, animated by Gemini Omni. They are for students and people who code a little.
+AJ's explainer videos, made in Google Vids with his personal avatar: his own verified face and voice, animated by Gemini Omni. They are for students, people who code a little, and researchers who want to work on trustworthy AI agents.
 
 ## The plan
 
@@ -30,7 +30,7 @@ Work already in progress, top of the queue:
 | – | Hackathon: driving a robot with one forearm | AJ's hackathon notes | in progress | record the screen, the sim and the arm, then edit | – |
 | – | Akira motorcycle-scene homage | AJ's ideas | idea | a script | – |
 | 06 | [I Test Every Skateboard Before My Nephews Get One](06-gift-test/script.md), a deadpan Short (my nephew's idea) | AJ's ideas; the mega ramp layout | published: [Short](https://youtube.com/shorts/wRF0xTj9ucE); `make videos-verify ID=wRF0xTj9ucE AI=1` passes | – | – |
-| 07 | [My AI Agents, Drawn as Rivers (Streams alpha, Dec 2026)](07-streams-alpha/script.md), avatar clips spliced with AJ's screen recording | AJ's recording of the live wall (12-04); klepsydra docs and issues | script lint-clean | AJ reads the script aloud; cut the four screen inserts; record | – |
+| 07 | [My AI Agents, Drawn as Rivers (Streams alpha, Dec 2026)](07-streams-alpha/script.md), avatar clips spliced with AJ's screen recording | AJ's recording of the live wall (12-04); klepsydra docs and issues | ready to record | record; the five screen inserts are cut | – |
 | 08 | Issue and PR ceremony: how every change lands (issue first, a PR with a short top a student can read and the depth folded into dropdowns, an independent review, then merge), shown on one real high-quality PR as the answer to "can AI work be trusted?" | the fleet's ceremony rules and klepsydra/techne PR history | idea | a script; pick the showcase PR, or stage one on dummy data (klepsydra `?demo` fixtures) | – |
 
 New in this track:
@@ -38,7 +38,7 @@ New in this track:
 | # | Title | Source | Status | Left to do | Due |
 |---|---|---|---|---|---|
 | 02 | [Why Your AI Agent Gets Dumber the More Rules You Give It](02-context-rot/script.md), a two-character bit | Chroma's Context Rot report (2025); Anthropic, When to fold subagents into your main agent loop (2026); Claude Code hooks docs | published: [Short](https://youtube.com/shorts/YWx3sM2AOnU) (Gemini 4 Hydrogen via Antigravity, 12-13; public 12-15), see [delivered.md](02-context-rot/delivered.md) | the long cut | – |
-| 03 | [How a Fleet of AI Agents Builds My Software](03-agent-fleet/script.md) | the klepsydra and techne READMEs | ready to record | record | – |
+| 03 | [How a Fleet of AI Agents Builds My Software](03-agent-fleet/script.md) | the klepsydra and techne READMEs | ready to record | AJ reads the script aloud; record | – |
 | 04 | [What Is an Attack on Federated Learning?](04-fl-attacks/script.md) | McMahan et al. 2017; Blanchard et al. 2017; Li et al. 2019; Lamport et al. 1982 | ready to record | record | – |
 | 05 | [The Terminal That Haunted Me](05-haunted-terminal/metadata.md), a Halloween sketch | [director example 2](youtube-director/references/examples.md) | published: [video](https://youtu.be/yWBEH9ncIV4), [Short](https://youtube.com/shorts/hPhsOGipepw); `make videos-verify ID=… AI=1` passes both | – | – |
 

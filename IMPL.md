@@ -1,3 +1,18 @@
+# IMPL: Videos 03 and 07, full scenes and a clearer flow, 2026-12-21
+
+Branch feat/video-scenes. Nothing is on YouTube; AJ reads both scripts before any take is generated.
+
+## Done
+- ✅ 03 and 07 describe the set, camera, outfit and timed gestures in full, once per script (`{study}`, `{outfit}`), and graphe:vids writes them into every clip's prompt.
+- ✅ 07 reordered: read the wall (river, cast, colors, zoom), the floating meter (new), then numbers, keys, improving, close. Ten avatar clips and five recording inserts, about 2:50.
+- ✅ CI vids-lint pin 49a7ad0 -> techne 7719a36 (#623).
+
+## Next
+- 📋 AJ reads 03 and 07 aloud; then generate takes with `check_script.py --prompt N`.
+
+## Verify
+- `VIDS_CHECK=<techne clone>/plugins/graphe/skills/vids/scripts/check_script.py make videos-check`.
+
 # IMPL: AWARE-AI midpoint, AJ's two slide notes, 2026-12-17
 
 Branch fix/aware-title-slide-212 (#212). AJ's notes: slide 1 wasted the top 40% and set his name larger than the title; slide 2's "Illustrative example." caption was oversized and unneeded.

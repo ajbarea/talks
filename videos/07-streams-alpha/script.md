@@ -18,7 +18,7 @@ The looks, written out in full in every clip's prompt:
 
 Sources (cited here, never voiced):
 
-- AJ's screen recording of the klepsydra wall, 4 Dec 2026 (67 s, 1918x1050). Segments 2, 4, 5 and 7: the legend's own words (working rivers widen and speed up with more turns; a rising amber pool means an agent is asking AJ; roiling orange is an API error or retry; a green still is reported done), the day's counts on screen (202 commits, 31 PRs opened, 43 merged), the zoom to the last two hours, and the hover cards (who, what state, from when to when, how long).
+- AJ's screen recording of the klepsydra wall, 4 Dec 2026 (67 s, 1918x1050). Segments 2, 4, 5, 6 and 7: the legend's own words (working rivers widen and speed up with more turns; a rising amber pool means an agent is asking AJ; roiling orange is an API error or retry; a green still is reported done), the day's counts on screen (202 commits, 31 PRs opened, 43 merged), the zoom to the last two hours, and the hover cards (who, what state, from when to when, how long).
 - [klepsydra#388](https://github.com/ajbarea/klepsydra/issues/388) and [klepsydra#730](https://github.com/ajbarea/klepsydra/pull/730). Segment 3: the cast of characters; the [klepsydra README](https://github.com/ajbarea/klepsydra#readme) says the orchestrator wears Hephaestus or Athena.
 - [klepsydra docs/engines.md](https://github.com/ajbarea/klepsydra/blob/main/docs/engines.md) and [fleet/brief-tail.md](https://github.com/ajbarea/klepsydra/blob/main/fleet/brief-tail.md). Segments 8 and 9: agy and Copilot run read-only or open pull requests, and everything they write is a lead Claude checks; the verify pass before a merge stays with Opus; routing follows each engine's measured record; every brief requires web research before each decision, a friction log that becomes fixes, and skills improved as they are used. [techne README](https://github.com/ajbarea/techne#readme): phylax's guards enforce the rules in hooks.
 - [ajbarea/klepsydra README](https://github.com/ajbarea/klepsydra#readme) and [ajbarea/techne README](https://github.com/ajbarea/techne#readme). Segments 1, 7 and 10: several Claude Code agents at once, one orchestrator, and work that lands through reviewed pull requests. Segment 6: the README's gauge sections (always on top, percent used per account, 'route' marks the account the fleet would use next, the drag handle, Compact).
@@ -69,30 +69,30 @@ Sources (cited here, never voiced):
   "An amber pool means an agent is waiting on me. Molten orange means it's retrying its AI service. Green means done. I can read the whole day at a glance."
 * **Vocal Direction:** Even pace, one short beat after each color. Relaxed and sure on the last sentence.
 
-*Screen insert B (6 s, `insert-B-hover-amber.mp4`): the cursor rests on an amber pool, whose card reads 'Asking you'.*
+*Screen insert B (6 s, `insert-B-hover-amber.mp4`): the cursor moves along a river to an amber pool, whose card reads 'Asking you'.*
 
 ---
 
 ### Segment 5 (0:56 – 1:10): Ask the River
 
 * **Environment & Lighting:** {study} {medium}
-* **Avatar (Wardrobe & Physicality):** {outfit} Seated, right hand resting on the black wireless mouse on the desk. At 0:57, rolls the mouse wheel with one finger while glancing down at it. At 1:01, looks up into the lens, lifts that hand and points the index finger forward once, as if picking one thing out.
+* **Avatar (Wardrobe & Physicality):** {outfit} Seated, right hand resting on the black wireless mouse on the desk. At 0:57, clicks the mouse once while glancing down at it. At 1:01, looks up into the lens, lifts that hand and points the index finger forward once, as if picking one thing out.
 * **Visual Overlay:** None.
 * **Spoken Script:**
   "I can zoom from the whole day to the last two hours, then point at any river to see what that agent was doing, and for how long."
 * **Vocal Direction:** Bright and engaged, like showing off a favorite feature. Stress 'any river'.
 
-*Screen inserts C (6 s, `insert-C-zoom.mp4`) and D (5 s, `insert-D-point-for-detail.mp4`), back to back: one click zooms from the whole day to the last two hours, then the cursor moves over them and ends on Athena's card.*
+*Screen inserts C (6 s, `insert-C-zoom.mp4`) and D (5 s, `insert-D-point-for-detail.mp4`), back to back: one click zooms from the whole day to the last two hours, then the cursor rests on Athena's river and its card.*
 
 ---
 
 ### Segment 6 (1:10 – 1:24): The Floating Meter
 
 * **Environment & Lighting:** {study} {close}
-* **Avatar (Wardrobe & Physicality):** {outfit} Seated upright, right hand raised to chest height, left hand resting out of view. At 1:19, pinches the thumb and index finger as if holding a small handle and slides that hand slowly from the left side of the frame to the right side. At 1:22, brings both hands up in front of the chest and moves the flat palms toward each other until a small gap is left.
+* **Avatar (Wardrobe & Physicality):** {outfit} Seated upright, right hand raised to chest height, left hand resting out of view. At 1:19, brings both hands up in front of the chest and moves the flat palms toward each other until a small gap is left. At 1:22, lowers the left hand, pinches the right thumb and index finger as if holding a small handle, and slides that hand slowly across the chest toward the right side of the frame.
 * **Visual Overlay:** None.
 * **Spoken Script:**
-  "A small bar floats above everything. It shows how much of each AI plan I've used and which is next. I can drag it anywhere, or shrink it to one line."
+  "A small bar floats above everything. It shows how much of each AI plan I've used and which is next. I can shrink it to one line, or drag it anywhere."
 * **Vocal Direction:** Light and practical, like sharing a favorite shortcut. A short pause after 'which is next'.
 
 *Screen insert E (7 s, `insert-E-floating-meter.mp4`): the meter in full, one menu click makes it compact, then the cursor drags it around by its handle.*
@@ -105,7 +105,7 @@ Sources (cited here, never voiced):
 * **Avatar (Wardrobe & Physicality):** {outfit} Seated, hands loosely folded on the desk. At 1:28, lifts both eyebrows. At 1:33, gives one slow nod with a proud, closed-mouth smile.
 * **Visual Overlay:** Three counters sit side by side in the lower third, each on its own dark panel: at 1:27 '202 commits', at 1:29 '31 PRs opened', at 1:31 '43 merged'. Each number counts up from 0 in 0.8 s, cream, 110 px, with its label under it in gold, 40 px.
 * **Spoken Script:**
-  "In twenty-four hours, this fleet made 202 commits, opened 31 pull requests and merged 43. The wall counts them as they happen."
+  "In twenty-four hours, this fleet made 202 commits, opened 31 pull requests and merged 43. Streams counts them as they happen."
 * **Vocal Direction:** Quietly proud. Slow down on the numbers and say '202' as 'two hundred and two'.
 
 ---
@@ -186,9 +186,9 @@ Each cut into and out of a screen insert: a soft water swell, 0.8 s, half before
 | Insert | From | Crop (w x h, x, y), then scaled to 1920x1080 |
 |---|---|---|
 | A, after Segment 2 | 0:00 to 0:03.9, slowed to 6 s | 1408x792, x glides 0 to 510, y 24 |
-| B, after Segment 4 | 0:18.5 to 0:24.5 | 1408x792, x 300, y 24 |
+| B, after Segment 4 | 0:18.5 to 0:20.4, then 0:22.5 to 0:24.2, slowed to 6 s | 1408x792, x 300, y 24 |
 | C, after Segment 5 | 0:30 to 0:36 | 1052x592, x 866, y 232 |
-| D, right after C | 0:56 to 1:01 | 1226x690, x 680, y 150 |
+| D, right after C | 0:58.9 to 1:00.7, slowed to 5 s | 1226x690, x 680, y 150 |
 | E, after Segment 6 | 0:44 to 0:46.5, then 0:48 to 0:50.5, slowed to 7 s | 1032x580, x 886, y 468; one account name covered |
 
 - The five inserts are cut and checked: `Desktop\Streams video\insert-A` to `insert-E`.

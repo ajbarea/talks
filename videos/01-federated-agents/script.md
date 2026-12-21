@@ -35,7 +35,7 @@ Source: the Federated Agents deck, [`federated-agents/index.html`](../../federat
 
 ### Segment 3 (0:20 – 0:30): The Twin-Adapter Idea
 
-* **Environment & Lighting:** Cut to a moody Victorian library with mahogany bookshelves and a roaring fireplace. Rich amber and mahogany tones.
+* **Environment & Lighting:** A moody Victorian library with mahogany bookshelves and a roaring fireplace. Rich amber and mahogany tones.
 * **The Avatar (Wardrobe & Physicality):** Velvet burgundy jacket with an ascot. Sophisticated and relaxed. At 0:23, brings two hands up, each holding a glowing module.
 * **Overlay Animation:** Hovering in front of the frozen core are two modular magnetic adapters:
   1. An Amber/Orange Adapter labeled 'PRIVATE' (fed by the repositories marked ✕: billing, snapping into the model).
@@ -48,7 +48,7 @@ Source: the Federated Agents deck, [`federated-agents/index.html`](../../federat
 
 ### Segment 4 (0:30 – 0:40): The Federated Punchline (Code Stays Home)
 
-* **Environment & Lighting:** Cut to a futuristic spaceship command bridge looking out across an expansive starfield. Deep violet and golden nebula rim lighting.
+* **Environment & Lighting:** A futuristic spaceship command bridge looking out across an expansive starfield. Deep violet and golden nebula rim lighting.
 * **The Avatar (Wardrobe & Physicality):** Futuristic fleet commander jacket. At 0:35, brings both hands together in a smooth, confident clasp.
 * **Overlay Animation:** A network map of different companies (Company A, Company B, Company C). Shimmering blue streams flow from each company to a central server, carrying only updates to the blue shared add-on. Each company's private repository stays put with the text 'CODE STAYS HOME'. At 0:37 a question badge pops over the blue streams: 'WHOSE IS IT?'
 * **Spoken Script:**

@@ -253,47 +253,46 @@ Short: a quick whoosh into each cut (0:10, 0:20, 0:30, 0:40), 0.5 s each, and th
 
 ---
 
-## YouTube Studio Metadata
+## YouTube metadata (Long)
 
-**Long version**
+- **Title:** What Is an Attack on Federated Learning?
+- **Description:**
+  Federated learning trains one AI model across many devices while the data stays home. So what happens when one device lies?
 
-Title: What Is an Attack on Federated Learning?
+  Each device trains on its own data and sends back only an update, and a server averages the updates (FedAvg). Plain averaging has a weak spot: a single bad client, called Byzantine, can drag the result anywhere. Two simple attacks show how: sign flipping and Gaussian noise. One defense, Krum, keeps the update closest to the crowd.
 
-Description:
-Federated learning trains one AI model across many devices while the data stays home. So what happens when one device lies?
+  00:00 Your data stays home
+  00:10 How FedAvg works
+  00:30 The catch
+  00:40 Byzantine clients
+  01:00 Two attacks
+  01:40 The Krum defense
+  02:10 The trade-off
+  02:20 Your turn
 
-Each device trains on its own data and sends back only an update, and a server averages the updates (FedAvg). Plain averaging has a weak spot: a single bad client, called Byzantine, can drag the result anywhere. Two simple attacks show how: sign flipping and Gaussian noise. One defense, Krum, keeps the update closest to the crowd.
+  Papers:
+  McMahan et al., AISTATS 2017: https://arxiv.org/abs/1602.05629
+  Blanchard et al., NeurIPS 2017: https://proceedings.neurips.cc/paper/2017/hash/f4b9ec30ad9f68f89b29639786cb62ef-Abstract.html
+  Li et al., AAAI 2019: https://arxiv.org/abs/1811.03761
+  Lamport, Shostak and Pease, 1982: https://doi.org/10.1145/357172.357176
 
-00:00 Your data stays home
-00:10 How FedAvg works
-00:30 The catch
-00:40 Byzantine clients
-01:00 Two attacks
-01:40 The Krum defense
-02:10 The trade-off
-02:20 Your turn
+  An AI avatar of AJ narrates this video. It was made in Google Vids from AJ's own verified face and voice.
 
-Papers:
-McMahan et al., AISTATS 2017: https://arxiv.org/abs/1602.05629
-Blanchard et al., NeurIPS 2017: https://proceedings.neurips.cc/paper/2017/hash/f4b9ec30ad9f68f89b29639786cb62ef-Abstract.html
-Li et al., AAAI 2019: https://arxiv.org/abs/1811.03761
-Lamport, Shostak and Pease, 1982: https://doi.org/10.1145/357172.357176
+  #FederatedLearning #MachineLearning #AISecurity #Privacy #ComputerScience #Programming
+- **Pinned comment:** Would you trust a crowd of strangers' devices to train your AI? Tell me why or why not.
+- **Tags:** federated learning, FedAvg, Byzantine, poisoning attack, sign flipping, Gaussian noise attack, Krum, robust aggregation, machine learning security, privacy, AI for beginners, distributed learning
+- **Settings:** not made for kids; AI use: Yes.
 
-An AI avatar of AJ narrates this video. It was made in Google Vids from AJ's own verified face and voice.
+## YouTube metadata (Short)
 
-#FederatedLearning #MachineLearning #AISecurity #Privacy #ComputerScience #Programming
+- **Title:** What If One Phone Lies?
+- **Description:**
+  Federated learning keeps your data on your phone, but plain averaging lets one bad client drag the model anywhere.
 
-Pinned comment: Would you trust a crowd of strangers' devices to train your AI? Tell me why or why not.
+  An AI avatar of AJ narrates this video, made in Google Vids from his own verified face and voice.
 
-Tags: federated learning, FedAvg, Byzantine, poisoning attack, sign flipping, Gaussian noise attack, Krum, robust aggregation, machine learning security, privacy, AI for beginners, distributed learning
-
-**Short**
-
-Title: What If One Phone Lies?
-
-Description: Federated learning keeps your data on your phone, but plain averaging lets one bad client drag the model anywhere. Full video: (link the long version). An AI avatar of AJ narrates this video, made in Google Vids from his own verified face and voice. #Shorts #FederatedLearning #AISecurity
-
-Upload: tick 'Altered or synthetic content: Yes' in YouTube Studio for both cuts.
+  #Shorts #FederatedLearning #AISecurity
+- **Settings:** not made for kids; AI use: Yes. Link the long version in the description once it is up.
 
 ---
 

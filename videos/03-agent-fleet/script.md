@@ -1,36 +1,49 @@
+<!-- budget: 3900 words -->
 # Video Script: How a Fleet of AI Agents Builds My Software
 
 Production Mode: Mode A (Google Vids, AJ's personal avatar)
 Long version: Landscape 16:9 (1920x1080), 2:30
 Short: Vertical 9:16 (1080x1920), 50 seconds
-Delivery Tone: Friendly behind-the-scenes tour for people who code a little.
+Delivery Tone: Friendly, confident behind-the-scenes tour for people who code a little and for researchers who study AI agents.
+Names: 'klepsydra', 'techne'
 Known names: 'Claude Code', 'GitHub'
-Look: one charcoal t-shirt and two sets (the desk, the control room), the same in every segment.
 On screen: only made-up names and the two public repository links; no private repository, account, email, token or key.
+Palette for every overlay: near-black panel '#0f141a' at 85% opacity with a thin cyan edge '#4cc3d9', off-white text '#eef3f6', orange '#f08a24' for 'needs you', blue '#3d8bfd' for 'working', green '#2fae66' for 'done'. Inter, sentence case. Each item fades or slides in over 0.4 s and stays inside the middle 90% of the frame; in the Short, everything sits between y 192 and y 1320.
+
+The looks, written out in full in every clip's prompt:
+
+- **{study}:** A tidy home developer study at night. The presenter sits at a wide pale oak desk facing the camera. On the desk: a slim white keyboard, a white wireless mouse, a dark blue ceramic mug, and a small potted succulent on the right. A warm desk lamp on the left lights the face with soft golden light, and a cool blue glow from behind rims the shoulders. On a low cabinet behind the presenter one ultrawide monitor shows slow, soft blue rectangles of light drifting gently, fully out of focus, with no words or icons. Behind it, a plain dark wall with one floating shelf of books. Realistic, clean and calm, sharp focus on the face, softly blurred background. Quiet room sound with a faint computer fan.
+- **{control-room}:** A modern control room at night, dim and calm. The presenter stands within arm's reach of a gently curved floor-to-ceiling wall made of large dark glass panels, just behind the right shoulder. The panels are smooth and empty, with thin lines of cyan and amber light along their edges and faint reflections of the room. A polished dark floor catches the glow. A warm key light from the left keeps the face bright and natural, and cool cyan light rims the hair and shoulders. Realistic, spacious and uncluttered, sharp focus on the presenter, softly blurred background. Quiet low hum of equipment.
+- **{desk-shot}:** Locked-off camera at eye level, medium shot from the desk top up, both hands in frame, presenter centered, landscape 16:9.
+- **{desk-close}:** Locked-off camera at eye level, medium close-up from the chest up, presenter slightly left of center with open space on the right, landscape 16:9.
+- **{wall-shot}:** Locked-off camera at eye level, medium-wide shot from the knees up, presenter on the left third facing the camera, with the empty glass panels filling the right two thirds, landscape 16:9.
+- **{desk-tall}:** Locked-off camera at eye level, chest-up vertical framing, presenter centered with open space above the head, portrait 9:16.
+- **{wall-tall}:** Locked-off camera at eye level, waist-up vertical framing, presenter centered low in the frame with empty glass panels above and behind, portrait 9:16.
+- **{outfit}:** The presenter keeps the avatar's own face, hair and build, and wears a relaxed-fit heavyweight charcoal grey cotton crew-neck t-shirt with short sleeves and plain dark jeans, with no logos and no jewelry. Natural blinking, relaxed shoulders, eyes on the camera lens unless told otherwise.
 
 Sources (cited here, never voiced), public READMEs only:
 
-- [ajbarea/klepsydra README](https://github.com/ajbarea/klepsydra#readme). Segments 2, 4 to 8, 12 to 14, S2, S3: the usage bar and a portrait per Claude Code session; the fleet wall with a card per session (status, repo, worktree and branch, last exchange); the status badges (orange 'needs you', blue 'working', green 'done') with sessions that need you first; the orchestrator that keeps the queue file; `fleet/launch.sh` starting an agent from its brief; the resume service resuming a limited session at its reset; CI watch's read-only triage and its line under 'Needs you'; the local-only ledger of tokens and blocked calls.
+- [ajbarea/klepsydra README](https://github.com/ajbarea/klepsydra#readme). Segments 2 to 8, 12 to 14, S2, S3: the usage bar and a portrait per Claude Code session; the fleet wall with a card per session (status, repo, worktree and branch, last exchange); the status badges (orange 'needs you', blue 'working', green 'done') with sessions that need you first; the orchestrator that keeps the queue file; `fleet/launch.sh` starting an agent from its brief; the resume service resuming a limited session at its reset; CI watch's read-only triage and its line under 'Needs you'; the local-only ledger of tokens and blocked calls.
 - [ajbarea/techne README](https://github.com/ajbarea/techne#readme). Segments 9 to 11, S4: `techne:elenchus`, an independent reviewer that reproduces the load-bearing claim, traces every consumer and walks a bug-class rubric; phylax's opt-in guards on `git commit` that block attribution lines.
 
 ## Long version (16:9, 1920x1080)
 
 ### Segment 1 (0:00 – 0:10): The Hook
 
-* **Environment & Lighting:** A tidy home developer desk at night. One ultrawide monitor behind the avatar glows soft blue; a warm desk lamp on the left lights the face. Wooden desk, a mug, a small plant, no brand logos, nothing readable on the monitor. Shallow depth of field, eye-level camera, medium shot, 16:9.
-* **Avatar (Wardrobe & Physicality):** Relaxed-fit heavyweight charcoal crew-neck t-shirt, no logos, no jewelry. Leans back, relaxed, hands folded. At 0:05, gestures to the side as if toward many screens.
-* **Visual Overlay:** Several small terminal windows tile in around the avatar, each with a blinking cursor and a made-up name: 'app-a', 'docs-site', 'api'.
+* **Environment & Lighting:** {study} {desk-shot}
+* **Avatar (Wardrobe & Physicality):** {outfit} Seated, leaning back with hands loosely folded on the desk. At 0:03, unfolds the hands and leans in. At 0:05, sweeps the right hand slowly out to the side with an open palm, as if presenting a whole room.
+* **Visual Overlay:** From 0:01, one every 0.5 s, five small dark terminal windows tile in around the presenter's head and shoulders, never over the face. Each has a blinking cursor and a made-up name: 'app-a', 'docs-site', 'api', 'web', 'tests'.
 * **Spoken Script:**
-  "Right now, several AI coding agents are working on my projects at once. Here's how I keep them from making a mess."
-* **Vocal Direction:** Casual and confident, a little playful on 'making a mess'.
+  "Right now, several AI coding agents are working on my projects at once. Here's how I run them like a team."
+* **Vocal Direction:** Casual and confident. A little proud on 'like a team'.
 
 ---
 
 ### Segment 2 (0:10 – 0:20): One Orchestrator
 
-* **Environment & Lighting:** A dim control room at night: a curved wall of dark glass panels behind the avatar, lit by soft cyan and amber status lights, blank except for what the overlay draws. A warm key light on the face from the left. No brand logos. Eye-level camera, medium-wide shot, 16:9.
-* **Avatar (Wardrobe & Physicality):** Relaxed-fit heavyweight charcoal crew-neck t-shirt, no logos, no jewelry. Stands in front of the glass wall. At 0:12, taps the center panel. At 0:16, sweeps a hand outward to the side panels.
-* **Visual Overlay:** One large card in the center reads 'orchestrator: keeps the to-do list'. Lines run from it to three smaller cards, each holding a short note labeled 'brief'.
+* **Environment & Lighting:** {control-room} {wall-shot}
+* **Avatar (Wardrobe & Physicality):** {outfit} Standing tall, weight even. At 0:12, turns slightly and touches the nearest glass panel with a flat palm. At 0:16, sweeps that hand outward along the wall, then faces the camera again.
+* **Visual Overlay:** At 0:12, one large card lights up on the center panel: 'orchestrator: keeps the to-do list'. At 0:15, three thin cyan lines run out from it to three smaller cards, and a small note labeled 'brief' travels down each line.
 * **Spoken Script:**
   "One orchestrator agent keeps the to-do list. Each task gets a written brief, and a script starts a fresh agent with it."
 * **Vocal Direction:** Clear and even. Stress 'one orchestrator' and 'written brief'.
@@ -39,119 +52,119 @@ Sources (cited here, never voiced), public READMEs only:
 
 ### Segment 3 (0:20 – 0:30): Its Own Copy of the Code
 
-* **Environment & Lighting:** A dim control room at night: a curved wall of dark glass panels behind the avatar, lit by soft cyan and amber status lights, blank except for what the overlay draws. A warm key light on the face from the left. No brand logos. Eye-level camera, medium-wide shot, 16:9.
-* **Avatar (Wardrobe & Physicality):** Relaxed-fit heavyweight charcoal crew-neck t-shirt, no logos, no jewelry. Stands in front of the glass wall. At 0:23, holds both hands apart, palms facing, as if holding two separate boxes.
-* **Visual Overlay:** Each agent card gets its own folder icon with a branch label: 'app-a / fix-login', 'docs-site / new-page'. A caption: 'git worktree = a separate copy of the code on its own branch'.
+* **Environment & Lighting:** {control-room} {wall-shot}
+* **Avatar (Wardrobe & Physicality):** {outfit} Standing, hands relaxed at the sides. At 0:23, raises both empty hands to chest height, palms facing each other and close together. At 0:26, moves the hands apart to shoulder width and holds them there.
+* **Visual Overlay:** At 0:21, three agent cards sit on the panels. At 0:23, each gets a folder icon with its own label: 'app-a / fix-login', 'docs-site / new-page', 'api / add-tests'. At 0:26, a caption along the bottom: 'git worktree = a separate copy of the code on its own branch'.
 * **Spoken Script:**
   "Each agent works in its own repo or git worktree: a separate copy of the code on its own branch."
-* **Vocal Direction:** Plain and patient; say 'worktree' slowly, like a new word.
+* **Vocal Direction:** Plain and patient. Say 'worktree' slowly, as 'WORK-tree', like a new word.
 
 ---
 
 ### Segment 4 (0:30 – 0:40): They Run in the Background
 
-* **Environment & Lighting:** A tidy home developer desk at night. One ultrawide monitor behind the avatar glows soft blue; a warm desk lamp on the left lights the face. Wooden desk, a mug, a small plant, no brand logos, nothing readable on the monitor. Shallow depth of field, eye-level camera, medium shot, 16:9.
-* **Avatar (Wardrobe & Physicality):** Relaxed-fit heavyweight charcoal crew-neck t-shirt, no logos, no jewelry. Seated at the desk. At 0:34, glances over one shoulder at the monitor, then back to the camera.
-* **Visual Overlay:** The terminal windows shrink and slide off screen, still blinking. A caption: 'Claude Code sessions, running in the background'.
+* **Environment & Lighting:** {study} {desk-close}
+* **Avatar (Wardrobe & Physicality):** {outfit} Seated, forearms on the desk. At 0:33, glances over the left shoulder at the glowing monitor. At 0:35, turns back to the lens and raises one index finger beside the face.
+* **Visual Overlay:** At 0:31, the terminal windows slide toward the right edge and stack into one neat column, cursors still blinking. At 0:32, a caption under them: 'Claude Code sessions, running in the background'.
 * **Spoken Script:**
-  "The agents are Claude Code sessions running in the background. So I need one place to see them all."
-* **Vocal Direction:** Matter-of-fact. Slight lift on 'all of them at once'.
+  "Most of the agents are Claude Code sessions running in the background. So I built one place to see them all."
+* **Vocal Direction:** Matter-of-fact, then a slight lift on 'see them all'.
 
 ---
 
 ### Segment 5 (0:40 – 0:50): klepsydra
 
-* **Environment & Lighting:** A tidy home developer desk at night. One ultrawide monitor behind the avatar glows soft blue; a warm desk lamp on the left lights the face. Wooden desk, a mug, a small plant, no brand logos, nothing readable on the monitor. Shallow depth of field, eye-level camera, medium shot, 16:9.
-* **Avatar (Wardrobe & Physicality):** Relaxed-fit heavyweight charcoal crew-neck t-shirt, no logos, no jewelry. Seated at the desk. At 0:43, points up toward the top of the frame where the bar appears.
-* **Visual Overlay:** A thin bar slides across the top of the frame, filling from blue toward yellow, labeled 'usage used'. A row of small round portraits lines up beside it, one per session. A caption: 'klepsydra, open source'.
+* **Environment & Lighting:** {study} {desk-close}
+* **Avatar (Wardrobe & Physicality):** {outfit} Seated, smiling. At 0:43, points straight up with the right index finger and looks up for a moment. At 0:46, brings the hand down and looks back into the lens.
+* **Visual Overlay:** At 0:41, the name 'klepsydra' with 'open source' under it, upper right. At 0:43, a thin bar slides in along the top edge and fills from blue toward yellow, labeled 'usage used'. At 0:46, five small round portraits with colored rings line up beside it, one per session.
 * **Spoken Script:**
   "That's klepsydra, my open-source tool. A thin bar shows how much of my usage limit is used, plus one portrait per session."
-* **Vocal Direction:** Proud but low-key. Pronounce klepsydra 'KLEP-sih-druh'.
+* **Vocal Direction:** Proud and easy. Pronounce klepsydra 'KLEP-sih-druh'.
 
 ---
 
 ### Segment 6 (0:50 – 1:00): The Fleet Wall
 
-* **Environment & Lighting:** A dim control room at night: a curved wall of dark glass panels behind the avatar, lit by soft cyan and amber status lights, blank except for what the overlay draws. A warm key light on the face from the left. No brand logos. Eye-level camera, medium-wide shot, 16:9.
-* **Avatar (Wardrobe & Physicality):** Relaxed-fit heavyweight charcoal crew-neck t-shirt, no logos, no jewelry. Stands in front of the glass wall. At 0:52, mimes a click in the air. At 0:55, opens both hands toward the cards.
-* **Visual Overlay:** The glass wall fills with a grid of cards, one per agent. Each card shows a portrait, a status, a made-up repo and branch such as 'app-a / fix-login', and a one-line last message.
+* **Environment & Lighting:** {control-room} {wall-shot}
+* **Avatar (Wardrobe & Physicality):** {outfit} Standing beside the wall. At 0:52, taps the nearest glass panel once with the right index finger. At 0:54, steps half a pace back and opens both hands toward the wall.
+* **Visual Overlay:** At 0:52, a ripple spreads from the tapped panel. At 0:53, six cards flip up across the glass in a 3 by 2 grid. Each shows a round portrait, a status badge, a made-up repo and branch such as 'app-a / fix-login', and a one-line last message such as 'tests pass, opening the pull request'.
 * **Spoken Script:**
   "Click a portrait and the wall opens. One card per agent: its status, where it works, and its last message."
-* **Vocal Direction:** Bright and clear, like a quick tour.
+* **Vocal Direction:** Bright and clear, like a quick tour. One beat per item in the list.
 
 ---
 
 ### Segment 7 (1:00 – 1:10): Status at a Glance
 
-* **Environment & Lighting:** A dim control room at night: a curved wall of dark glass panels behind the avatar, lit by soft cyan and amber status lights, blank except for what the overlay draws. A warm key light on the face from the left. No brand logos. Eye-level camera, medium-wide shot, 16:9.
-* **Avatar (Wardrobe & Physicality):** Relaxed-fit heavyweight charcoal crew-neck t-shirt, no logos, no jewelry. Stands in front of the glass wall. At 1:02, points to the orange card. At 1:05, points to a blue card. At 1:08, points to a green card.
-* **Visual Overlay:** The cards sort themselves: orange diamond cards with '!' move to the front, labeled 'needs you'; blue circles with '…' read 'working'; green circles with '✓' read 'done'.
+* **Environment & Lighting:** {control-room} {wall-shot}
+* **Avatar (Wardrobe & Physicality):** {outfit} Standing beside the wall, right arm free. At 1:03, points to the upper part of the glass wall. At 1:06, lowers the pointing hand to the middle of the wall. At 1:08, lowers it once more to the lower part, then smiles at the camera.
+* **Visual Overlay:** At 1:01, the cards slide into three rows. At 1:03, the top row glows orange with a diamond '!' badge: 'needs you'. At 1:06, the middle row glows blue with a round '…' badge: 'working'. At 1:08, the bottom row glows green with a round '✓' badge: 'done'.
 * **Spoken Script:**
   "Agents that need me come first. Orange means waiting on me, blue means working, green means done."
 * **Vocal Direction:** Crisp. One beat per color, matched to the pointing.
 
 ---
 
-### Segment 8 (1:10 – 1:20): Back After a Limit
+### Segment 8 (1:10 – 1:20): Right Back to Work
 
-* **Environment & Lighting:** A tidy home developer desk at night. One ultrawide monitor behind the avatar glows soft blue; a warm desk lamp on the left lights the face. Wooden desk, a mug, a small plant, no brand logos, nothing readable on the monitor. Shallow depth of field, eye-level camera, medium shot, 16:9.
-* **Avatar (Wardrobe & Physicality):** Relaxed-fit heavyweight charcoal crew-neck t-shirt, no logos, no jewelry. Seated at the desk. At 1:13, taps a wrist as if checking a watch. At 1:17, opens one palm, relaxed.
-* **Visual Overlay:** One card dims with a label 'usage limit: resets at 3:00 PM'. A small clock spins forward, and the card lights back up: 'resumed'.
+* **Environment & Lighting:** {study} {desk-shot}
+* **Avatar (Wardrobe & Physicality):** {outfit} Seated, relaxed. At 1:13, looks down and taps the bare left wrist twice with two fingers, as if checking a watch. At 1:17, looks up and turns the right palm up with an easy smile.
+* **Visual Overlay:** At 1:11, one agent card sits on the right, dimmed, labeled 'usage limit: resets at 3:00 PM'. At 1:13, a small clock beside it spins forward to 3:00. At 1:16, the card lights up blue: 'resumed'.
 * **Spoken Script:**
-  "When an agent hits a usage limit, a background service resumes it at the reset time. I don't have to babysit it."
-* **Vocal Direction:** Relaxed and a little relieved on 'babysit'.
+  "When an agent reaches its usage limit, a background service resumes it at the reset time. My projects keep moving."
+* **Vocal Direction:** Relaxed and pleased. Land 'keep moving' with a smile.
 
 ---
 
 ### Segment 9 (1:20 – 1:30): A Second Reader
 
-* **Environment & Lighting:** A dim control room at night: a curved wall of dark glass panels behind the avatar, lit by soft cyan and amber status lights, blank except for what the overlay draws. A warm key light on the face from the left. No brand logos. Eye-level camera, medium-wide shot, 16:9.
-* **Avatar (Wardrobe & Physicality):** Relaxed-fit heavyweight charcoal crew-neck t-shirt, no logos, no jewelry. Stands in front of the glass wall. At 1:22, raises one finger. At 1:26, points from one card to a different card.
-* **Visual Overlay:** A change card labeled 'pull request' moves from one agent to a different agent card labeled 'reviewer'. A caption: 'the reviewer did not write this code'.
+* **Environment & Lighting:** {control-room} {wall-shot}
+* **Avatar (Wardrobe & Physicality):** {outfit} Standing, hands together at the waist. At 1:23, raises one index finger. At 1:26, points that finger to the far side of the glass wall, then looks back into the lens.
+* **Visual Overlay:** At 1:21, a card labeled 'pull request' sits beside agent card 'app-a'. At 1:24, it glides across the wall to a different card with a magnifying glass, labeled 'reviewer'. At 1:27, a caption: 'the reviewer did not write this code'.
 * **Spoken Script:**
-  "Agents make mistakes. So before a change merges, a different agent reviews it: one that didn't write the code."
-* **Vocal Direction:** Serious turn. Slow down on 'one that didn't write the code'.
+  "Before a change merges, it gets fresh eyes. A different agent reviews it: one that didn't write the code."
+* **Vocal Direction:** Calm and sure. Slow down on 'one that didn't write the code'.
 
 ---
 
 ### Segment 10 (1:30 – 1:40): What the Reviewer Does
 
-* **Environment & Lighting:** A dim control room at night: a curved wall of dark glass panels behind the avatar, lit by soft cyan and amber status lights, blank except for what the overlay draws. A warm key light on the face from the left. No brand logos. Eye-level camera, medium-wide shot, 16:9.
-* **Avatar (Wardrobe & Physicality):** Relaxed-fit heavyweight charcoal crew-neck t-shirt, no logos, no jewelry. Stands in front of the glass wall. At 1:32, counts one finger. At 1:35, shows two. At 1:38, shows three.
-* **Visual Overlay:** Three checks tick on, one at a time: 'tests the main claim by running it', 'traces what uses the code', 'checks a list of known bug types'.
+* **Environment & Lighting:** {control-room} {wall-shot}
+* **Avatar (Wardrobe & Physicality):** {outfit} Standing, right hand held up beside the shoulder in a loose fist. At 1:33, holds up one finger. At 1:35, two fingers. At 1:37, three fingers.
+* **Visual Overlay:** Three rows appear down the glass, each with a green check that draws itself: at 1:33 'runs the main claim', at 1:35 'traces what uses the code', at 1:37 'checks a list of known bug types'.
 * **Spoken Script:**
-  "It doesn't just read the change. It runs the main claim, traces what uses the code, and checks known bug types."
+  "It does more than read. It runs the main claim, traces what uses the code, and checks known bug types."
 * **Vocal Direction:** Steady, one item per beat, matched to the counting.
 
 ---
 
 ### Segment 11 (1:40 – 1:50): Gates
 
-* **Environment & Lighting:** A tidy home developer desk at night. One ultrawide monitor behind the avatar glows soft blue; a warm desk lamp on the left lights the face. Wooden desk, a mug, a small plant, no brand logos, nothing readable on the monitor. Shallow depth of field, eye-level camera, medium shot, 16:9.
-* **Avatar (Wardrobe & Physicality):** Relaxed-fit heavyweight charcoal crew-neck t-shirt, no logos, no jewelry. Seated at the desk. At 1:44, makes a firm, flat 'stop' hand toward the camera.
-* **Visual Overlay:** A commit card slides toward a gate. The gate reads the message, finds a banned line highlighted in red, and stops it. A caption: 'a check in code, not a request in a prompt'.
+* **Environment & Lighting:** {study} {desk-shot}
+* **Avatar (Wardrobe & Physicality):** {outfit} Seated upright. At 1:44, raises the right hand flat, palm toward the camera, and holds it still for two seconds. At 1:47, lowers it to the desk and nods once.
+* **Visual Overlay:** At 1:41, a card labeled 'commit' slides from the right toward a simple glowing gate. At 1:42, a caption: 'a check in code'. At 1:43, the name 'techne' with 'open source' under it. At 1:45, the gate closes with one line of the card's text highlighted in red.
 * **Spoken Script:**
-  "Then gates: checks in code, not requests in a prompt. My techne plugins can block a commit that carries a banned line."
-* **Vocal Direction:** Firm and plain. Stress 'checks in code'. Pronounce techne 'TEK-nee'.
+  "Then come gates: checks written in code. My techne plugins can block a commit that carries a banned line."
+* **Vocal Direction:** Firm and plain. Stress 'written in code'. Pronounce techne 'TEK-nee'.
 
 ---
 
-### Segment 12 (1:50 – 2:00): Watching CI
+### Segment 12 (1:50 – 2:00): Watching the Checks
 
-* **Environment & Lighting:** A dim control room at night: a curved wall of dark glass panels behind the avatar, lit by soft cyan and amber status lights, blank except for what the overlay draws. A warm key light on the face from the left. No brand logos. Eye-level camera, medium-wide shot, 16:9.
-* **Avatar (Wardrobe & Physicality):** Relaxed-fit heavyweight charcoal crew-neck t-shirt, no logos, no jewelry. Stands in front of the glass wall. At 1:53, points to a red light. At 1:57, points to a list on the side panel.
-* **Visual Overlay:** A row of check lights shows one turning red, labeled 'check failed on GitHub'. A short report card appears, then a new line drops into a to-do list under 'Needs you'.
+* **Environment & Lighting:** {control-room} {wall-shot}
+* **Avatar (Wardrobe & Physicality):** {outfit} Standing beside the wall. At 1:51, points to the upper part of the glass wall. At 1:54, moves the pointing hand down to the middle of the wall. At 1:58, looks at the camera and gives a small nod.
+* **Visual Overlay:** From the start, a row of eight small round lights glows green along the top. At 1:51, one turns red: 'check failed on GitHub'. At 1:54, a short card opens under it: 'cause found'. At 1:57, a new line drops into a list titled 'Needs you'.
 * **Spoken Script:**
-  "When a check fails on GitHub, a watcher spots it. An agent reports the cause, and my to-do file gets a line."
-* **Vocal Direction:** Brisk and clear; land 'my to-do file' with a small nod.
+  "A watcher spots failed checks on GitHub. An agent reports the cause. If one stays red, my to-do file gets a line."
+* **Vocal Direction:** Brisk and clear. Land 'my to-do file' with the nod.
 
 ---
 
 ### Segment 13 (2:00 – 2:10): The Ledger
 
-* **Environment & Lighting:** A tidy home developer desk at night. One ultrawide monitor behind the avatar glows soft blue; a warm desk lamp on the left lights the face. Wooden desk, a mug, a small plant, no brand logos, nothing readable on the monitor. Shallow depth of field, eye-level camera, medium shot, 16:9.
-* **Avatar (Wardrobe & Physicality):** Relaxed-fit heavyweight charcoal crew-neck t-shirt, no logos, no jewelry. Seated at the desk. At 2:03, taps the desk twice, as if tallying.
-* **Visual Overlay:** A small ledger panel slides in with three made-up totals: 'tokens used', 'lines changed', 'blocked actions'. A padlock icon and caption: 'stays on this machine'.
+* **Environment & Lighting:** {study} {desk-shot}
+* **Avatar (Wardrobe & Physicality):** {outfit} Seated, calm. At 2:03, taps the desk twice with two fingers. At 2:06, rests the open right hand flat on the center of the chest.
+* **Visual Overlay:** At 2:01, a slim ledger panel slides in on the right with three made-up totals that count up: 'tokens used', 'lines changed', 'blocked actions'. At 2:06, a small padlock closes beside a caption: 'stays on this machine'.
 * **Spoken Script:**
   "A ledger counts each session's usage and blocked actions, on my own machine. That data never leaves it."
 * **Vocal Direction:** Calm and reassuring. Stress 'never leaves it'.
@@ -160,23 +173,23 @@ Sources (cited here, never voiced), public READMEs only:
 
 ### Segment 14 (2:10 – 2:20): My Job
 
-* **Environment & Lighting:** A tidy home developer desk at night. One ultrawide monitor behind the avatar glows soft blue; a warm desk lamp on the left lights the face. Wooden desk, a mug, a small plant, no brand logos, nothing readable on the monitor. Shallow depth of field, eye-level camera, medium shot, 16:9.
-* **Avatar (Wardrobe & Physicality):** Relaxed-fit heavyweight charcoal crew-neck t-shirt, no logos, no jewelry. Seated at the desk, leaning in. At 2:15, points gently to self.
-* **Visual Overlay:** The orange 'needs you' cards glow softly in a small row along the bottom of the frame.
+* **Environment & Lighting:** {study} {desk-close}
+* **Avatar (Wardrobe & Physicality):** {outfit} Seated, leaning in with forearms on the desk. At 2:12, touches the chest lightly with the fingertips of the right hand. At 2:16, opens that hand toward the camera with a warm smile.
+* **Visual Overlay:** At 2:14, three small orange 'needs you' cards rise in a row along the lower third. At 2:17, each one turns green in turn: 'answered'.
 * **Spoken Script:**
   "My job is the part only a person can do. I choose the work and answer the agents waiting on me."
-* **Vocal Direction:** Warm and honest. A small smile on 'only a person can do'.
+* **Vocal Direction:** Warm and sincere. A small smile on 'only a person can do'.
 
 ---
 
 ### Segment 15 (2:20 – 2:30): Outro
 
-* **Environment & Lighting:** A tidy home developer desk at night. One ultrawide monitor behind the avatar glows soft blue; a warm desk lamp on the left lights the face. Wooden desk, a mug, a small plant, no brand logos, nothing readable on the monitor. Shallow depth of field, eye-level camera, medium shot, 16:9.
-* **Avatar (Wardrobe & Physicality):** Relaxed-fit heavyweight charcoal crew-neck t-shirt, no logos, no jewelry. Seated at the desk, direct eye contact with the camera. At 2:25, raises both eyebrows, inviting an answer.
-* **Visual Overlay:** Two cards slide up: 'klepsydra: github.com/ajbarea/klepsydra' and 'techne: github.com/ajbarea/techne'. A badge: 'Comment below'.
+* **Environment & Lighting:** {study} {desk-shot}
+* **Avatar (Wardrobe & Physicality):** {outfit} Seated, direct eye contact. At 2:22, points down toward the bottom of the frame with one finger. At 2:26, opens both hands toward the camera, eyebrows raised, inviting an answer, and holds a friendly smile to the end.
+* **Visual Overlay:** At 2:21, two cards slide up in the lower third: 'klepsydra: github.com/ajbarea/klepsydra' and 'techne: github.com/ajbarea/techne'. At 2:26, a badge above them: 'Comment below'.
 * **Spoken Script:**
-  "Both tools are open source, linked below. Would you trust a team of AI agents with your code? Tell me why."
-* **Vocal Direction:** Peer-to-peer and curious. End on eye contact.
+  "Both tools are open source, linked below. If you had a team of AI agents, what would you build first?"
+* **Vocal Direction:** Peer to peer and curious. End on eye contact, then a second of quiet.
 
 ---
 
@@ -184,56 +197,56 @@ Sources (cited here, never voiced), public READMEs only:
 
 ### Segment S1 (0:00 – 0:10): The Hook
 
-* **Environment & Lighting:** A tidy home developer desk at night. One ultrawide monitor behind the avatar glows soft blue; a warm desk lamp on the left lights the face. Wooden desk, a mug, a small plant, no brand logos, nothing readable on the monitor. Shallow depth of field, eye-level camera, chest-up vertical framing, 9:16.
-* **Avatar (Wardrobe & Physicality):** Relaxed-fit heavyweight charcoal crew-neck t-shirt, no logos, no jewelry. Leans toward the camera. At 0:05, gestures to the side as if toward many screens.
-* **Visual Overlay:** Small terminal windows tile in around the avatar, each blinking, with made-up names: 'app-a', 'docs-site', 'api'.
+* **Environment & Lighting:** {study} {desk-tall}
+* **Avatar (Wardrobe & Physicality):** {outfit} Seated, already leaning toward the camera. At 0:01, raises both eyebrows. At 0:05, sweeps the right hand out to the side with an open palm, staying inside the frame.
+* **Visual Overlay:** From 0:01, one every 0.4 s, five small dark terminal windows tile in above and beside the head, never over the face, each with a blinking cursor and a made-up name: 'app-a', 'docs-site', 'api', 'web', 'tests'.
 * **Spoken Script:**
-  "Several AI agents are coding for me right now. Here's how I keep them from making a mess."
-* **Vocal Direction:** Fast, punchy hook.
+  "Several AI agents are coding for me right now. Here's how I run them like a team."
+* **Vocal Direction:** Fast, punchy hook from the first word.
 
 ---
 
 ### Segment S2 (0:10 – 0:20): Orchestrator and Worktrees
 
-* **Environment & Lighting:** A dim control room at night: a curved wall of dark glass panels behind the avatar, lit by soft cyan and amber status lights, blank except for what the overlay draws. A warm key light on the face from the left. No brand logos. Eye-level camera, chest-up vertical framing, 9:16.
-* **Avatar (Wardrobe & Physicality):** Relaxed-fit heavyweight charcoal crew-neck t-shirt, no logos, no jewelry. Stands in front of the glass wall. At 0:12, taps the center panel. At 0:16, holds two hands apart like two boxes.
-* **Visual Overlay:** A center card 'orchestrator: keeps the to-do list' sends 'brief' notes to agent cards, each with its own folder and branch.
+* **Environment & Lighting:** {control-room} {wall-tall}
+* **Avatar (Wardrobe & Physicality):** {outfit} Standing. At 0:12, points straight up with the right index finger. At 0:16, holds both empty hands at chest height, palms facing each other, then moves them apart to shoulder width.
+* **Visual Overlay:** At 0:12, a card above the head: 'orchestrator: keeps the to-do list'. At 0:14, three 'brief' notes drop from it to three agent cards. At 0:16, each card gets its own folder and branch, such as 'app-a / fix-login'.
 * **Spoken Script:**
   "One orchestrator keeps the to-do list. Each agent gets a written brief and its own repo or git worktree."
-* **Vocal Direction:** Clear and quick.
+* **Vocal Direction:** Clear and quick. Say 'worktree' as 'WORK-tree'.
 
 ---
 
 ### Segment S3 (0:20 – 0:30): The Wall
 
-* **Environment & Lighting:** A dim control room at night: a curved wall of dark glass panels behind the avatar, lit by soft cyan and amber status lights, blank except for what the overlay draws. A warm key light on the face from the left. No brand logos. Eye-level camera, chest-up vertical framing, 9:16.
-* **Avatar (Wardrobe & Physicality):** Relaxed-fit heavyweight charcoal crew-neck t-shirt, no logos, no jewelry. Stands in front of the glass wall. At 0:23, points to an orange card. At 0:26, points to a blue one. At 0:28, points to a green one.
-* **Visual Overlay:** A grid of agent cards sorts itself: orange 'needs you' first, blue 'working', green 'done'. Caption: 'klepsydra, open source'.
+* **Environment & Lighting:** {control-room} {wall-tall}
+* **Avatar (Wardrobe & Physicality):** {outfit} Standing, right hand held up beside the shoulder in a loose fist. At 0:24, holds up one finger. At 0:26, two fingers. At 0:28, three fingers and a smile.
+* **Visual Overlay:** At 0:21, a grid of six agent cards fills the glass above the head, with 'klepsydra, open source' over it. The cards sort into rows as each color is named: at 0:24 orange 'needs you', at 0:26 blue 'working', at 0:28 green 'done'.
 * **Spoken Script:**
   "My open-source tool, klepsydra, puts every agent on one wall. Orange waits on me, blue is working, green is done."
-* **Vocal Direction:** Bright. Pronounce klepsydra 'KLEP-sih-druh'.
+* **Vocal Direction:** Bright. Pronounce klepsydra 'KLEP-sih-druh'. One beat per color.
 
 ---
 
 ### Segment S4 (0:30 – 0:40): Reviewers and Gates
 
-* **Environment & Lighting:** A tidy home developer desk at night. One ultrawide monitor behind the avatar glows soft blue; a warm desk lamp on the left lights the face. Wooden desk, a mug, a small plant, no brand logos, nothing readable on the monitor. Shallow depth of field, eye-level camera, chest-up vertical framing, 9:16.
-* **Avatar (Wardrobe & Physicality):** Relaxed-fit heavyweight charcoal crew-neck t-shirt, no logos, no jewelry. Seated at the desk. At 0:33, points from one side to the other. At 0:37, makes a firm 'stop' hand.
-* **Visual Overlay:** A pull request passes to a different agent labeled 'reviewer'. Then a commit hits a gate and is stopped, a banned line glowing red.
+* **Environment & Lighting:** {study} {desk-tall}
+* **Avatar (Wardrobe & Physicality):** {outfit} Seated upright. At 0:32, raises one index finger. At 0:36, turns the hand flat, palm toward the camera, and holds it still for two seconds.
+* **Visual Overlay:** At 0:31, a 'pull request' card glides from one agent card to a different one labeled 'reviewer', which adds a green check. At 0:36, a 'commit' card meets a glowing gate, and one line on it lights up red.
 * **Spoken Script:**
-  "Before code merges, a different agent reviews it. And gates in code block commits that break my rules."
-* **Vocal Direction:** Firm and clear on 'different agent' and 'gates in code'.
+  "Before code merges, a different agent reviews it. And automatic checks block commits that break my rules."
+* **Vocal Direction:** Firm and clear on 'different agent' and 'automatic checks'.
 
 ---
 
 ### Segment S5 (0:40 – 0:50): Your Turn
 
-* **Environment & Lighting:** A tidy home developer desk at night. One ultrawide monitor behind the avatar glows soft blue; a warm desk lamp on the left lights the face. Wooden desk, a mug, a small plant, no brand logos, nothing readable on the monitor. Shallow depth of field, eye-level camera, chest-up vertical framing, 9:16.
-* **Avatar (Wardrobe & Physicality):** Relaxed-fit heavyweight charcoal crew-neck t-shirt, no logos, no jewelry. Seated at the desk, leaning in with direct eye contact. At 0:45, warm, open smile.
-* **Visual Overlay:** A badge slides in: 'Comment below'. Small terminal windows named 'app-a', 'docs-site' and 'api' faintly reappear behind the avatar, ready to loop.
+* **Environment & Lighting:** {study} {desk-tall}
+* **Avatar (Wardrobe & Physicality):** {outfit} Seated, leaning in with direct eye contact. At 0:43, opens both hands toward the camera. At 0:46, a warm, open smile, still leaning toward the camera to the end.
+* **Visual Overlay:** At 0:44, a badge above the head: 'Comment below'. At 0:47, the terminal windows 'app-a', 'docs-site' and 'api' start to tile back in, as at the opening, so the Short loops.
 * **Spoken Script:**
-  "Would you trust a team of AI agents with your code? Tell me why or why not, below."
-* **Vocal Direction:** Warm and curious. End on eye contact, so the loop hands off to 'Several AI agents are coding for me'.
+  "If you had a team of AI agents, what would you build first? Tell me below."
+* **Vocal Direction:** Warm and curious. End on a rising note, so the loop runs into the opening line.
 
 ---
 
@@ -245,48 +258,52 @@ Instrumental only, 30 seconds, seamless loop. 96 BPM, key of A minor. Clean elec
 
 ## Transitions & SFX Schedule
 
-Long version: a soft digital whoosh on each cut between the desk and the control room (0.6 s, centered on the cut). A quiet UI blip as each status color is named (1:02, 1:05, 1:08). A low gate 'clunk' as the commit is stopped (about 1:46). A light chime when the outro links appear (about 2:25).
+Long version: a soft digital whoosh on each cut between the desk and the control room (0.6 s, centered on the cut). A quiet UI blip as each status color is named (1:03, 1:06, 1:08). A low gate 'clunk' as the gate closes (1:45). A light chime when the outro links appear (2:21).
 
 Short: a quick whoosh into each cut (0:10, 0:20, 0:30, 0:40), 0.5 s each, and the loop bed carries 0:50 back to 0:00.
 
 ---
 
-## YouTube Studio Metadata
+## YouTube metadata (Long)
 
-**Long version**
+- **Title:** How a Fleet of AI Agents Builds My Software
+- **Description:**
+  Several AI coding agents work on my projects at once. Here is how I run them like a team.
 
-Title: How a Fleet of AI Agents Builds My Software
+  One orchestrator keeps the to-do list and starts each agent from a written brief. Each agent works in its own repo or git worktree. klepsydra, my open-source tool, shows every agent on one wall, with the ones waiting on me first. Before a change merges, a different agent reviews it, and gates from techne, my open-source plugins, block commits that break my rules.
 
-Description:
-Several AI coding agents work on my projects at once. Here is how I keep them in line.
+  00:00 Several agents at once
+  00:10 One orchestrator
+  00:40 The fleet wall
+  01:20 Reviewers and gates
+  02:00 The ledger and my job
+  02:20 Your turn
 
-One orchestrator keeps the to-do list and starts each agent from a written brief. Each agent works in its own repo or git worktree. My open-source tool klepsydra shows every agent on one wall, with the ones waiting on me first. Before a change merges, a different agent reviews it, and gates in code block commits that break my rules.
+  klepsydra: https://github.com/ajbarea/klepsydra
+  techne: https://github.com/ajbarea/techne
+  Research AI agents or AI safety? Come build with me: open an issue on GitHub.
 
-00:00 Several agents at once
-00:10 One orchestrator
-00:40 The fleet wall
-01:20 Reviewers and gates
-02:00 The ledger and my job
-02:20 Your turn
+  An AI avatar of AJ narrates this video. It was made in Google Vids from AJ's own verified face and voice, and the music is AI-generated.
 
-klepsydra: https://github.com/ajbarea/klepsydra
-techne: https://github.com/ajbarea/techne
+  #AIagents #AIsafety #ClaudeCode #DevTools #OpenSource
+- **Pinned comment:** If you had a team of AI agents, what would you build first?
+- **Tags:** AI agents, AI safety, Claude Code, coding agents, multi-agent, orchestrator, git worktree, AI code review, developer tools, open source, klepsydra, techne
+- **Settings:** not made for kids; AI use: Yes.
 
-An AI avatar of AJ narrates this video. It was made in Google Vids from AJ's own verified face and voice.
+## YouTube metadata (Short)
 
-#AIagents #ClaudeCode #DevTools #OpenSource #SoftwareEngineering #Programming
+- **Title:** My AI Agents Code While I Watch One Wall
+- **Description:**
+  One orchestrator, a brief per agent, a different agent to review, and gates in code. klepsydra is my open-source tool that shows them all.
 
-Pinned comment: Would you trust a team of AI agents with your code? Tell me why or why not. klepsydra: https://github.com/ajbarea/klepsydra
+  klepsydra: https://github.com/ajbarea/klepsydra
+  techne, my open-source plugins with the gates: https://github.com/ajbarea/techne
 
-Tags: AI agents, Claude Code, coding agents, multi-agent, orchestrator, git worktree, code review, AI code review, developer tools, open source, klepsydra, techne
+  An AI avatar of AJ narrates this video. It was made in Google Vids from AJ's own verified face and voice, and the music is AI-generated.
 
-**Short**
-
-Title: My AI Agents Code While I Watch One Wall
-
-Description: One orchestrator, an agent per repo, a different agent to review, and gates in code. Full video: (link the long version). An AI avatar of AJ narrates this video, made in Google Vids from his own verified face and voice. #Shorts #AIagents #ClaudeCode
-
-Upload: tick 'Altered or synthetic content: Yes' in YouTube Studio for both cuts.
+  #AIagents #AIsafety #ClaudeCode
+- **Pinned comment:** If you had a team of AI agents, what would you build first?
+- **Settings:** not made for kids; AI use: Yes. Link the long version in the description once it is up.
 
 ---
 

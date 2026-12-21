@@ -19,3 +19,13 @@ Produced on 2026-12-13 (made public 2026-12-15) from [script.md](script.md) (`--
 - **Transcript gate:** `final.mp4` passed `transcript_gate.py` (`101/101` words heard word-for-word with `--alias "chromatested=Chroma tested" --alias evols=evals --alias evils=evals`; `small.en` verified `evals` on the raw take).
 - **Friction log:** [friction-12-13.md](friction-12-13.md).
 - **YouTube:** uploaded **Unlisted** at <https://youtube.com/shorts/YWx3sM2AOnU> (`UCn2xGKkcyvjeoh4k_lW3QOw`, `@AJBarea`), category `Science & Technology`, Related video linked to Video 09 (*I Fire My AI Manager Every Few Hours (On Purpose)*), not made for kids, **Altered or synthetic content: Yes**, no paid promotion, 12 tags added, 4 hashtags (`#Shorts #AIagents #ContextRot #ClaudeCode`), sources listed one per line, hook line `107` chars (`<= 150`), and pinned comment posted and pinned by `@AJBarea`. `make videos-verify ID=YWx3sM2AOnU AI=1` reports `PASS` on `description`, `chapters`, and `AI label` (only `thumbnail` remains `auto frame 2`, expected before a phone-app custom frame).
+
+## Audience, read on day 6
+
+From YouTube Studio on 21 Dec 2026, about 2:35 PM, since publication.
+
+| Views | Engaged views | Average view duration | Stayed to watch (feed) | Likes | Comments | Subscribers gained |
+|---|---|---|---|---|---|---|
+| 125 | 78 | 0:23 of 0:40 (58%) | 69.6% | 1 | 1, not opened | 0 |
+
+The 7-day mark is 22 Dec, 8:06 AM.

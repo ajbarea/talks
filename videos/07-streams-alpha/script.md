@@ -117,7 +117,7 @@ Sources (cited here, never voiced):
   "I can zoom from the whole day to the last two hours, then point at any river to see what that agent was doing, and for how long."
 * **Vocal Direction:** Bright and engaged, like showing off a favorite feature. Stress 'any river'.
 
-*Screen insert D (8 s, `insert-D-point-for-detail.mp4`): the last two hours, the cursor resting on one river after another as each card opens.*
+*Screen insert D (8 s, `insert-D-point-for-detail.mp4`): the cursor moves over the last two hours and ends on Athena's card.*
 
 ---
 
@@ -173,10 +173,10 @@ Each cut into and out of a screen insert: a soft water swell, 0.8 s, half before
 
 | Insert | From | Crop (w x h, x, y), then scaled to 1920x1080 |
 |---|---|---|
-| A, after Segment 2 | 0:03.5 to 0:11.5 | 1408x792, x glides 0 to 510, y 24 |
-| B, after Segment 3 | 0:16 to 0:24 | 1408x792, x 300, y 24 |
+| A, after Segment 2 | 0:00 to 0:03.9, slowed to 8 s | 1408x792, x glides 0 to 510, y 24 |
+| B, after Segment 3 | 0:16.5 to 0:24.5 | 1408x792, x 300, y 24 |
 | C, after Segment 4 | 0:30 to 0:36 | 1052x592, x 866, y 232 |
-| D, after Segment 8 | 0:55 to 1:03 | 1226x690, x 680, y 150 |
+| D, after Segment 8 | 0:56 to 1:04 | 1226x690, x 680, y 150 |
 
 - The four inserts are cut and checked: `Desktop\Streams video\insert-A` to `insert-D`.
 - Overlays, drawn locally with `overlay.py`: the title (Segment 2), color chips (3), counters (4), trust card (5), loop (6), two portraits from klepsydra's own art (7), hover card (8), end card (9).

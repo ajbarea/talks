@@ -13,7 +13,7 @@ Palette for every overlay: near-black panel '#0f141a' at 85% opacity with a thin
 The looks, written out in full in every clip's prompt:
 
 - **{study}:** A tidy home developer study at night. The presenter sits at a wide pale oak desk facing the camera. On the desk: a slim white keyboard, a white wireless mouse, a dark blue ceramic mug, and a small potted succulent on the right. A warm desk lamp on the left lights the face with soft golden light, and a cool blue glow from behind rims the shoulders. On a low cabinet behind the presenter one ultrawide monitor shows slow, soft blue rectangles of light drifting gently, fully out of focus, with no words or icons. Behind it, a plain dark wall with one floating shelf of books. Realistic, clean and calm, sharp focus on the face, softly blurred background. Quiet room sound with a faint computer fan.
-- **{control-room}:** A modern control room at night, dim and calm. The presenter stands within arm's reach of a gently curved floor-to-ceiling wall made of large dark glass panels, just behind the right shoulder. The panels are smooth and empty, with thin lines of cyan and amber light along their edges and faint reflections of the room. A polished dark floor catches the glow. A warm key light from the left keeps the face bright and natural, and cool cyan light rims the hair and shoulders. Realistic, spacious and uncluttered, sharp focus on the presenter, softly blurred background. Quiet low hum of equipment.
+- **{control-room}:** A modern control room at night, dim and calm. The presenter stands within arm's reach of a gently curved floor-to-ceiling wall made of large dark glass panels, just behind the presenter's left shoulder. The panels are smooth and empty, with thin lines of cyan and amber light along their edges and faint reflections of the room. A polished dark floor catches the glow. A warm key light from the left keeps the face bright and natural, and cool cyan light rims the hair and shoulders. Realistic, spacious and uncluttered, sharp focus on the presenter, softly blurred background. Quiet low hum of equipment.
 - **{desk-shot}:** Locked-off camera at eye level, medium shot from the desk top up, both hands in frame, presenter centered, landscape 16:9.
 - **{desk-close}:** Locked-off camera at eye level, medium close-up from the chest up, presenter slightly left of center with open space on the right, landscape 16:9.
 - **{wall-shot}:** Locked-off camera at eye level, medium-wide shot from the knees up, presenter on the left third facing the camera, with the empty glass panels filling the right two thirds, landscape 16:9.
@@ -42,7 +42,7 @@ Sources (cited here, never voiced), public READMEs only:
 ### Segment 2 (0:10 – 0:20): One Orchestrator
 
 * **Environment & Lighting:** {control-room} {wall-shot}
-* **Avatar (Wardrobe & Physicality):** {outfit} Standing tall, weight even. At 0:12, turns slightly and touches the nearest glass panel with a flat palm. At 0:16, sweeps that hand outward along the wall, then faces the camera again.
+* **Avatar (Wardrobe & Physicality):** {outfit} Standing tall, weight even. At 0:12, turns slightly and touches the nearest glass panel with the left palm. At 0:16, sweeps that hand outward along the wall, then faces the camera again.
 * **Visual Overlay:** At 0:12, one large card lights up on the center panel: 'orchestrator: keeps the to-do list'. At 0:15, three thin cyan lines run out from it to three smaller cards, and a small note labeled 'brief' travels down each line.
 * **Spoken Script:**
   "One orchestrator agent keeps the to-do list. Each task gets a written brief, and a script starts a fresh agent with it."
@@ -86,7 +86,7 @@ Sources (cited here, never voiced), public READMEs only:
 ### Segment 6 (0:50 – 1:00): The Fleet Wall
 
 * **Environment & Lighting:** {control-room} {wall-shot}
-* **Avatar (Wardrobe & Physicality):** {outfit} Standing beside the wall. At 0:52, taps the nearest glass panel once with the right index finger. At 0:54, steps half a pace back and opens both hands toward the wall.
+* **Avatar (Wardrobe & Physicality):** {outfit} Standing beside the wall. At 0:52, taps the nearest glass panel once with the left index finger. At 0:54, steps half a pace back and opens both hands toward the wall.
 * **Visual Overlay:** At 0:52, a ripple spreads from the tapped panel. At 0:53, six cards flip up across the glass in a 3 by 2 grid. Each shows a round portrait, a status badge, a made-up repo and branch such as 'app-a / fix-login', and a one-line last message such as 'tests pass, opening the pull request'.
 * **Spoken Script:**
   "Click a portrait and the wall opens. One card per agent: its status, where it works, and its last message."
@@ -97,8 +97,8 @@ Sources (cited here, never voiced), public READMEs only:
 ### Segment 7 (1:00 – 1:10): Status at a Glance
 
 * **Environment & Lighting:** {control-room} {wall-shot}
-* **Avatar (Wardrobe & Physicality):** {outfit} Standing beside the wall, right arm free. At 1:03, points to the upper part of the glass wall. At 1:06, lowers the pointing hand to the middle of the wall. At 1:08, lowers it once more to the lower part, then smiles at the camera.
-* **Visual Overlay:** At 1:01, the cards slide into three rows. At 1:03, the top row glows orange with a diamond '!' badge: 'needs you'. At 1:06, the middle row glows blue with a round '…' badge: 'working'. At 1:08, the bottom row glows green with a round '✓' badge: 'done'.
+* **Avatar (Wardrobe & Physicality):** {outfit} Standing beside the wall, left arm free. At 1:03, points with the left hand to the upper part of the glass wall. At 1:05, lowers the pointing hand to the middle of the wall. At 1:07, lowers it once more to the lower part, then smiles at the camera.
+* **Visual Overlay:** At 1:01, the cards slide into three rows. At 1:03, the top row glows orange with a diamond '!' badge: 'needs you'. At 1:05, the middle row glows blue with a round '…' badge: 'working'. At 1:07, the bottom row glows green with a round '✓' badge: 'done'.
 * **Spoken Script:**
   "Agents that need me come first. Orange means waiting on me, blue means working, green means done."
 * **Vocal Direction:** Crisp. One beat per color, matched to the pointing.
@@ -119,7 +119,7 @@ Sources (cited here, never voiced), public READMEs only:
 ### Segment 9 (1:20 – 1:30): A Second Reader
 
 * **Environment & Lighting:** {control-room} {wall-shot}
-* **Avatar (Wardrobe & Physicality):** {outfit} Standing, hands together at the waist. At 1:23, raises one index finger. At 1:26, points that finger to the far side of the glass wall, then looks back into the lens.
+* **Avatar (Wardrobe & Physicality):** {outfit} Standing, hands together at the waist. At 1:23, raises the left index finger. At 1:26, points that finger to the far side of the glass wall, then looks back into the lens.
 * **Visual Overlay:** At 1:21, a card labeled 'pull request' sits beside agent card 'app-a'. At 1:24, it glides across the wall to a different card with a magnifying glass, labeled 'reviewer'. At 1:27, a caption: 'the reviewer did not write this code'.
 * **Spoken Script:**
   "Before a change merges, it gets fresh eyes. A different agent reviews it: one that didn't write the code."
@@ -152,7 +152,7 @@ Sources (cited here, never voiced), public READMEs only:
 ### Segment 12 (1:50 – 2:00): Watching the Checks
 
 * **Environment & Lighting:** {control-room} {wall-shot}
-* **Avatar (Wardrobe & Physicality):** {outfit} Standing beside the wall. At 1:51, points to the upper part of the glass wall. At 1:54, moves the pointing hand down to the middle of the wall. At 1:58, looks at the camera and gives a small nod.
+* **Avatar (Wardrobe & Physicality):** {outfit} Standing beside the wall. At 1:51, points with the left hand to the upper part of the glass wall. At 1:54, moves the pointing hand down to the middle of the wall. At 1:58, looks at the camera and gives a small nod.
 * **Visual Overlay:** From the start, a row of eight small round lights glows green along the top. At 1:51, one turns red: 'check failed on GitHub'. At 1:54, a short card opens under it: 'cause found'. At 1:57, a new line drops into a list titled 'Needs you'.
 * **Spoken Script:**
   "A watcher spots failed checks on GitHub. An agent reports the cause. If one stays red, my to-do file gets a line."
@@ -231,8 +231,8 @@ Sources (cited here, never voiced), public READMEs only:
 ### Segment S4 (0:30 – 0:40): Reviewers and Gates
 
 * **Environment & Lighting:** {study} {desk-tall}
-* **Avatar (Wardrobe & Physicality):** {outfit} Seated upright. At 0:32, raises one index finger. At 0:36, turns the hand flat, palm toward the camera, and holds it still for two seconds.
-* **Visual Overlay:** At 0:31, a 'pull request' card glides from one agent card to a different one labeled 'reviewer', which adds a green check. At 0:36, a 'commit' card meets a glowing gate, and one line on it lights up red.
+* **Avatar (Wardrobe & Physicality):** {outfit} Seated upright. At 0:32, raises one index finger. At 0:35, turns the hand flat, palm toward the camera, and holds it still for two seconds.
+* **Visual Overlay:** At 0:31, a 'pull request' card glides from one agent card to a different one labeled 'reviewer', which adds a green check. At 0:35, a 'commit' card meets a glowing gate, and one line on it lights up red.
 * **Spoken Script:**
   "Before code merges, a different agent reviews it. And automatic checks block commits that break my rules."
 * **Vocal Direction:** Firm and clear on 'different agent' and 'automatic checks'.
@@ -258,7 +258,7 @@ Instrumental only, 30 seconds, seamless loop. 96 BPM, key of A minor. Clean elec
 
 ## Transitions & SFX Schedule
 
-Long version: a soft digital whoosh on each cut between the desk and the control room (0.6 s, centered on the cut). A quiet UI blip as each status color is named (1:03, 1:06, 1:08). A low gate 'clunk' as the gate closes (1:45). A light chime when the outro links appear (2:21).
+Long version: a soft digital whoosh on each cut between the desk and the control room (0.6 s, centered on the cut). A quiet UI blip as each status color is named (1:03, 1:05, 1:07). A low gate 'clunk' as the gate closes (1:45). A light chime when the outro links appear (2:21).
 
 Short: a quick whoosh into each cut (0:10, 0:20, 0:30, 0:40), 0.5 s each, and the loop bed carries 0:50 back to 0:00.
 

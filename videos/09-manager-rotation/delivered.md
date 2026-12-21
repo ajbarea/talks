@@ -1,4 +1,4 @@
-<!-- budget: 900 words -->
+<!-- budget: 1050 words -->
 # I Fire My AI Manager Every Few Hours (as delivered)
 
 What the Short says and shows. Sections run oldest first: v2 was the first upload, v3 the recut below and the public one. It was made on 2026-12-07 from [script.md](script.md) and uploaded Unlisted: <https://youtube.com/shorts/v0u94nUWJe8>. This file is a record, not a recording script, so the script lint skips it.
@@ -43,3 +43,13 @@ python3 $G/assemble.py --video cut.mkv --out final-v3.mp4 --band bands/s1@0 --ba
 
 `--lufs -13.4` lands at -14.7 after the peak limiter, matching v2.
 </details>
+
+## Audience, read on day 13
+
+From YouTube Studio on 21 Dec 2026, about 2:35 PM, since publication.
+
+| Views | Engaged views | Average view duration | Stayed to watch (feed) | Likes | Comments | Subscribers gained |
+|---|---|---|---|---|---|---|
+| 56 | 34 | 0:25 of 0:40 (63%) | 67.4% | 2 | 1, not opened | 0 |
+
+This is the overdue 7-day reading, taken at 13 days, so do not compare it with a true 7-day number.

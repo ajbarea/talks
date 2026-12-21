@@ -92,7 +92,7 @@ Sources (cited here, never voiced):
 * **Avatar (Wardrobe & Physicality):** {outfit} Seated upright, right hand raised to chest height, left hand resting out of view. At 1:19, pinches the thumb and index finger as if holding a small handle and slides that hand slowly from the left side of the frame to the right side. At 1:22, brings both hands up in front of the chest and moves the flat palms toward each other until a small gap is left.
 * **Visual Overlay:** None.
 * **Spoken Script:**
-  "One little bar floats on top of everything. It shows how much of each AI plan I've used and which is next. I can drag it anywhere, or shrink it to one line."
+  "A small bar floats above everything. It shows how much of each AI plan I've used and which is next. I can drag it anywhere, or shrink it to one line."
 * **Vocal Direction:** Light and practical, like sharing a favorite shortcut. A short pause after 'which is next'.
 
 *Screen insert E (7 s, `insert-E-floating-meter.mp4`): the meter in full, one menu click makes it compact, then the cursor drags it around by its handle.*

@@ -7,7 +7,7 @@ It's Claude Opus 5.5, one of Anthropic's top models. It still checked the wrong 
 
 That's the skill senior engineers pass down. Interns learn from seniors, become seniors, and teach the next class. That's how the pipeline is supposed to work.
 
-Stanford's payroll study found employment for software developers aged 22 to 25 is 19% below where it would be had it kept pace with less AI-exposed peers, mostly because companies are hiring fewer young people.
+Stanford's payroll study found employment for workers aged 22 to 25 in the most AI-exposed occupations is 19% below where it would be had it kept pace with less exposed peers, mostly because companies are hiring fewer young people.
 
 If we stop hiring juniors, who becomes the senior engineer who catches the model's mistake in five years?
 

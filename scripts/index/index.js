@@ -56,7 +56,7 @@
     el.addEventListener("mousedown", (e) => {
       const cover = e.target.closest(".cover");
       const s = e.target.closest(".talk");
-      // Allow the centered cover to accept focus naturally on click/activation
+      // The centered cover may take focus
       if (cover && s && slides.indexOf(s) === nearest()) return;
       if (e.target.closest(".cover, button")) e.preventDefault();
     });

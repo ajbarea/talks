@@ -79,10 +79,9 @@ def parse_script_text(raw_text: str) -> list[tuple[str, str]]:
                 curr_lines = []
             curr_title = line[3:].strip()
             continue
-        # Skip markdown top headings or HTML comment lines
         if line.startswith("#") or line.startswith("<!--") or line.endswith("-->"):
             continue
-        # Strip click markers (▶) and collapse multiple whitespace
+        # ▶ marks a click in the script; it is not spoken
         cleaned = line.replace("▶", "").strip()
         cleaned = re.sub(r"\s+", " ", cleaned)
         if cleaned:
@@ -143,14 +142,12 @@ def find_keryx_command(root: pathlib.Path | None = None) -> list[str] | None:
     if keryx_bin := os.environ.get("KERYX_BIN"):
         return [keryx_bin]
 
-    # Check sibling checkout (and main checkout's sibling when running from a git worktree)
     base = (ROOT if root is None else root).resolve()
     if shutil.which("uv"):
         for sibling_keryx in _keryx_checkout_dirs(base):
             if sibling_keryx.is_dir() and (sibling_keryx / "pyproject.toml").is_file():
                 return ["uv", "run", "--project", str(sibling_keryx), "keryx"]
 
-    # Check PATH binary
     which_keryx = shutil.which("keryx")
     if which_keryx:
         return [which_keryx]
@@ -335,7 +332,6 @@ def main(argv: list[str] | None = None) -> int:
     if not voice:
         voice = DEFAULT_KERYX_VOICE if engine == "keryx" else DEFAULT_EDGE_VOICE
 
-    # Save spoken text reference
     spoken_text = "\n\n".join(f"## {title}\n{text}" for title, text in slides)
     (talk_dir / "spoken_script.txt").write_text(spoken_text + "\n", encoding="utf-8")
 
@@ -360,7 +356,6 @@ def main(argv: list[str] | None = None) -> int:
         slide_files = [to_wav(f, tmp_dir / f"slide_{i:03d}_24k.wav") for i, f in enumerate(slide_files, 1)]
         slide_durations = [get_duration(f) for f in slide_files]
 
-        # Prepare silence assets
         silence_03 = tmp_dir / "silence_03.wav"
         silence_04 = tmp_dir / "silence_04.wav"
         subprocess.run(
@@ -382,7 +377,6 @@ def main(argv: list[str] | None = None) -> int:
             chime_dur = get_duration(chime_file)
             shutil.copy(chime_file, talk_dir / "slide_chime.wav")
 
-        # Assemble concatenation list for ffmpeg concat demuxer
         concat_list = tmp_dir / "concat_list.txt"
         with open(concat_list, "w", encoding="utf-8") as cl:
             for idx, slide_file in enumerate(slide_files, 1):
@@ -395,7 +389,6 @@ def main(argv: list[str] | None = None) -> int:
                         cl.write(f"file '{silence_03}'\n")
                 cl.write(f"file '{slide_file}'\n")
 
-        # Concatenate audio into final file
         codec_args = ["-c:a", "libmp3lame", "-b:a", "128k"] if out_audio.suffix == ".mp3" else []
         subprocess.run(
             ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), *codec_args, str(out_audio)],
@@ -403,7 +396,6 @@ def main(argv: list[str] | None = None) -> int:
             capture_output=True,
         )
 
-        # Generate synced WebVTT
         vtt_content = build_vtt_cues(
             slides=slides,
             slide_durations=slide_durations,

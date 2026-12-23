@@ -30,9 +30,9 @@ NOT_TALKS = {"vendor", "shared", "scripts", "tests"}
 MARK = ".talks-site"
 #: A talk folder's notes (README.md) and scripts stay in the repository.
 SKIP = shutil.ignore_patterns("*.py", "__pycache__", "*.md", "talk.json")
-#: The links a talk may name, in the order the index shows them, with their labels.
 # WCAG G201: the name says the link leaves in a new tab, after the visible label.
 NEW_TAB = ", opens in a new tab"
+#: The links a talk may name, in the order the index shows them, with their labels.
 LINKS = {"code": "Code on GitHub", "docs": "Docs site", "video": "Video"}
 
 

@@ -22,11 +22,11 @@ The numbers on the slides come from `federated-agents/data/readings.js`, which t
 2. Choose File > Import slides > Upload, pick the built .pptx, and select all six slides. Leave "Keep original theme" unticked, so the slides take the deck's own theme.
 3. Delete the old "AJ Barea" slide and the placeholder, or, on a later import, the six slides imported before. The new slides replace them.
 
-Touch no other slide: the title slide, the other trainees' slots and the theme belong to the organizers and the cohort.
+Import them by January 6, 2027. Touch no other slide: the title slide, the other trainees' slots and the theme belong to the organizers and the cohort.
 
 ## Refresh in January
 
-The slides follow the research plan as it stood on December 16, 2026 (the RPA one-pager: papers PR #174, `rpa/one-pager.md`). Before the talk:
+The slides follow the research plan as it stood on December 16, 2026. Before the talk:
 
 - Slide 6: if the talk date moves, change `TALK_DAY` in `build.py`; the "Today" marker and the filled dots follow.
 - Slide 1: if a final title is chosen, put it in `TALK` in `build.py` and in the script's first heading.

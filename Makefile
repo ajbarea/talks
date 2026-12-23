@@ -1,6 +1,6 @@
 # Every talk is a folder holding an index.html; `site` lays them all out as one Pages site.
 # SPHRAGIS points at a sphragis checkout for the talks whose figures come from it.
-.PHONY: help setup lint fix test videos-check videos-verify script-length figures figures-check qr qr-check fonts slides-script slides-check render exports editable site serve site-check tts check
+.PHONY: help setup lint fix zizmor actionlint test videos-check videos-verify script-length figures figures-check qr qr-check fonts slides-script slides-check render exports editable site serve site-check tts check
 
 # A techne checkout beside this one, or beside the main checkout from a worktree; with
 # neither, the plain path, so the error names the file that is missing.
@@ -25,6 +25,12 @@ lint:              ## Ruff, check and format
 
 fix:               ## Ruff, fixing what it can
 	uv run ruff check --fix . && uv run ruff format .
+
+zizmor:            ## Security scan of .github/workflows/; set GH_TOKEN for the online audits
+	uv run zizmor .github/workflows/
+
+actionlint:        ## Lint .github/workflows/
+	uv run actionlint
 
 test:              ## Run the tests
 	uv run pytest -q
@@ -92,4 +98,4 @@ site-check: slides-script ## Drive the built index page in Chromium: the cover f
 	@test -f _site/index.html || { echo "no _site/index.html; run make site first" >&2; exit 1; }
 	$(B) python scripts/site_check.py _site
 
-check: lint test figures-check qr-check slides-check exports site site-check   ## Everything CI runs
+check: lint zizmor actionlint test figures-check qr-check slides-check exports site site-check   ## Everything CI runs

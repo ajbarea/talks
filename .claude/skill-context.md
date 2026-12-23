@@ -30,12 +30,12 @@ checkouts of sphragis and csci739-qfl-privacy.
 - `make script-length`: needs node
 - `make qr-check`, `make fonts`
 - `make figures-check`: needs `SPHRAGIS` and `QFL`; `MAKESENSE` is private, and CI skips that one
-- `make test`: pytest; tests skip without ffmpeg, `SPHRAGIS`, `QFL` or `MAKESENSE`
+- `make test`: pytest; tests skip without node, ffmpeg, `SPHRAGIS`, `QFL` or `MAKESENSE`
 
 ### Drives Chromium
 
-- `make slides-check`, `make exports`, `make site`, `make site-check`, in that order; `make check`
-  runs everything
+- `make slides-check`, `make exports`, `make site` (no browser, but `site-check` reads its output),
+  `make site-check`, in that order; `make check` runs everything
 
 ### do_not_run
 
@@ -48,8 +48,8 @@ checkouts of sphragis and csci739-qfl-privacy.
 - workflows: `.github/workflows/site.yml` (check, then a Pages deploy on main; also daily),
   `.github/workflows/workflow-lint.yml` (zizmor, actionlint)
 - referenced configs: `pyproject.toml`, `uv.lock`, `Makefile`, `scripts/fonts.conf`
-- hand-moved pins: the two techne checkouts and the uv version with its hash; Dependabot bumps the
-  actions and the Python packages
+- hand-moved pins: the two techne checkouts, the uv version with its hash, and the playwright version;
+  Dependabot bumps the actions and the packages in `uv.lock`
 - tool error markers: `ruff`, `FAILED` / `passed` (pytest), `BLOCK` / `WARN` (graphe:slides gates),
   `zizmor`, `actionlint`
 

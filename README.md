@@ -98,7 +98,8 @@ talk, the PowerPoint and PDF exports, and the site layout. CI runs it on every p
 `main`, and daily, since a talk's figures can go stale through a change in another repository.
 A run on `main` that passes publishes the site; one that fails publishes nothing, and the site
 keeps its last good version. GitHub turns off a public repository's scheduled runs after 60
-days without activity; re-enable the daily run from the Actions tab if it stops.
+days without activity; re-enable the daily run from the Actions tab if it stops. The workflow checks
+run in a CI workflow of their own, on pull requests and `main` only, and never stop the site publishing.
 
 The shared look loads Atkinson Hyperlegible Next and Mono from `shared/fonts/`. A talk with its own
 display face keeps it in its own `fonts/` folder, as listed

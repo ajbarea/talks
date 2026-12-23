@@ -59,12 +59,12 @@ No launch date changed from the previous version. Facts that moved since Novembe
 - Claude Science now runs on macOS, Windows 11 and Linux (help center), not just macOS and Linux as at launch; its docs say it works in any field, not only the life sciences.
 - Cowork's scheduled tasks now run in the cloud; reaching local files, the browser or the computer still needs the desktop app open (help center, "Get started with Claude Cowork"). Slide 4's limit says so.
 - The chat and Cowork merge reached Enterprise on October 23; Team (our lab's plan) and Free are still "to follow soon" ("Claude Cowork and chat are now one Claude", checked November 4). So the old footnote stays out. Recheck it before any later reuse.
-- Duet is still not on Team or Enterprise plans (help center), which is why slide 7 says it isn't on our lab's plan.
+- The help center said Duet was not on Team or Enterprise plans, so slide 7 says it isn't on Team plans. Its onboarding then appeared in a Team account on November 29; [duet-team-2026-11-29.md](duet-team-2026-11-29.md) lists the deck lines that changes ([#230](https://github.com/ajbarea/talks/issues/230)).
 - Claude Code's hook events: still 33 (hooks reference, November 4). The rivals' counts are as of November 2; recount before any later reuse.
 
 ## Claude Meetings and Claude Ship (added November 30, 2026)
 
-Both are for Team and Enterprise plans, so both reach our lab's plan, unlike Duet. Facts checked November 30 against Anthropic's pages above:
+Both are for Team and Enterprise plans, so both reach our lab's plan. Facts checked November 30 against Anthropic's pages above:
 
 - Meetings: Google Meet only for now; Claude joins as a visible participant and posts a notice; ask aloud ("Claude, ...") or in Meet chat; docs and whiteboards built live, editable by organization members on the invite; afterward a meeting page with summary, action items, transcript and everything made, and a recap email to organization members on the invite; uses each person's connected tools with that person's permission; stays up to eight hours. Notes, transcripts and answers are included; docs and whiteboards are free through February 10, 2027; connected-tool use counts toward usage.
 - In our lab's calls AJ adds Claude when the call starts. The help center describes auto-join as a personal setting, and adding Claude needs the Google Calendar connection an owner switches on; the slide states only what we do.

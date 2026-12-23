@@ -30,7 +30,7 @@ Work already in progress, top of the queue:
 | – | Hackathon: driving a robot with one forearm | AJ's hackathon notes | in progress | record the screen, the sim and the arm, then edit | – |
 | – | Akira motorcycle-scene homage | AJ's ideas | idea | a script | – |
 | 06 | [I Test Every Skateboard Before My Nephews Get One](06-gift-test/script.md), a deadpan Short (my nephew's idea) | AJ's ideas; the mega ramp layout | published: [Short](https://youtube.com/shorts/wRF0xTj9ucE); `make videos-verify ID=wRF0xTj9ucE AI=1` passes | – | – |
-| 07 | [My AI Agents, Drawn as Rivers (Streams alpha, Dec 2026)](07-streams-alpha/script.md), avatar clips spliced with AJ's screen recording | AJ's recording of the live wall (12-04); klepsydra docs and issues | ready to record | record; the five screen inserts are cut | – |
+| 07 | [My AI Agents, Drawn as Rivers (Streams alpha, Dec 2026)](07-streams-alpha/script.md), avatar clips spliced with AJ's screen recording | AJ's recording of the live wall (12-04); klepsydra docs and issues | ready to record | record; the five screen inserts are cut; after the final cut, retime the description's chapters, one per line | – |
 | 08 | Issue and PR ceremony: how every change lands (issue first, a PR with a short top a student can read and the depth folded into dropdowns, an independent review, then merge), shown on one real high-quality PR as the answer to "can AI work be trusted?" | the fleet's ceremony rules and klepsydra/techne PR history | idea | a script; pick the showcase PR, or stage one on dummy data (klepsydra `?demo` fixtures) | – |
 
 New in this track:
@@ -38,7 +38,7 @@ New in this track:
 | # | Title | Source | Status | Left to do | Due |
 |---|---|---|---|---|---|
 | 02 | [Why Your AI Agent Gets Dumber the More Rules You Give It](02-context-rot/script.md), a two-character bit | Chroma's Context Rot report (2025); Anthropic, When to fold subagents into your main agent loop (2026); Claude Code hooks docs | published: [Short](https://youtube.com/shorts/YWx3sM2AOnU) (Gemini 4 Hydrogen via Antigravity, 12-13; public 12-15), see [delivered.md](02-context-rot/delivered.md) | the long cut | – |
-| 03 | [How a Fleet of AI Agents Builds My Software](03-agent-fleet/script.md) | the klepsydra and techne READMEs | ready to record | AJ reads the script aloud; record | – |
+| 03 | [How a Fleet of AI Agents Builds My Software](03-agent-fleet/script.md) | the klepsydra and techne READMEs | in progress | takes made; finish the cut | – |
 | 10 | [What Is Federated Learning?](10-federated-learning/script.md), the foundation video, published before 04 | McMahan et al. 2017; Google Research 2017; Hard et al. 2018; Dayan et al. 2021 | ready to record | AJ reads the script aloud; record | – |
 | 11 | [Best of Three? How Scientists Keep Themselves Honest](11-best-of-three/script.md), preregistration explained with rock, paper, scissors | Nosek et al. 2018; Kaplan and Irvin 2015; the odds worked out in the script | ready to record | AJ reads the script aloud; record after 10 | – |
 | 04 | [What Is an Attack on Federated Learning?](04-fl-attacks/script.md) | McMahan et al. 2017; Blanchard et al. 2017; Li et al. 2019; Lamport et al. 1982 | ready to record | record | – |

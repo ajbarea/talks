@@ -30,9 +30,9 @@ NOT_TALKS = {"vendor", "shared", "scripts", "tests"}
 MARK = ".talks-site"
 #: A talk folder's notes (README.md) and scripts stay in the repository.
 SKIP = shutil.ignore_patterns("*.py", "__pycache__", "*.md", "talk.json")
-#: The links a talk may name, in the order the index shows them, with their labels.
 # WCAG G201: the name says the link leaves in a new tab, after the visible label.
 NEW_TAB = ", opens in a new tab"
+#: The links a talk may name, in the order the index shows them, with their labels.
 LINKS = {"code": "Code on GitHub", "docs": "Docs site", "video": "Video"}
 
 
@@ -176,8 +176,8 @@ def item(
     centered: bool = False,
     has_cover: bool = False,
 ) -> str:
-    """One talk: its preview and, beside or under it, its title, description,
-    and a row of clean icon action buttons for downloads and links. The cover itself is the primary way in."""
+    """One talk: its preview, then its title, description and a row of icon buttons for downloads
+    and links. The cover and the title both open the deck."""
     t, d = html.escape(title), html.escape(description)
     loop_attr = f' data-loop="{name}/thumb-loop.webp"' if loop else ""
     priority = ' fetchpriority="high"' if centered else ""

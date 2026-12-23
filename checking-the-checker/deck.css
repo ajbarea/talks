@@ -205,7 +205,7 @@ table.matrix { width: 100%; margin-top: 6px; border-collapse: separate; border-s
 .phone .reach { font-size: 0.66em; }
 .phone .glabel { font-size: 0.96em; }
 
-/* Round-1 review: excerpt marks, group-labelled matrix heads, neutral misses and slide 3 accents. */
+/* Excerpt marks, group-labelled matrix heads, neutral misses and slide 3 accents. */
 .term .gap { color: var(--muted); }
 .matrix thead th.g-norun, .matrix thead th.g-report { border-top: 10px solid var(--g); color: var(--ink); }
 .matrix .hg { display: block; font-size: 1em; font-weight: 700; color: var(--g-ink); }

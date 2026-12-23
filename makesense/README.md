@@ -25,7 +25,7 @@ scads-makesense is private, so CI has no checkout and skips this check; run it l
 
 ## Before Montréal
 
-The slides need LAS pre-publication review before they are presented, after the split is settled, so the reviewed slides are the presented ones.
+The slides need LAS pre-publication review before they are presented, so the reviewed slides are the presented ones. LAS approved them on December 17, 2026 ([#214](https://github.com/ajbarea/talks/pull/214)).
 
 ## Rehearsal
 

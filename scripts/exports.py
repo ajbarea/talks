@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Export every talk for download: `<folder>.pptx` (graphe:slides `pptx`: one picture per slide,
-the script in the notes), `<folder>.pdf` (graphe:slides `pdf`: vector, one page per slide) and
+with its short speaker notes), `<folder>.pdf` (graphe:slides `pdf`: vector, one page per slide) and
 `thumb.webp`, its title slide, for the site's index.
 
     $B python scripts/exports.py _exports --slides <techne>/plugins/graphe/skills/slides/scripts/slides.py

@@ -176,8 +176,8 @@ def item(
     centered: bool = False,
     has_cover: bool = False,
 ) -> str:
-    """One talk: its preview and, beside or under it, its title, description,
-    and a row of clean icon action buttons for downloads and links. The cover itself is the primary way in."""
+    """One talk: its preview, then its title, description and a row of icon buttons for downloads
+    and links. The cover and the title both open the deck."""
     t, d = html.escape(title), html.escape(description)
     loop_attr = f' data-loop="{name}/thumb-loop.webp"' if loop else ""
     priority = ' fetchpriority="high"' if centered else ""

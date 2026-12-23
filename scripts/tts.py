@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Generate complete rehearsal TTS audio and synced WebVTT subtitles for a talk.
+"""Read a talk's script aloud into one audio file, with WebVTT captions, for rehearsal.
 
-Features:
-- Local Kokoro speech synthesis via keryx (or optional edge-tts fallback).
-- Slide-by-slide synthesis with slide change chimes.
-- W3C-compliant WebVTT subtitle cue generation with period timestamp separators.
-- Automatic slide script resolution and figure extraction.
+Each slide is synthesized on its own, by keryx (local Kokoro) when one is found and by edge-tts
+otherwise, and joined with a chime at each slide change. Beside the audio (default
+<talk>/talk.mp3) it writes a .vtt with one cue per slide; the talk's folder also gets
+spoken_script.txt and slide_chime.wav. Needs ffmpeg and ffprobe.
 
 Usage:
     python3 scripts/tts.py federated-agents-step-one
@@ -64,7 +63,7 @@ def format_vtt_ts(seconds: float) -> str:
 
 
 def parse_script_text(raw_text: str) -> list[tuple[str, str]]:
-    """Extract slide titles and clean spoken narration lines from script markdown."""
+    """(title, spoken text) for each `## ` section, without comment lines and click marks."""
     slides: list[tuple[str, str]] = []
     curr_title = ""
     curr_lines: list[str] = []
@@ -94,7 +93,8 @@ def parse_script_text(raw_text: str) -> list[tuple[str, str]]:
 
 
 def extract_slides(talk_name: str, root: pathlib.Path = ROOT) -> list[tuple[str, str]]:
-    """Resolve and extract slides for a talk, filling template figures if available."""
+    """The talk's sections from `script_length.py --print`, figures filled in; when that fails, from
+    the raw script.md, whose {figure} names then stay as typed."""
     script_runner = root / "scripts" / "script_length.py"
     if script_runner.is_file():
         res = subprocess.run(
@@ -138,7 +138,8 @@ def _keryx_checkout_dirs(root: pathlib.Path) -> list[pathlib.Path]:
 
 
 def find_keryx_command(root: pathlib.Path | None = None) -> list[str] | None:
-    """Find a runnable keryx command capable of --out file synthesis."""
+    """The keryx command to run: KERYX_BIN, then a sibling checkout through uv, then PATH; None if
+    there is none. Nothing checks that it supports `say --out`."""
     if keryx_bin := os.environ.get("KERYX_BIN"):
         return [keryx_bin]
 
@@ -159,7 +160,8 @@ def detect_engine(
     requested_engine: str | None = None,
     requested_voice: str | None = None,
 ) -> str:
-    """Determine whether to use keryx or edge-tts."""
+    """The engine asked for; otherwise edge-tts for a voice named like one of its own, keryx when it
+    is found, and edge-tts when it is not."""
     if requested_engine and requested_engine != "auto":
         return requested_engine.lower()
 
@@ -268,7 +270,7 @@ def build_vtt_cues(
     trail_silence: float = 0.4,
     include_chime: bool = True,
 ) -> str:
-    """Build a W3C-compliant WebVTT subtitle track."""
+    """The WebVTT text: one cue per slide with its whole script, and one per chime."""
     vtt_lines: list[str] = ["WEBVTT", ""]
     current_time = 0.0
     cue_idx = 1

@@ -41,6 +41,7 @@ New in this track:
 | 03 | [How a Fleet of AI Agents Builds My Software](03-agent-fleet/script.md) | the klepsydra and techne READMEs | in progress | takes made; finish the cut | – |
 | 10 | [What Is Federated Learning?](10-federated-learning/script.md), the foundation video, published before 04 | McMahan et al. 2017; Google Research 2017; Hard et al. 2018; Dayan et al. 2021 | ready to record | AJ reads the script aloud; record | – |
 | 11 | [Best of Three? How Scientists Keep Themselves Honest](11-best-of-three/script.md), preregistration explained with rock, paper, scissors | Nosek et al. 2018; Kaplan and Irvin 2015; the odds worked out in the script | ready to record | AJ reads the script aloud; record after 10 | – |
+| 13 | [Can You Explain AI to Me? (I Called My Parents)](13-parents-explain-ai/script.md), two real phone calls and the avatar's answer | Google for Developers 2026; Anthropic 2025; Kalai et al. 2025; the calls | script lint-clean | the two calls, with a yes from each parent; pick the clips; AJ reads the script aloud; record | – |
 | 04 | [What Is an Attack on Federated Learning?](04-fl-attacks/script.md) | McMahan et al. 2017; Blanchard et al. 2017; Li et al. 2019; Lamport et al. 1982 | ready to record | record | – |
 | 05 | [The Terminal That Haunted Me](05-haunted-terminal/metadata.md), a Halloween sketch | [director example 2](youtube-director/references/examples.md) | published: [video](https://youtu.be/yWBEH9ncIV4), [Short](https://youtube.com/shorts/hPhsOGipepw); `make videos-verify ID=… AI=1` passes both | – | – |
 

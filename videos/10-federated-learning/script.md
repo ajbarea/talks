@@ -1,4 +1,4 @@
-<!-- budget: 5100 words -->
+<!-- budget: 5400 words -->
 # Video Script: What Is Federated Learning?
 
 Production Mode: Mode A (Google Vids, AJ's personal avatar)
@@ -10,6 +10,7 @@ Known names: 'Google', 'Federated Averaging', 'Wi-Fi', 'COVID'
 Order: this is the foundation video; publish it before [04, attacks on federated learning](../04-fl-attacks/script.md).
 The picture: a cookie recipe that a whole town improves. The recipe is the model, each home kitchen is a phone, the mailed note is the update, and the baker is the server. It illustrates the four steps; it is not a claim about any product.
 The running joke: in every overlay the 'model' token is a small cream recipe card with a cookie drawn on it. The cookie starts pale and plain, and gains chocolate chips each time the model learns, so a viewer sees it improve with the sound off. In the last second, someone takes a bite.
+The source cards: when a line leans on a study, its headline slides in on a cream paper card, tilted two degrees, like a page from a magazine: the exact title in a dark serif, the first author, and the place and year. A butter yellow highlighter swipes across the key words, and the card then shrinks into a small source line. Each card is drawn, with no logo and no picture of the page, because none of the four sources has a license that clearly allows showing its page here.
 Palette for every overlay: slate green panel '#21382f' at 88% opacity, milk white text '#fffaf0', butter yellow '#ffd166', raspberry '#e4476b'. Inter, sentence case. Each item fades in over 0.4 s and stays inside the middle 90% of the frame.
 
 The looks, written out in full in every clip's prompt:
@@ -43,7 +44,7 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 
 * **Environment & Lighting:** {sofa} {medium}
 * **Avatar (Wardrobe & Physicality):** {sweater} Seated, holding a black phone in the right hand with its screen facing away from the camera, left hand resting on the knee. At 0:04, lowers the phone and presses it flat against the chest, as if keeping a secret. At 0:10, leans in a little and smiles.
-* **Visual Overlay:** At 0:01, a phone outline on the right shows one chat bubble with 'see you' inside it, and the word 'tomorrow' slides in after it. At 0:05, a small butter yellow padlock closes over the bubble. At 0:09, the phone outline fades. At 0:10, the title 'Federated learning' in milk white, 56 px, upper right.
+* **Visual Overlay:** At 0:01, a phone outline on the right shows one chat bubble with 'see you' inside it, and the word 'tomorrow' slides in after it. At 0:05, a small butter yellow padlock closes over the bubble. At 0:07, the phone outline fades and a source card slides in on the right: 'Federated Learning: Collaborative Machine Learning without Centralized Training Data', 'McMahan and Ramage, Google Research, 2017', with 'without Centralized Training Data' highlighted. At 0:11, the card shrinks into a source line, and the title 'Federated learning' appears in milk white, 56 px, upper right.
 * **Spoken Script:**
   "What if your phone's keyboard could learn from what you type, and your messages never left your phone? Google tried exactly that. The idea is called federated learning."
 * **Vocal Direction:** Curious and warm, like the start of a good secret. A short pause after 'never left your phone'. Land 'federated learning' slowly and clearly.
@@ -131,7 +132,7 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 
 * **Environment & Lighting:** {mail-room} {medium}
 * **Avatar (Wardrobe & Physicality):** {postal} Standing at the sorting table with both forearms sunk into the heap of white envelopes on the left. At 1:56, pulls the arms free and steps toward the right side of the table. At 2:00, picks up the single red envelope and holds it up between two fingers.
-* **Visual Overlay:** At 1:54, the words 'Federated Averaging' in milk white, 56 px, upper right. At 2:01, a counter runs from 100 down to 1 beside a round arrow, then settles on '10 to 100 times fewer rounds'. Small source line: 'McMahan et al., 2017'.
+* **Visual Overlay:** At 1:54, the words 'Federated Averaging' in milk white, 56 px, upper right. At 1:56, a source card slides in below them: 'Communication-Efficient Learning of Deep Networks from Decentralized Data', 'McMahan et al., AISTATS 2017', with 'Communication-Efficient' highlighted. At 2:01, the card shrinks into the source line 'McMahan et al., 2017', and a counter runs from 100 down to 1 beside a round arrow, then settles on '10 to 100 times fewer rounds'.
 * **Spoken Script:**
   "One trick made it practical: Federated Averaging. Each phone learns more before it reports back. The inventors reported ten to a hundred times fewer rounds than checking in after every tweak."
 * **Vocal Direction:** Say 'Federated Averaging' slowly. Build toward 'ten to a hundred times', then relax on 'than checking in after every tweak'.
@@ -142,7 +143,7 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 
 * **Environment & Lighting:** {sofa} {close}
 * **Avatar (Wardrobe & Physicality):** {sweater} Seated, holding a black phone in both hands at chest height with its screen facing away from the camera, thumbs moving as if typing. At 2:10, looks up into the lens. At 2:16, raises one eyebrow and gives a small, pleased nod.
-* **Visual Overlay:** At 2:09, a dotted outline of North America fills with small butter yellow dots. At 2:10, a counter: '1.5 million phones'. At 2:14, two equal stacks of cookies rise, 'usual way' and 'federated', and one thin wafer lands on top of the federated stack with the label 'slightly better'. Small source line: 'Hard et al., Google'.
+* **Visual Overlay:** At 2:06, a source card slides in on the right: 'Federated Learning for Mobile Keyboard Prediction', 'Hard et al., Google, 2018', with 'Mobile Keyboard Prediction' highlighted. At 2:09, it shrinks into the source line 'Hard et al., Google, 2018', and a dotted outline of North America fills with small butter yellow dots. At 2:10, a counter: '1.5 million phones'. At 2:14, two equal stacks of cookies rise, 'usual way' and 'federated', and one thin wafer lands on top of the federated stack with the label 'slightly better'.
 * **Spoken Script:**
   "So, does it work? On Google's keyboard, about one and a half million phones trained a model that guessed the next word slightly better than one trained the usual way."
 * **Vocal Direction:** Straight and confident. Give the number room. A small smile on 'slightly better'.
@@ -153,7 +154,7 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 
 * **Environment & Lighting:** {hospital} {medium}
 * **Avatar (Wardrobe & Physicality):** {sweater} Standing with both hands loosely together at the waist. At 2:23, opens both arms wide at shoulder height. At 2:29, brings one hand flat to the chest and holds it there, sincere.
-* **Visual Overlay:** At 2:21, the five phone icons turn into hospital icons. At 2:23, twenty small dots light up on a globe outline with the label '20 institutes, 2020'. At 2:29, a padlocked folder labeled 'patient records' appears inside each hospital icon and stays there.
+* **Visual Overlay:** At 2:21, the five phone icons turn into hospital icons. At 2:23, twenty small dots light up on a globe outline with the label '20 institutes, 2020'. At 2:25, the globe slides up and a source card slides in under it: 'Federated learning for predicting clinical outcomes in patients with COVID-19', 'Dayan et al., Nature Medicine, 2021', with 'patients with COVID-19' highlighted. At 2:29, the card shrinks into a source line, and a padlocked folder labeled 'patient records' appears inside each hospital icon and stays there.
 * **Spoken Script:**
   "Now swap phones for hospitals. Twenty institutes around the world trained one model in 2020 to predict how much oxygen COVID patients would need, without sharing their patient data."
 * **Vocal Direction:** Warmer and more serious. Clear on 'twenty institutes'. Gentle emphasis on 'without sharing'.
@@ -219,7 +220,7 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 
 * **Environment & Lighting:** {kitchen} {tall}
 * **Avatar (Wardrobe & Physicality):** {apron} Standing at the counter, both hands resting on it, with a black phone lying face down on the counter on the left. At 0:40, picks up the black phone from the counter on the left, screen facing away from the camera. At 0:43, leans in with direct eye contact and points the free hand at the camera. At 0:46, picks up a golden cookie and holds it beside the phone.
-* **Visual Overlay:** At 0:37, a counter: '1.5 million phones', centered at y 192, with the small line 'Hard et al., Google'. At 0:42, the question card 'Which app would you pick?'.
+* **Visual Overlay:** At 0:36, a source card drops in, centered at y 192: 'Federated Learning for Mobile Keyboard Prediction', 'Hard et al., Google, 2018'. At 0:39, it shrinks into a source line under a counter: '1.5 million phones'. At 0:42, the question card 'Which app would you pick?'.
 * **Spoken Script:**
   "Google tried it with a million and a half phones. Which app on your phone would you want to learn this way? Tell me, because..."
 * **Vocal Direction:** Quick and sure on the number. Warm and curious on the question. Leave 'because' hanging, so the loop lands on 'Your phone can help train an AI'.
@@ -230,7 +231,7 @@ Vids Music panel, one full song trimmed to each cut: 'Cheerful acoustic instrume
 
 ## Transitions and SFX
 
-Long: a paper flutter into Segment 2 (0:14) and out of it (0:28), 0.8 s. An oven-timer ding on each step badge (0:42, 0:56, 1:10, 1:24), 0.5 s. Crickets fade in 0.6 s before Segment 8 (1:38) and out by 1:52. An envelope slide into Segment 9 (1:52). A soft rising chime as '+38%' lands (2:38). A crisp cookie crunch on the bite (3:01), 0.5 s. Every other cut is plain.
+Long: a paper flutter into Segment 2 (0:14) and out of it (0:28), 0.8 s. An oven-timer ding on each step badge (0:42, 0:56, 1:10, 1:24), 0.5 s. Crickets fade in 0.6 s before Segment 8 (1:38) and out by 1:52. An envelope slide into Segment 9 (1:52). A paper slide and a marker squeak on each source card (0:07, 1:56, 2:06, 2:25), 0.5 s. A soft rising chime as '+38%' lands (2:38). A crisp cookie crunch on the bite (3:01), 0.5 s. Every other cut is plain.
 
 Short: an oven-timer ding on each numbered pill (0:13, 0:15, 0:24, 0:30), 0.5 s, and a whoosh on each cut, 0.5 s. The song carries 0:48 back to 0:00.
 
@@ -289,5 +290,5 @@ Short: an oven-timer ding on each numbered pill (0:13, 0:15, 0:24, 0:30), 0.5 s,
 - AJ's avatar (Vids Me).
 - Room pictures, one per set, made first and attached to every clip in that set so the room stays the same: bakery, kitchen, sofa, paper room, bedroom, mail room, hospital; portrait versions of the kitchen and the bakery for the Short.
 - Props, each named in the opening pose or the set of the clip that uses it: the black phone, blank recipe cards, red envelopes, cookies.
-- Overlays, drawn locally with `overlay.py`: the phone outline with chat bubbles, the phone row with padlocks, the North America outline, the 'model' token (a recipe card whose cookie runs from plain to full of chips), the phone in a nightcap, step badges 1 to 4, the update envelopes and average token, the round counter, the three condition icons, the question card, the counters, two pairs of cookie stacks, the bitten cookie, the hospital row and globe, source lines, titles and pills.
+- Overlays, drawn locally with `overlay.py`: the phone outline with chat bubbles, the phone row with padlocks, the North America outline, the 'model' token (a recipe card whose cookie runs from plain to full of chips), the phone in a nightcap, step badges 1 to 4, the update envelopes and average token, the round counter, the three condition icons, the question card, the counters, two pairs of cookie stacks, the bitten cookie, the hospital row and globe, the four source cards with their highlighter, source lines, titles and pills.
 - Audio: the song above.

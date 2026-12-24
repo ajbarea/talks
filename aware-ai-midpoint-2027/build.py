@@ -462,7 +462,7 @@ SLIDES = (
         problem,
         [
             "Assistant connects directly; reviewer: use our helper. House rules live in review",
-            "Pooling helps all, but pooled training can reveal each one's private practice",
+            "Pooling could help all, but pooled training can reveal each one's private practice",
             "Why care: an assistant on your team follows your rules without handing them out",
         ],
     ),

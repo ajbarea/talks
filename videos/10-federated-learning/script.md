@@ -53,8 +53,8 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 * **Avatar (Wardrobe & Physicality):** {sweater} Standing with both arms wrapped around a tall stack of blank paper, chin just above the top sheet. At 0:19, tips the head to look up at the towers on the left. At 0:24, looks back into the lens, eyebrows raised.
 * **Visual Overlay:** At 0:16, five small phone icons on the left each send one paper icon into a box on the right labeled 'one data center'. At 0:22, a glowing butter yellow recipe-card token labeled 'model' lights up on top of the box.
 * **Spoken Script:**
-  "Teaching a computer usually starts with a giant pile. Everyone's examples get copied into one data center, and a program called a model learns from the whole pile."
-* **Vocal Direction:** Dry and amused, as if the paper is heavy. Stress 'giant pile'. Say 'a program called a model' slowly, since it is the word to remember.
+  "Training an AI usually starts with a giant pile of data. Everyone's examples get copied into one data center, and the AI, called a model, learns from the whole pile."
+* **Vocal Direction:** Dry and amused, as if the paper is heavy. Stress 'giant pile'. Say 'the AI, called a model' slowly, since it is the word to remember.
 
 ---
 

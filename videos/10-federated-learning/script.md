@@ -1,4 +1,4 @@
-<!-- budget: 4800 words -->
+<!-- budget: 5100 words -->
 # Video Script: What Is Federated Learning?
 
 Production Mode: Mode A (Google Vids, AJ's personal avatar)
@@ -9,6 +9,7 @@ Key terms: 'federated learning', 'model', 'update', 'Federated Averaging'
 Known names: 'Google', 'Federated Averaging', 'Wi-Fi', 'COVID'
 Order: this is the foundation video; publish it before [04, attacks on federated learning](../04-fl-attacks/script.md).
 The picture: a cookie recipe that a whole town improves. The recipe is the model, each home kitchen is a phone, the mailed note is the update, and the baker is the server. It illustrates the four steps; it is not a claim about any product.
+The running joke: in every overlay the 'model' token is a small cream recipe card with a cookie drawn on it. The cookie starts pale and plain, and gains chocolate chips each time the model learns, so a viewer sees it improve with the sound off. In the last second, someone takes a bite.
 Palette for every overlay: slate green panel '#21382f' at 88% opacity, milk white text '#fffaf0', butter yellow '#ffd166', raspberry '#e4476b'. Inter, sentence case. Each item fades in over 0.4 s and stays inside the middle 90% of the frame.
 
 The looks, written out in full in every clip's prompt:
@@ -24,6 +25,8 @@ The looks, written out in full in every clip's prompt:
 - **{close}:** Locked-off camera at eye level, medium close-up from the chest up, presenter slightly left of center with open space on the right, landscape 16:9.
 - **{tall}:** Locked-off camera at eye level, medium shot from the waist up, both hands in frame, presenter centered, with clear space above the head, vertical 9:16.
 - **{sweater}:** The presenter keeps the avatar's own face, hair and build, and wears a soft forest green knitted crew-neck sweater and dark jeans, plain, with no logos and no jewelry. Natural blinking, relaxed shoulders, eyes on the camera lens unless told otherwise.
+- **{clerk}:** The presenter keeps the avatar's own face, hair and build, and wears a 1970s office clerk's outfit: a cream short-sleeved cotton shirt, a wide mustard yellow tie pulled loose at the collar, and brown suspenders over brown wool trousers, with no logos and no jewelry. Natural blinking, tired but amused, eyes on the camera lens unless told otherwise.
+- **{postal}:** The presenter keeps the avatar's own face, hair and build, and wears an old-time mail sorter's outfit: a navy wool waistcoat with plain brass buttons over a pale blue cotton shirt with the sleeves rolled to the elbow, and dark trousers, with no logos, no badge and no jewelry. Natural blinking, relaxed shoulders, eyes on the camera lens unless told otherwise.
 - **{apron}:** The presenter keeps the avatar's own face, hair and build, and wears a plain white cotton t-shirt with short sleeves under a raspberry red canvas apron with a smudge of flour on the front, with no logos and no jewelry. Natural blinking, relaxed shoulders, eyes on the camera lens unless told otherwise.
 - **{pajamas}:** The presenter keeps the avatar's own face, hair and build, and wears long-sleeved navy flannel pajamas with thin white piping, buttoned up, with no logos and no jewelry. Slightly sleepy eyes, natural blinking, eyes on the camera lens unless told otherwise.
 
@@ -50,8 +53,8 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 ### Segment 2 (0:14 – 0:28): The Usual Way
 
 * **Environment & Lighting:** {paper-room} {medium}
-* **Avatar (Wardrobe & Physicality):** {sweater} Standing with both arms wrapped around a tall stack of blank paper, chin just above the top sheet. At 0:19, tips the head to look up at the towers on the left. At 0:24, looks back into the lens, eyebrows raised.
-* **Visual Overlay:** At 0:16, five small phone icons on the left each send one paper icon into a box on the right labeled 'one data center'. At 0:22, a glowing butter yellow recipe-card token labeled 'model' lights up on top of the box.
+* **Avatar (Wardrobe & Physicality):** {clerk} Standing with both arms wrapped around a tall stack of blank paper, chin just above the top sheet. At 0:19, tips the head to look up at the towers on the left. At 0:24, looks back into the lens, eyebrows raised.
+* **Visual Overlay:** At 0:16, five small phone icons on the left each send one paper icon into a box on the right labeled 'one data center'. At 0:22, a 'model' token labeled 'model' drops onto the box with a small bounce, its cookie pale and plain.
 * **Spoken Script:**
   "Training an AI usually starts with a giant pile of data. Everyone's examples get copied into one data center, and the AI, called a model, learns from the whole pile."
 * **Vocal Direction:** Dry and amused, as if the paper is heavy. Stress 'giant pile'. Say 'the AI, called a model' slowly, since it is the word to remember.
@@ -84,7 +87,7 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 
 * **Environment & Lighting:** {kitchen} {medium}
 * **Avatar (Wardrobe & Physicality):** {apron} Standing at the counter with the left hand on the blue mixing bowl, stirring slowly with the wooden spoon in the right hand. At 0:58, lets go of the spoon, takes one cookie from the rack and holds it up at shoulder height. At 1:04, tilts the head and nods, pleased, with the mouth free to speak the whole time.
-* **Visual Overlay:** At 0:56, the badge '2', upper right. At 1:03, a phone outline draws itself on the right with the 'model' token inside; small chat bubbles pass behind the token and it grows a little brighter. A padlock sits on the outline to the end.
+* **Visual Overlay:** At 0:56, the badge '2', upper right. At 1:03, a phone outline draws itself on the right with the 'model' token inside; small chat bubbles pass behind the token, and with each one a chocolate chip pops onto its cookie, three in all. A padlock sits on the outline to the end.
 * **Spoken Script:**
   "Step two: you bake at home. You taste, you tweak, you make it better. Your phone does that too: it improves the model using your data, right there on the phone."
 * **Vocal Direction:** Playful and quick on 'you taste, you tweak'. Slower and exact from 'Your phone does that too'.
@@ -106,7 +109,7 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 
 * **Environment & Lighting:** {bakery} {medium}
 * **Avatar (Wardrobe & Physicality):** {apron} Standing behind the counter with a loose pile of small red envelopes in front of both hands and one blank cream recipe card beside them. At 1:26, sweeps the envelopes together into one neat stack with both hands. At 1:29, picks up the recipe card and holds it out toward the camera, proud.
-* **Visual Overlay:** At 1:24, the badge '4', upper right. At 1:26, five 'update' envelopes slide into one token labeled 'average', which becomes a brighter 'model'. At 1:33, a loop arrow draws around the phones and a counter ticks: 'round 1', 'round 2', 'round 3'.
+* **Visual Overlay:** At 1:24, the badge '4', upper right. At 1:26, five 'update' envelopes slide into one token labeled 'average', which flips over into a 'model' token with a golden cookie. At 1:33, a loop arrow draws around the phones and a counter ticks: 'round 1', 'round 2', 'round 3', and the cookie gains chips on every tick.
 * **Spoken Script:**
   "Step four: the baker averages everyone's notes into one better recipe, and sends it out again. A server does this with updates from many phones, round after round."
 * **Vocal Direction:** Satisfied, everything coming together. Even rhythm on 'round after round'.
@@ -117,7 +120,7 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 
 * **Environment & Lighting:** {bedroom} {medium}
 * **Avatar (Wardrobe & Physicality):** {pajamas} Sitting up in bed, one hand raised beside the cheek, mouth fully visible. At 1:41, lowers the hand and points a thumb toward the nightstand on the right. At 1:44, leans toward the camera and opens one hand, palm up, inviting an answer.
-* **Visual Overlay:** At 1:41, three small icons pop in one by one on the right: 'idle', 'plugged in', 'on Wi-Fi'. At 1:44, they fade and a question card slides in: 'Which app would you pick?' with the small line 'tell me in the comments'.
+* **Visual Overlay:** At 1:39, a phone outline in a tiny striped nightcap nods off on the right. At 1:41, three small icons pop in under it one by one: 'idle', 'plugged in', 'on Wi-Fi'. At 1:44, they fade and a question card slides in: 'Which app would you pick?' with the small line 'tell me in the comments'.
 * **Spoken Script:**
   "In Google's version, phones join in only when they're idle, plugged in, and on Wi-Fi. Quick question: which app on your phone would you want to learn this way?"
 * **Vocal Direction:** Whispering, as if someone is asleep next door, until 'Quick question'. Then a normal, curious voice. Leave a full second of quiet after the question.
@@ -127,7 +130,7 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 ### Segment 9 (1:52 – 2:06): The Trick: Federated Averaging
 
 * **Environment & Lighting:** {mail-room} {medium}
-* **Avatar (Wardrobe & Physicality):** {sweater} Standing at the sorting table with both forearms sunk into the heap of white envelopes on the left. At 1:56, pulls the arms free and steps toward the right side of the table. At 2:00, picks up the single red envelope and holds it up between two fingers.
+* **Avatar (Wardrobe & Physicality):** {postal} Standing at the sorting table with both forearms sunk into the heap of white envelopes on the left. At 1:56, pulls the arms free and steps toward the right side of the table. At 2:00, picks up the single red envelope and holds it up between two fingers.
 * **Visual Overlay:** At 1:54, the words 'Federated Averaging' in milk white, 56 px, upper right. At 2:01, a counter runs from 100 down to 1 beside a round arrow, then settles on '10 to 100 times fewer rounds'. Small source line: 'McMahan et al., 2017'.
 * **Spoken Script:**
   "One trick made it practical: Federated Averaging. Each phone learns more before it reports back. The inventors reported ten to a hundred times fewer rounds than checking in after every tweak."
@@ -139,7 +142,7 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 
 * **Environment & Lighting:** {sofa} {close}
 * **Avatar (Wardrobe & Physicality):** {sweater} Seated, holding a black phone in both hands at chest height with its screen facing away from the camera, thumbs moving as if typing. At 2:10, looks up into the lens. At 2:16, raises one eyebrow and gives a small, pleased nod.
-* **Visual Overlay:** At 2:09, a dotted outline of North America fills with small butter yellow dots. At 2:10, a counter: '1.5 million phones'. At 2:14, two bars rise, 'usual way' and 'federated', the federated bar a touch taller. Small source line: 'Hard et al., Google'.
+* **Visual Overlay:** At 2:09, a dotted outline of North America fills with small butter yellow dots. At 2:10, a counter: '1.5 million phones'. At 2:14, two equal stacks of cookies rise, 'usual way' and 'federated', and one thin wafer lands on top of the federated stack with the label 'slightly better'. Small source line: 'Hard et al., Google'.
 * **Spoken Script:**
   "So, does it work? On Google's keyboard, about one and a half million phones trained a model that guessed the next word slightly better than one trained the usual way."
 * **Vocal Direction:** Straight and confident. Give the number room. A small smile on 'slightly better'.
@@ -161,7 +164,7 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 
 * **Environment & Lighting:** {hospital} {close}
 * **Avatar (Wardrobe & Physicality):** {sweater} Standing with the arms relaxed. At 2:37, raises one hand flat at chest height. At 2:38, lifts it to eye level, as if showing how tall something has grown. At 2:45, lowers it and smiles.
-* **Visual Overlay:** At 2:36, two bars rise side by side: 'trained at one site' and 'trained together'. At 2:38, a counter runs to '+38%' above the second bar, with the small line 'average score on test data across the sites'. Small source line: 'Dayan et al., Nature Medicine 2021'.
+* **Visual Overlay:** At 2:36, two stacks of cookies rise side by side: 8 cookies for 'trained at one site' and 11 for 'trained together', which keeps the paper's 0.667 and 0.920 to scale. At 2:38, a counter runs to '+38%' above the second stack, with the small line 'average score on test data across the sites'. Small source line: 'Dayan et al., Nature Medicine 2021'.
 * **Spoken Script:**
   "Tested on data from across the sites, the shared model scored thirty-eight percent higher, on average, than models trained at just one site. Learning together won."
 * **Vocal Direction:** Build to 'thirty-eight percent higher', then a short pause. Quiet pride on 'Learning together won'.
@@ -172,7 +175,7 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 
 * **Environment & Lighting:** {sofa} {medium}
 * **Avatar (Wardrobe & Physicality):** {sweater} Seated, a black phone lying face down on the left knee. At 2:51, moves one flat hand through the air from left to right, like something traveling. At 2:52, rests that hand on the phone. At 2:58, picks up a cookie from the plate on the right, raises it like a toast and grins.
-* **Visual Overlay:** At 2:50, the 'model' token travels across the five phone icons. At 2:51, five padlocks close, one per phone. At 2:58, the title 'Federated learning' returns, 56 px, upper right, and stays to the end.
+* **Visual Overlay:** At 2:50, the 'model' token travels across the five phone icons. At 2:51, five padlocks close, one per phone. At 2:58, the title 'Federated learning' returns, 56 px, upper right, with a golden cookie full of chips beside it. At 3:01, a bite vanishes from that cookie, and a few crumbs fall.
 * **Spoken Script:**
   "So that's federated learning. The model travels, the data stays home, and everybody gets a better recipe. Next time your keyboard guesses your word, think of cookies."
 * **Vocal Direction:** Relaxed and friendly. One beat between each part of the list. A grin on 'think of cookies'.
@@ -194,7 +197,7 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 
 * **Environment & Lighting:** {kitchen} {tall}
 * **Avatar (Wardrobe & Physicality):** {apron} Standing at the counter with a black phone lying face down on the counter on the left, holding a golden cookie in the right hand at chest height. At 0:14, lifts the cookie to shoulder height. At 0:16, puts it down. At 0:19, points at the phone and nods.
-* **Visual Overlay:** At 0:13, the pill '1  Same recipe for everyone', centered at y 192. At 0:15, it becomes '2  Bake at home'. At 0:17, a phone outline with a 'model' token inside appears and grows brighter.
+* **Visual Overlay:** At 0:13, the pill '1  Same recipe for everyone', centered at y 192. At 0:15, it becomes '2  Bake at home'. At 0:17, a phone outline with a 'model' token inside appears, and three chocolate chips pop onto its cookie.
 * **Spoken Script:**
   "Everyone gets the same recipe and bakes at home. That recipe is the AI model. Your phone improves it with your data, right there on the phone."
 * **Vocal Direction:** Cooking-show energy. Slower and exact on 'right there on the phone'.
@@ -205,7 +208,7 @@ Sources (cited here, never voiced; each opened and checked line by line on 21 De
 
 * **Environment & Lighting:** {bakery} {tall}
 * **Avatar (Wardrobe & Physicality):** {apron} Standing behind the counter with a loose pile of small red envelopes in front of both hands. At 0:26, holds one envelope up between two fingers. At 0:30, sweeps the pile into one neat stack. At 0:34, slides the tray of golden cookies toward the camera.
-* **Visual Overlay:** At 0:24, the pill '3  Send only the changes', centered at y 192, with a note card below it: 'more vanilla', 'less sugar'. At 0:30, the pill becomes '4  Average them' and five envelopes merge into one brighter 'model' token.
+* **Visual Overlay:** At 0:24, the pill '3  Send only the changes', centered at y 192, with a note card below it: 'more vanilla', 'less sugar'. At 0:30, the pill becomes '4  Average them' and five envelopes merge into one 'model' token whose cookie is full of chips.
 * **Spoken Script:**
   "Then you mail the baker only your changes. More vanilla, less sugar. The baker averages everyone's notes into one better recipe, and round two begins."
 * **Vocal Direction:** Light and rhythmic. Lift on 'one better recipe'.
@@ -227,7 +230,7 @@ Vids Music panel, one full song trimmed to each cut: 'Cheerful acoustic instrume
 
 ## Transitions and SFX
 
-Long: a paper flutter into Segment 2 (0:14) and out of it (0:28), 0.8 s. An oven-timer ding on each step badge (0:42, 0:56, 1:10, 1:24), 0.5 s. Crickets fade in 0.6 s before Segment 8 (1:38) and out by 1:52. An envelope slide into Segment 9 (1:52). A soft rising chime as '+38%' lands (2:38). Every other cut is plain.
+Long: a paper flutter into Segment 2 (0:14) and out of it (0:28), 0.8 s. An oven-timer ding on each step badge (0:42, 0:56, 1:10, 1:24), 0.5 s. Crickets fade in 0.6 s before Segment 8 (1:38) and out by 1:52. An envelope slide into Segment 9 (1:52). A soft rising chime as '+38%' lands (2:38). A crisp cookie crunch on the bite (3:01), 0.5 s. Every other cut is plain.
 
 Short: an oven-timer ding on each numbered pill (0:13, 0:15, 0:24, 0:30), 0.5 s, and a whoosh on each cut, 0.5 s. The song carries 0:48 back to 0:00.
 
@@ -286,5 +289,5 @@ Short: an oven-timer ding on each numbered pill (0:13, 0:15, 0:24, 0:30), 0.5 s,
 - AJ's avatar (Vids Me).
 - Room pictures, one per set, made first and attached to every clip in that set so the room stays the same: bakery, kitchen, sofa, paper room, bedroom, mail room, hospital; portrait versions of the kitchen and the bakery for the Short.
 - Props, each named in the opening pose or the set of the clip that uses it: the black phone, blank recipe cards, red envelopes, cookies.
-- Overlays, drawn locally with `overlay.py`: the phone outline with chat bubbles, the phone row with padlocks, the North America outline, the 'model' token, step badges 1 to 4, the update envelopes and average token, the round counter, the three condition icons, the question card, the counters, two bar pairs, the hospital row and globe, source lines, titles and pills.
+- Overlays, drawn locally with `overlay.py`: the phone outline with chat bubbles, the phone row with padlocks, the North America outline, the 'model' token (a recipe card whose cookie runs from plain to full of chips), the phone in a nightcap, step badges 1 to 4, the update envelopes and average token, the round counter, the three condition icons, the question card, the counters, two pairs of cookie stacks, the bitten cookie, the hospital row and globe, source lines, titles and pills.
 - Audio: the song above.

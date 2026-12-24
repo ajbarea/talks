@@ -22,6 +22,8 @@ The numbers on the slides come from `federated-agents/data/readings.js`, which t
 2. Choose File > Import slides > Upload, pick the built .pptx, and select all six slides. Leave "Keep original theme" unticked, so the slides take the deck's own theme.
 3. Delete the old "AJ Barea" slide and the placeholder, or, on a later import, the six slides imported before. The new slides replace them.
 
+Then clear the speaker notes from the six imported slides: the shared deck carries none, and the prompts stay in the built .pptx and `script.md`.
+
 Import them by January 6, 2027. Touch no other slide: the title slide, the other trainees' slots and the theme belong to the organizers and the cohort.
 
 ## Refresh in January

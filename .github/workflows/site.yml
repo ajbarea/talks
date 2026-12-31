@@ -100,6 +100,13 @@ jobs:
       - name: Lint
         run: make lint
 
+      - name: Install ffmpeg, which the narration tests run
+        timeout-minutes: 5
+        run: |
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends ffmpeg
+
+      # A test that skips fails the run unless tests/ci-skips.toml names it.
       - name: Test
         run: make test
 

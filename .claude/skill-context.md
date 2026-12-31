@@ -30,7 +30,8 @@ checkouts of sphragis and csci739-qfl-privacy.
 - `make script-length`: needs node
 - `make qr-check`, `make fonts`
 - `make figures-check`: needs `SPHRAGIS` and `QFL`; `MAKESENSE` is private, and CI skips that one
-- `make test`: pytest; tests skip without node, ffmpeg, `SPHRAGIS`, `QFL` or `MAKESENSE`
+- `make test`: pytest; tests skip without node, ffmpeg, `SPHRAGIS`, `QFL` or `MAKESENSE`; in CI a
+  skip that `tests/ci-skips.toml` does not name fails the run (`tests/ci_skips.py`, a copy of techne's)
 
 ### Drives Chromium
 

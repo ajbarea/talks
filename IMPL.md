@@ -8,6 +8,7 @@ The current slice is the video queue; no deck change is in progress. The queue, 
 - ✅ CI's vids-lint pin is techne 7719a36 (#623).
 
 ## Next
+- 🔄 Branch `ci/skips-declared` (ajbarea/techne#763): in CI a test that skips fails the run unless `tests/ci-skips.toml` names it. Verify: `CI=true uv run pytest tests/test_ci_skips.py`. The orchestrator merges.
 - 📋 03: finish the cut (local branch `video/03-takes`, not pushed yet).
 - 📋 04: record, after 10 is published.
 - 📋 07, 10 and 11: read each script aloud, then generate takes with `check_script.py --prompt S<n>`. 11 records after 10.

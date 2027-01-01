@@ -2,18 +2,19 @@
 # Video Script: How a Fleet of AI Agents Builds My Software
 
 Production Mode: Mode A (Google Vids, AJ's personal avatar)
-Long version: Landscape 16:9 (1920x1080), 2:30
-Short: Vertical 9:16 (1080x1920), 50 seconds
+Long version: Landscape 16:9 (1920x1080), 2:30 planned, 1:56 cut
+Short: Vertical 9:16 (1080x1920), 50 seconds planned, 37.5 cut
 Delivery Tone: Friendly, confident behind-the-scenes tour for people who code a little and for researchers who study AI agents.
 Names: 'klepsydra', 'techne'
+In the prompt: write klepsydra as klepSEEdra, put the spoken line after a colon without quotation marks, and say how he speaks in the sentence before it. The plain spelling came out as 'kleps-eye-dra' (measured 2027-01-01).
 Known names: 'Claude Code', 'GitHub'
 On screen: only made-up names and the two public repository links; no private repository, account, email, token or key.
-Palette for every overlay: near-black panel '#0f141a' at 85% opacity with a thin cyan edge '#4cc3d9', off-white text '#eef3f6', orange '#f08a24' for 'needs you', blue '#3d8bfd' for 'working', green '#2fae66' for 'done'. Inter, sentence case. Each item fades or slides in over 0.4 s and stays inside the middle 90% of the frame; in the Short, everything sits between y 192 and y 1320.
+Palette for every overlay: near-black panel '#0f141a' at 85% opacity with a thin cyan edge '#4cc3d9', off-white text '#eef3f6', orange '#f08a24' for 'needs you', blue '#3d8bfd' for 'working', green '#43c27a' for 'done'. Inter, sentence case. Each item fades or slides in over 0.4 s and stays inside the middle 90% of the frame; in the Short, everything sits between y 140 and y 1320, and the cards from y 790 down stop by x 955.
 
 The looks, written out in full in every clip's prompt:
 
 - **{study}:** A tidy home developer study at night. The presenter sits at a wide pale oak desk facing the camera. On the desk: a slim white keyboard, a white wireless mouse, a dark blue ceramic mug, and a small potted succulent on the right. A warm desk lamp on the left lights the face with soft golden light, and a cool blue glow from behind rims the shoulders. On a low cabinet behind the presenter one ultrawide monitor shows slow, soft blue rectangles of light drifting gently, fully out of focus, with no words or icons. Behind it, a plain dark wall with one floating shelf of books. Realistic, clean and calm, sharp focus on the face, softly blurred background. Quiet room sound with a faint computer fan.
-- **{control-room}:** A modern control room at night, dim and calm. The presenter stands within arm's reach of a gently curved floor-to-ceiling wall made of large dark glass panels, just behind the presenter's left shoulder. The panels are smooth and empty, with thin lines of cyan and amber light along their edges and faint reflections of the room. A polished dark floor catches the glow. A warm key light from the left keeps the face bright and natural, and cool cyan light rims the hair and shoulders. Realistic, spacious and uncluttered, sharp focus on the presenter, softly blurred background. Quiet low hum of equipment.
+- **{control-room}:** A modern control room at night, dim and calm. The presenter stands within arm's reach of a gently curved floor-to-ceiling wall made of large dark glass panels, just behind the presenter's left shoulder. The panels are smooth and empty, with thin glowing lines of cyan light along their upright edges and a thin warm amber line along the top and base of the wall. The glass is matte and shows no reflection of any person. A polished dark floor catches the glow. A warm key light from the left keeps the face bright and natural, and cool cyan light rims the hair and shoulders. Realistic, spacious and uncluttered, sharp focus on the presenter, softly blurred background. Quiet low hum of equipment.
 - **{desk-shot}:** Locked-off camera at eye level, medium shot from the desk top up, both hands in frame, presenter centered, landscape 16:9.
 - **{desk-close}:** Locked-off camera at eye level, medium close-up from the chest up, presenter slightly left of center with open space on the right, landscape 16:9.
 - **{wall-shot}:** Locked-off camera at eye level, medium-wide shot from the knees up, presenter on the left third facing the camera, with the empty glass panels filling the right two thirds, landscape 16:9.
@@ -64,11 +65,11 @@ Sources (cited here, never voiced), public READMEs only:
 ### Segment 4 (0:30 – 0:40): They Run in the Background
 
 * **Environment & Lighting:** {study} {desk-close}
-* **Avatar (Wardrobe & Physicality):** {outfit} Seated, forearms on the desk. At 0:33, glances over the left shoulder at the glowing monitor. At 0:35, turns back to the lens and raises one index finger beside the face.
+* **Avatar (Wardrobe & Physicality):** {outfit} Seated, forearms on the desk, head facing the camera and eyes on the lens for the whole clip, never turning toward the monitor. At 0:32, gives a small natural nod. At 0:35, opens one hand toward the camera, palm up, just above the desk.
 * **Visual Overlay:** At 0:31, the terminal windows slide toward the right edge and stack into one neat column, cursors still blinking. At 0:32, a caption under them: 'Claude Code sessions, running in the background'.
 * **Spoken Script:**
-  "Most of the agents are Claude Code sessions running in the background. So I built one place to see them all."
-* **Vocal Direction:** Matter-of-fact, then a slight lift on 'see them all'.
+  "Most of the agents are Claude Code sessions running in the background, so I built one place to see them all."
+* **Vocal Direction:** Conversational, one flowing sentence with no pause after 'background', then a slight lift on 'see them all'.
 
 ---
 
@@ -79,7 +80,7 @@ Sources (cited here, never voiced), public READMEs only:
 * **Visual Overlay:** At 0:41, the name 'klepsydra' with 'open source' under it, upper right. At 0:43, a thin bar slides in along the top edge and fills from blue toward yellow, labeled 'usage used'. At 0:46, five small round portraits with colored rings line up beside it, one per session.
 * **Spoken Script:**
   "That's klepsydra, my open-source tool. A thin bar shows how much of my usage limit is used, plus one portrait per session."
-* **Vocal Direction:** Proud and easy. Pronounce klepsydra 'KLEP-sih-druh'.
+* **Vocal Direction:** Proud and easy. Pronounce klepsydra 'kleps-EE-druh', stress on EE as in 'see'.
 
 ---
 
@@ -141,11 +142,11 @@ Sources (cited here, never voiced), public READMEs only:
 ### Segment 11 (1:40 – 1:50): Gates
 
 * **Environment & Lighting:** {study} {desk-shot}
-* **Avatar (Wardrobe & Physicality):** {outfit} Seated upright. At 1:44, raises the right hand flat, palm toward the camera, and holds it still for two seconds. At 1:47, lowers it to the desk and nods once.
+* **Avatar (Wardrobe & Physicality):** {outfit} Seated upright. At 1:41, leans in with raised eyebrows. At 1:44, raises the right hand flat, palm toward the camera, and holds it still for two seconds. At 1:47, lowers it to the desk and nods once.
 * **Visual Overlay:** At 1:41, a card labeled 'commit' slides from the right toward a simple glowing gate. At 1:42, a caption: 'a check in code'. At 1:43, the name 'techne' with 'open source' under it. At 1:45, the gate closes with one line of the card's text highlighted in red.
 * **Spoken Script:**
   "Then come gates: checks written in code. My techne plugins can block a commit that carries a banned line."
-* **Vocal Direction:** Firm and plain. Stress 'written in code'. Pronounce techne 'TEK-nee'.
+* **Vocal Direction:** Energetic, like revealing the best part. Hit 'Then' hard with a rising lift, a tiny beat after 'gates', then land 'checks written in code' with punch. Lively pitch, never flat. Pronounce techne 'TEK-nee'.
 
 ---
 
@@ -224,7 +225,7 @@ Sources (cited here, never voiced), public READMEs only:
 * **Visual Overlay:** At 0:21, a grid of six agent cards fills the glass above the head, with 'klepsydra, open source' over it. The cards sort into rows as each color is named: at 0:24 orange 'needs you', at 0:26 blue 'working', at 0:28 green 'done'.
 * **Spoken Script:**
   "My open-source tool, klepsydra, puts every agent on one wall. Orange waits on me, blue is working, green is done."
-* **Vocal Direction:** Bright. Pronounce klepsydra 'KLEP-sih-druh'. One beat per color.
+* **Vocal Direction:** Bright. Pronounce klepsydra 'kleps-EE-druh', stress on EE as in 'see'. One beat per color.
 
 ---
 
@@ -258,9 +259,9 @@ Instrumental only, 30 seconds, seamless loop. 96 BPM, key of A minor. Clean elec
 
 ## Transitions & SFX Schedule
 
-Long version: a soft digital whoosh on each cut between the desk and the control room (0.6 s, centered on the cut). A quiet UI blip as each status color is named (1:03, 1:05, 1:07). A low gate 'clunk' as the gate closes (1:45). A light chime when the outro links appear (2:21).
+Long version: a soft digital whoosh on each cut between the desk and the control room (0.6 s, centered on the cut). A quiet UI blip as each status color is named (segment 7). A low gate 'clunk' as the gate closes (segment 11). A light chime when the outro links appear (segment 15).
 
-Short: a quick whoosh into each cut (0:10, 0:20, 0:30, 0:40), 0.5 s each, and the loop bed carries 0:50 back to 0:00.
+Short: a quick whoosh into each cut, 0.5 s each, and the loop bed carries the end back to 0:00.
 
 ---
 
@@ -272,12 +273,10 @@ Short: a quick whoosh into each cut (0:10, 0:20, 0:30, 0:40), 0.5 s each, and th
 
   One orchestrator keeps the to-do list and starts each agent from a written brief. Each agent works in its own repo or git worktree. klepsydra, my open-source tool, shows every agent on one wall, with the ones waiting on me first. Before a change merges, a different agent reviews it, and gates from techne, my open-source plugins, block commits that break my rules.
 
-  00:00 Several agents at once
-  00:10 One orchestrator
-  00:40 The fleet wall
-  01:20 Reviewers and gates
-  02:00 The ledger and my job
-  02:20 Your turn
+  00:00 One orchestrator, several agents
+  00:29 The fleet wall
+  01:01 Reviewers and gates
+  01:32 The ledger and my job
 
   klepsydra: https://github.com/ajbarea/klepsydra
   techne: https://github.com/ajbarea/techne

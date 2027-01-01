@@ -134,6 +134,17 @@ def test_live_catches_lost_chapters_missing_label_and_auto_thumbnail() -> None:
     assert _results(_fake(_page(GOOD, []), shown=120), auto_thumbnail=True)["thumbnail"][0] is True
 
 
+def test_the_label_in_the_description_panels_row_counts() -> None:
+    def row(title: str, label: str) -> dict:
+        return {"listItemViewModel": {"title": {"content": title}, "trailingLabel": {"content": label}}}
+
+    def label(*rows: dict) -> str:
+        return yc.page_facts({"engagementPanels": [{"items": list(rows)}]}, {})["ai_label"]
+
+    assert label(row("Music", "1 song"), row("How this was made", "Made with AI")) == "Made with AI"
+    assert label(row("Music", "Made with AI")) == ""
+
+
 def test_a_label_without_the_disclosure_line_fails() -> None:
     marks = [("Introduction", 0), ("Odometry", 12), ("Wrap-up", 100)]
     r = _results(_fake(_page(GOOD, marks, "Made with AI"), shown=60), ai=True)

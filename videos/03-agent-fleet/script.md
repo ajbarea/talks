@@ -221,7 +221,7 @@ Sources (cited here, never voiced), public READMEs only:
 ### Segment S3 (0:20 – 0:30): The Wall
 
 * **Environment & Lighting:** {control-room} {wall-tall}
-* **Avatar (Wardrobe & Physicality):** {outfit} Standing, right hand held up beside the shoulder in a loose fist. At 0:24, holds up one finger. At 0:26, two fingers. At 0:28, three fingers and a smile.
+* **Avatar (Wardrobe & Physicality):** {outfit} Standing, left arm relaxed at the side, right hand held up beside the shoulder in a loose fist from the first frame, back of the fingers folded in, palm toward the camera. At 0:25, raises only the index finger and holds one finger up, with the other fingers and the thumb folded in. At 0:27, raises the middle finger beside it and holds two fingers up. At 0:28, raises the ring finger as well, holds three fingers up and smiles. The count only goes up: one, two, three, each held still until the next.
 * **Visual Overlay:** At 0:21, a grid of six agent cards fills the glass above the head, with 'klepsydra, open source' over it. The cards sort into rows as each color is named: at 0:24 orange 'needs you', at 0:26 blue 'working', at 0:28 green 'done'.
 * **Spoken Script:**
   "My open-source tool, klepsydra, puts every agent on one wall. Orange waits on me, blue is working, green is done."
@@ -280,12 +280,18 @@ Short: a quick whoosh into each cut, 0.5 s each, and the loop bed carries the en
 
   klepsydra: https://github.com/ajbarea/klepsydra
   techne: https://github.com/ajbarea/techne
+  techne docs: https://ajbarea.github.io/techne/
   Research AI agents or AI safety? Come build with me: open an issue on GitHub.
 
   An AI avatar of AJ narrates this video. It was made in Google Vids from AJ's own verified face and voice, and the music is AI-generated.
 
   #AIagents #AIsafety #ClaudeCode #DevTools #OpenSource
-- **Pinned comment:** If you had a team of AI agents, what would you build first?
+- **Pinned comment:**
+  If you had a team of AI agents, what would you build first?
+
+  Both tools in this video are free and open source:
+  klepsydra, the wall: https://github.com/ajbarea/klepsydra
+  techne, the reviewers and gates: https://github.com/ajbarea/techne
 - **Tags:** AI agents, AI safety, Claude Code, coding agents, multi-agent, orchestrator, git worktree, AI code review, developer tools, open source, klepsydra, techne
 - **Settings:** not made for kids; AI use: Yes.
 

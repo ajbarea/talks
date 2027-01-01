@@ -126,6 +126,10 @@ def page_facts(data: dict, player: dict) -> dict:
             marks.append(mark)
     made = _walk(data, "howThisWasMadeSectionViewModel")
     label = next((m.get("bodyHeader", {}).get("content", "") for m in made), "")
+    if not label:  # since 2027-01 a row of the description panel: title "How this was made", the label at its end
+        rows = (r for r in _walk(data, "listItemViewModel") if isinstance(r, dict))
+        rows = (r for r in rows if r.get("title", {}).get("content") == "How this was made")
+        label = next((r.get("trailingLabel", {}).get("content", "") for r in rows), "")
     return {
         "title": details.get("title", ""),
         "description": details.get("shortDescription", ""),

@@ -92,7 +92,8 @@ def main() -> None:
     cues = short_cues(json.loads((Path(__file__).parent / "short-times.json").read_text())) if short else CUES
     placed = [(start[s] + t, kind) for s, t, kind in cues]
     names = [c["name"] for c in clips]
-    placed += [(start[b] - 0.3, "whoosh") for a, b in zip(names, names[1:], strict=False) if short or (a in DESK) != (b in DESK)]
+    joins = zip(names, names[1:], strict=False)
+    placed += [(start[b] - 0.3, "whoosh") for a, b in joins if short or (a in DESK) != (b in DESK)]
     for at, kind in placed:
         wav, peak = bank[kind]
         i = int(at * RATE)

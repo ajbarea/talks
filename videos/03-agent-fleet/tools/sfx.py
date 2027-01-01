@@ -3,7 +3,7 @@
     uv run --no-project --with numpy python3 sfx.py CUT.json OUT.wav
 
 Every sound is synthesised here, so there is nothing to license. Times are seconds into a scene,
-so a retake with new in and out points moves them.
+so a retake with new in and out points moves them. The Short's come from short-times.json.
 """
 
 import json
@@ -31,6 +31,20 @@ CUES = [
     *[("s14", t, "blip") for t in (5.3, 5.9, 6.5)],
     ("s15", 0.35, "chime"),
 ]
+
+
+def short_cues(times: dict) -> list[tuple[str, float, str]]:
+    """Return the Short's cues, placed from the same times its overlays use."""
+    s2, s3, s4, s5 = (times[k] for k in ("S2", "S3", "S4", "S5"))
+    return [
+        *[("S1", t, "pop") for t in (0.1, 0.5, 0.9, 1.3, 1.7)],
+        ("S2", s2["folder"], "blip"),
+        *[("S3", t, "blip") for t in s3["lit"]],
+        ("S4", s4["check"], "blip"),
+        ("S4", s4["gate"] + 0.13, "clunk"),
+        ("S5", s5["ask"], "chime"),
+        *[("S5", s5["loop"] + i * 0.3, "pop") for i in range(3)],
+    ]
 
 
 def tone(freq: float, length: float, decay: float) -> np.ndarray:
@@ -74,9 +88,11 @@ def main() -> None:
         start[c["name"]] = total
         total += c["out"] - c["in"]
     mix, bank = np.zeros(int(total * RATE) + RATE * 2), sounds()
-    placed = [(start[s] + t, kind) for s, t, kind in CUES]
+    short = "S1" in start
+    cues = short_cues(json.loads((Path(__file__).parent / "short-times.json").read_text())) if short else CUES
+    placed = [(start[s] + t, kind) for s, t, kind in cues]
     names = [c["name"] for c in clips]
-    placed += [(start[b] - 0.3, "whoosh") for a, b in zip(names, names[1:], strict=False) if (a in DESK) != (b in DESK)]
+    placed += [(start[b] - 0.3, "whoosh") for a, b in zip(names, names[1:], strict=False) if short or (a in DESK) != (b in DESK)]
     for at, kind in placed:
         wav, peak = bank[kind]
         i = int(at * RATE)

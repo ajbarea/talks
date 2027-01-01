@@ -3,6 +3,7 @@
     uv run --no-project --with playwright python3 render.py CUT.json FACES_DIR OUT_DIR [s1 s2 ...]
     ... --still s6@7.0 ...   # one frame, for a look
 
+A cut taller than it is wide also gets short.js, with its cue times from short-times.json.
 Scene lengths come from cut.json, so a retake with new in and out points needs no edit here.
 A frame whose HTML equals the one before it is hard-linked, not drawn again.
 """
@@ -20,14 +21,18 @@ HERE = Path(__file__).parent
 CAST = ["hephaestus", "athena", "hermes", "metis", "argos", "mneme", "elpis"]
 
 
-def page_html(faces: Path) -> str:
-    """Return the page with the stylesheet, the portraits and the scenes inlined."""
+def page_html(faces: Path, times: Path, tall: bool) -> str:
+    """Return the page with the stylesheet, the portraits and the scenes inlined; a tall cut adds the Short's."""
     css = (HERE / "overlays.css").read_text()
     for i, name in enumerate(CAST, 1):
         data = base64.b64encode((faces / f"{name}-192.webp").read_bytes()).decode()
         css += f"\n.f{i}{{background-image:url(data:image/webp;base64,{data})}}"
     warm = "".join(f'<i class="face f{i}" style="position:absolute;left:-200px"></i>' for i in range(1, len(CAST) + 1))
-    return f"<style>{css}</style><div id=o></div>{warm}<script>{(HERE / 'overlays.js').read_text()}</script>"
+    code = (HERE / "overlays.js").read_text()
+    if tall:
+        code += f"\nconst AT = {times.read_text()};\n{(HERE / 'short.js').read_text()}"
+    tag = "<html class=tall>" if tall else ""
+    return f"{tag}<style>{css}</style><div id=o></div>{warm}<script>{code}</script>"
 
 
 def main() -> None:
@@ -38,8 +43,9 @@ def main() -> None:
     length = {c["name"]: round((c["out"] - c["in"]) * fps) for c in spec["clips"]}
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
-        page = browser.new_page(viewport={"width": 1920, "height": 1080})
-        page.set_content(page_html(Path(faces)))
+        width, height = spec["size"]
+        page = browser.new_page(viewport={"width": width, "height": height})
+        page.set_content(page_html(Path(faces), HERE / "short-times.json", height > width))
         page.wait_for_timeout(400)
         for name in names:
             scene, _, still = name.partition("@")

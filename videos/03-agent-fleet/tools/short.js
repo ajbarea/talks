@@ -1,7 +1,7 @@
 // Overlays for the Short (1080x1920), after overlays.js: t is seconds into the scene in the cut.
 // Nothing sits over the face (y 330 to 760), above y 135 or below y 1320, where a phone covers it,
 // and the cards from y 790 down stop by x 955, left of YouTube's buttons.
-const CARDS = [['docs-site', 'has a question'], ['web', 'has a question'], ['app-a', 'writing code'], ['api', 'writing code'], ['tests', 'merged'], ['app-b', 'merged']];
+const CARDS = [['docs-site', 'asks you'], ['web', 'asks you'], ['app-a', 'writing code'], ['api', 'writing code'], ['tests', 'merged'], ['app-b', 'merged']];
 const ROWS = [['orange', '! needs you'], ['blue', '… working'], ['green', '✓ done']];
 const smooth = k => k * k * (3 - 2 * k);
 const head = (t, at, html, w = 760) => box(t, at, (1080 - w) / 2, 140, w, html, 'row mid');
@@ -24,16 +24,17 @@ Object.assign(SCENES, {
           + (q > 0 && q < 1 ? `<div class="note" style="left:${r(nx - 52)}px;top:${r(ny)}px">brief</div>` : '');
       }).join('') + say(t, AT.S2.say);
   },
+  // The counting hand is up at the right, from x 730: every card stays left of it.
   S3: t => {
     const { name, grid, lit } = AT.S3, sort = smooth(c((t - lit[0] + 0.5) / 0.5)), mix = [3, 0, 4, 1, 5, 2];
     return head(t, name, `<h2>klepsydra</h2>${badge('blue', 'open source')}`, 620)
       + CARDS.map(([n, s], i) => {
         const row = Math.floor(i / 2), m = mix[i], on = t >= lit[row];
-        const x = (40 + (m % 2) * 460) * (1 - sort) + (285 + (i % 2) * 340) * sort;
+        const x = (24 + (m % 2) * 354) * (1 - sort) + (230 + (i % 2) * 250) * sort;
         const y = 790 + (Math.floor(m / 2) * (1 - sort) + row * sort) * 140;
-        return box(t, grid + i * 0.08, x, y, r(445 - 117 * sort), `${of(n)}<div><h3>${n}</h3><p>${s}</p></div>`, 'row slim ' + (on ? ROWS[row][0] + ' glow' : ''));
+        return box(t, grid + i * 0.08, x, y, r(345 - 102 * sort), `${of(n)}<div><h3>${n}</h3><p>${s}</p></div>`, 'row slim tiny ' + (on ? ROWS[row][0] + ' glow' : ''));
       }).join('')
-      + ROWS.map(([k, l], i) => t >= lit[i] ? `<div class="box plain" style="left:24px;top:${r(820 + i * 140)}px;width:260px;opacity:${r(p(t, lit[i], 0.3))}">${badge(k + ' xl', l)}</div>` : '').join('')
+      + ROWS.map(([k, l], i) => t >= lit[i] ? `<div class="box plain" style="left:24px;top:${r(808 + i * 140)}px;width:200px;opacity:${r(p(t, lit[i], 0.3))}">${badge(k + ' lg', l)}</div>` : '').join('')
       + say(t, AT.S3.say);
   },
   S4: t => {

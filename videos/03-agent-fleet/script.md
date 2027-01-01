@@ -291,7 +291,7 @@ Short: a quick whoosh into each cut, 0.5 s each, and the loop bed carries the en
 
   Both tools in this video are free and open source:
   klepsydra, the wall: https://github.com/ajbarea/klepsydra
-  techne, the reviewers and gates: https://github.com/ajbarea/techne
+  techne, the review steps and checks they follow: https://github.com/ajbarea/techne
 - **Tags:** AI agents, AI safety, Claude Code, coding agents, multi-agent, orchestrator, git worktree, AI code review, developer tools, open source, klepsydra, techne
 - **Settings:** not made for kids; AI use: Yes.
 
@@ -302,7 +302,7 @@ Short: a quick whoosh into each cut, 0.5 s each, and the loop bed carries the en
   One orchestrator, a brief per agent, a different agent to review, and gates in code. klepsydra is my open-source tool that shows them all.
 
   klepsydra: https://github.com/ajbarea/klepsydra
-  techne, my open-source plugins with the gates: https://github.com/ajbarea/techne
+  techne, the review steps and checks they follow: https://github.com/ajbarea/techne
 
   An AI avatar of AJ narrates this video. It was made in Google Vids from AJ's own verified face and voice, and the music is AI-generated.
 

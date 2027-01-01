@@ -1,4 +1,4 @@
-"""Tests for serve.py free-port detection and build.py template guard (#130)."""
+"""Tests for serve.py free-port detection and build.py template guard."""
 
 from __future__ import annotations
 

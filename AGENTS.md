@@ -4,7 +4,7 @@ AJ Barea's research talks as web decks (reveal.js), one folder per talk, publish
 
 ## Commands
 
-`make help` lists every target; `make setup` installs the dev tools. `make tts TALK=<name>` generates rehearsal audio narration (`talk.mp3` and `talk.vtt`), supporting local keryx synthesis or edge-tts with transition chimes and synced WebVTT captions. Before a PR run `make check`, which is everything CI runs (lint, tests, figures, QR codes, the slide gates, exports and the site) and drives Chromium. It reads `SLIDES` (the `graphe:slides` script, default `../techne/...`), `SPHRAGIS` (default `../sphragis`) and `QFL` (default `../csci739-qfl-privacy`); from a worktree under `.claude/worktrees/`, set them to the real checkouts, or the figure tests skip and the gates stop.
+`make help` lists every target; `make setup` installs the dev tools. `make tts TALK=<name>` generates rehearsal audio narration (`talk.mp3` and `talk.vtt`), supporting local keryx synthesis or edge-tts with transition chimes and synced WebVTT captions. Before a PR run `make check`, which is everything CI runs (lint, the workflow checks, tests, figures, QR codes, the slide gates, exports and the site) and drives Chromium. It reads `SLIDES` (the `graphe:slides` script, default `../techne/...`, also found from a worktree), `SPHRAGIS` (default `../sphragis`) and `QFL` (default `../csci739-qfl-privacy`); from a worktree under `.claude/worktrees/`, set the last two to the real checkouts, or the figure tests skip and `make figures-check` fails.
 
 ## Rules
 
@@ -22,4 +22,4 @@ AJ Barea's research talks as web decks (reveal.js), one folder per talk, publish
 
 ## State
 
-`federated-agents/README.md` holds that talk's own notes.
+`IMPL.md` holds the current slice and points to the rest of the open work. A talk's own notes are in its folder's `README.md`, where it has one.

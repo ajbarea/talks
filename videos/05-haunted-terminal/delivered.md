@@ -1,4 +1,4 @@
-<!-- budget: 1100 words -->
+<!-- budget: 1200 words -->
 # The Terminal That Haunted Me (as delivered)
 
 What the final 50-second cut says and shows, beat by beat. AJ made it in Google Vids from example 2 in [the director skill's examples](../youtube-director/references/examples.md), cut to five 10-second clips. The spoken lines are the cleaned captions (`spooky.en.srt`), checked word for word against a local speech-to-text pass.
@@ -80,3 +80,14 @@ Sources: none. The story is a made-up Halloween sketch; the pinned comment links
 ## Short (9:16, 1080x1920)
 
 The same 50 seconds and audio, cropped to 608x1080 per shot and scaled to 1080x1920. Each crop keeps the face or the screen; the 11-frame 'PROCESS KILLED' shot is letterboxed so the words fit. The Gemini mark is redrawn top-right in every frame, since the crops cut the original. The baked 'Pinned Comment' card falls outside the outro crop; a pasted copy showed its animation and an empty box, so the spoken line carries the call to action. Crop table and commands: [TOOLING-NOTES.md](TOOLING-NOTES.md).
+
+## Audience, read on day 51
+
+From YouTube Studio on 21 Dec 2026, about 2:35 PM, since publication.
+
+| Cut | Views | Average view duration | Stayed to watch (feed) | Likes | Comments | Subscribers gained |
+|---|---|---|---|---|---|---|
+| Short | 35 | 0:21 of 0:51 (42%) | 37.8% | 2 | 0 | 0 |
+| Video | 17 | 0:23 of 0:51 (46%) | not a Short | 1 | 1, not opened | 0 |
+
+Both went public on 31 Oct 2026. The video had 43 impressions and a 9.3% click-through rate.

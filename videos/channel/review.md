@@ -1,6 +1,6 @@
 # Channel refresh: review file (talks #44)
 
-Every change planned for the public videos on @AJBarea, in one place, before anything is applied in YouTube Studio.
+Every change planned for the public videos on @AJBarea, in one place, written before it was applied in YouTube Studio in October 2026.
 
 | Tier | Videos | What changes |
 |---|---|---|
@@ -25,6 +25,16 @@ Every description passes `make videos-check` (`tests/test_channel_refresh.py` fo
 
 - Custom thumbnails for Tier 1 uploads that still show an auto frame: each needs a face frame and the video's own visual (upload-package.md), so they are a follow-up.
 - The 2016 to 2017 gaming clips keep their titles, tags and casual notes.
+
+</details>
+
+<details><summary>How it was applied, for the next refresh</summary>
+
+- Drive Studio through the Playwright MCP browser. If Studio shows "Create channel", pick @AJBarea in `/channel_switcher`.
+- Type a description line by line (`keyboard.insertText`, then Enter); `fill` does not register in Studio. Tags: `insertText`, then a real "," key after each one.
+- Studio's renderer reached 3.5 GB within about a dozen edits, against a 5 GB session cap: work in batches of 6 videos, with `browser_close` between batches.
+- Read every edit back after a reload, and skip Save when nothing changed, so a rerun is safe.
+- `refresh.py extract` rebuilds the tables from a fresh `yt-dlp` pull (`uvx yt-dlp --js-runtimes node ...`) and refuses an upload that fits no tier.
 
 </details>
 

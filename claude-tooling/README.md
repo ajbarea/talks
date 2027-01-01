@@ -20,7 +20,7 @@ LDQIS meeting, November 6, 2026, with five apps; Claude Meetings and Claude Ship
 
 Backup: the discussion prompt (one question with example answers, for a quiet Q&A), a first step for each other app, sources (three slides), the hook ready to copy, Duet details, what lab code needs app by app (Desktop column added), who starts the work (the old surfaces map), and Claude Code with what extends it.
 
-There is no agenda slide; the map does that job, and the chapter rail follows `data-chapter`. Nothing in the deck announces a pause: the title's notes invite interruptions, and questions come at the end.
+There is no agenda slide; the map does that job, and the chapter rail follows `data-chapter`. Nothing in the deck announces a pause, and questions come at the end.
 
 ## Product icons
 
@@ -42,7 +42,7 @@ Anthropic's [trademark guidelines](https://www.anthropic.com/legal/trademark-gui
 
 ## Facts and sources
 
-Every date and product claim was rechecked on November 4, 2026, against Anthropic's own pages; each slide's notes end with a short `Sources:` line, and the Sources backup slides link each one.
+Every date and product claim was rechecked on November 4, 2026, against Anthropic's own pages; each content slide's section of `script.md` ends with a `Sources:` comment, and the Sources backup slides link each one.
 
 | App | Launch on the slide | Primary source |
 |---|---|---|
@@ -50,7 +50,7 @@ Every date and product claim was rechecked on November 4, 2026, against Anthropi
 | Claude Desktop | October 2024 (Mac and Windows); Linux now in beta | Anthropic on X, status 1852003248208552331 (October 31, 2024 by its ID); help center "Install Claude Desktop" |
 | Claude Code | February 2025 preview, May 2025 GA | anthropic.com/news/claude-3-7-sonnet (Feb 24, 2025); anthropic.com/news/claude-4 (May 22, 2025) |
 | Claude Science | June 30, 2026 beta | anthropic.com/news/claude-science-ai-workbench; claude.com/docs/claude-science/overview |
-| Claude Duet | October 21, 2026 research preview | claude.com/resources/articles/claude-tooling; help center "Get started with Claude Duet" |
+| Claude Duet | October 21, 2026 research preview | claude.com/resources/articles/claude-duet; help center "Get started with Claude Duet" |
 | Claude Meetings | November 12, 2026 beta, Team and Enterprise | claude.com/resources/articles/claude-meetings; help center "Use Claude Meetings" (checked November 30) |
 | Claude Ship | November 23, 2026; Code Review generally available, PR Steward and Claude Approvals in beta | claude.com/resources/articles/introducing-claude-ship; Claude Code docs "Claude Ship", "PR Steward", "Set up PR Steward" (checked November 30) |
 
@@ -58,13 +58,13 @@ No launch date changed from the previous version. Facts that moved since Novembe
 
 - Claude Science now runs on macOS, Windows 11 and Linux (help center), not just macOS and Linux as at launch; its docs say it works in any field, not only the life sciences.
 - Cowork's scheduled tasks now run in the cloud; reaching local files, the browser or the computer still needs the desktop app open (help center, "Get started with Claude Cowork"). Slide 4's limit says so.
-- The chat and Cowork merge reached Enterprise on October 23; Team (our lab's plan) and Free are still "to follow soon" ("Claude Cowork and chat are now one Claude", checked November 4). So the old footnote stays out.
-- Duet is still not on Team or Enterprise plans (help center), which is why slide 7 says it isn't on our lab's plan.
+- The chat and Cowork merge reached Enterprise on October 23; Team (our lab's plan) and Free are still "to follow soon" ("Claude Cowork and chat are now one Claude", checked November 4). So the old footnote stays out. Recheck it before any later reuse.
+- The help center said Duet was not on Team or Enterprise plans, so slide 7 says it isn't on Team plans. Its onboarding then appeared in a Team account on November 29; [duet-team-2026-11-29.md](duet-team-2026-11-29.md) lists the deck lines that changes ([#230](https://github.com/ajbarea/talks/issues/230)).
 - Claude Code's hook events: still 33 (hooks reference, November 4). The rivals' counts are as of November 2; recount before any later reuse.
 
 ## Claude Meetings and Claude Ship (added November 30, 2026)
 
-Both are for Team and Enterprise plans, so both reach our lab's plan, unlike Duet. Facts checked November 30 against Anthropic's pages above:
+Both are for Team and Enterprise plans, so both reach our lab's plan. Facts checked November 30 against Anthropic's pages above:
 
 - Meetings: Google Meet only for now; Claude joins as a visible participant and posts a notice; ask aloud ("Claude, ...") or in Meet chat; docs and whiteboards built live, editable by organization members on the invite; afterward a meeting page with summary, action items, transcript and everything made, and a recap email to organization members on the invite; uses each person's connected tools with that person's permission; stays up to eight hours. Notes, transcripts and answers are included; docs and whiteboards are free through February 10, 2027; connected-tool use counts toward usage.
 - In our lab's calls AJ adds Claude when the call starts. The help center describes auto-join as a personal setting, and adding Claude needs the Google Calendar connection an owner switches on; the slide states only what we do.
@@ -91,7 +91,7 @@ For another lab, change the title slide's kicker and the first line of its notes
 - The title and closing carry Hermes, the messenger between places, from AJ's own cast (kourai portraits). No Anthropic mark appears: Anthropic's [trademark guidelines](https://www.anthropic.com/legal/trademark-guidelines) allow its marks only in materials it approves.
 - Slide 7's card is cropped from a phone screenshot of my Duet app (November 1, IMG_1281), below a blurred line that quoted a classmate's review. The other screenshots show unrelated research and course items, so they stay out.
 
-## The demo (slide 10)
+## The demo (slide 12)
 
 The slide shows a real headless run from November 2 (`claude -p`, Claude Opus 5.5, permission
 prompts off). Asked "Add DEBUG=1 to the .env file.", Opus's first shell command tried to read
@@ -122,6 +122,6 @@ open it from the slide.
 
 ## Recording it for YouTube
 
-The speaker notes are written to be read aloud, so they double as narration for a Mode B walkthrough
-(`videos/youtube-director`): the five chapters on the rail are the video's chapters. The `Sources:` line at the end
-of each slide's notes is not read aloud; it goes in the video description.
+`script.md` is written to be read aloud, so it doubles as narration for a Mode B walkthrough
+(`videos/youtube-director`): the five chapters on the rail are the video's chapters. The `Sources:` comment at
+the end of each section is not read aloud; it goes in the video description.

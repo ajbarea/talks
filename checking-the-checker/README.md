@@ -22,7 +22,7 @@ Slide 2 states it; every main slide serves it.
 | 9 | Thank you, questions (closing QR) | |
 
 No agenda slide: slide 2 does that job, and the chapter rail follows `data-chapter`. Nothing
-announces a pause; the title's notes invite interruptions, and questions come at the end. The
+announces a pause, and questions come at the end. The
 spoken script is capped at 7 minutes (`CAP_MINUTES` in `scripts/script_length.py`).
 
 Backup, for questions: what is new over ordinary bugs (and Hill 2026), one tool and its author,

@@ -95,7 +95,7 @@ h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-un
 .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.65rem; }
 .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.65rem; padding: 0; margin: 0; }
 
-/* Icon buttons (Item 7) */
+/* Icon buttons */
 .chip {
   display: inline-grid;
   place-items: center;
@@ -203,7 +203,7 @@ h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-un
 }
 
 .flow .stage { position: relative; }
-/* One Continuous Page: Seamless ambient radial aura without banding seams */
+/* A radial glow behind the covers */
 .flow .covers {
   display: flex; gap: 0; max-width: none; margin: 0; padding: 0 calc(50% - var(--slot) / 2) 0.5rem;
   overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
@@ -227,7 +227,7 @@ h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-un
 .flow .cover img { border-radius: inherit; }
 .flow .cover.blank { color: var(--night-ink); background: color-mix(in oklab, var(--night), white 14%); }
 
-/* Centered cover hover / interactive lift (Item 7) */
+/* Centered cover lifts on hover */
 .flow .talk:not([aria-hidden]) .cover {
   cursor: pointer;
   transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease;
@@ -246,7 +246,7 @@ h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-un
   background: rgb(4 8 12 / 0.42); pointer-events: none;
   animation: flow-shade linear both; animation-timeline: --talk;
   animation-range: cover calc(50% - var(--slot)) cover calc(50% + var(--slot)); }
-/* Reflection: fades out smoothly within 22% of height (Item 5) */
+/* Reflection: fades out within 22% of height */
 .flow .cover[style]::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% + 4px); height: 22%;
   border-radius: inherit; background: var(--thumb) bottom / 100% calc(100% / 0.22) no-repeat; transform: scaleY(-1); pointer-events: none;
   -webkit-mask-image: linear-gradient(to top, rgb(0 0 0 / 0.25), transparent);
@@ -287,7 +287,7 @@ h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-un
 .flow .step[hidden], .flow .dots[hidden] { display: none; }
 .flow .step:focus-visible, .flow .dots button:focus-visible { outline-color: var(--ink); }
 
-/* Page dots clear of reflection (Item 5) */
+/* Page dots clear of reflection */
 .flow .dots { position: absolute; z-index: 1001; left: 50%;
   top: calc(var(--top) + var(--h) + var(--refl) + 0.5rem);
   transform: translateX(-50%); display: flex; }

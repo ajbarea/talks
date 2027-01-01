@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Generate complete rehearsal TTS audio and synced WebVTT subtitles for a talk.
+"""Read a talk's script aloud into one audio file, with WebVTT captions, for rehearsal.
 
-Features:
-- Local Kokoro speech synthesis via keryx (or optional edge-tts fallback).
-- Slide-by-slide synthesis with slide change chimes.
-- W3C-compliant WebVTT subtitle cue generation with period timestamp separators.
-- Automatic slide script resolution and figure extraction.
+Each slide is synthesized on its own, by keryx (local Kokoro) when one is found and by edge-tts
+otherwise, and joined with a chime at each slide change. Beside the audio (default
+<talk>/talk.mp3) it writes a .vtt with one cue per slide; the talk's folder also gets
+spoken_script.txt and slide_chime.wav. Needs ffmpeg and ffprobe.
 
 Usage:
     python3 scripts/tts.py federated-agents-step-one
@@ -64,7 +63,7 @@ def format_vtt_ts(seconds: float) -> str:
 
 
 def parse_script_text(raw_text: str) -> list[tuple[str, str]]:
-    """Extract slide titles and clean spoken narration lines from script markdown."""
+    """(title, spoken text) for each `## ` section, without comment lines and click marks."""
     slides: list[tuple[str, str]] = []
     curr_title = ""
     curr_lines: list[str] = []
@@ -79,10 +78,9 @@ def parse_script_text(raw_text: str) -> list[tuple[str, str]]:
                 curr_lines = []
             curr_title = line[3:].strip()
             continue
-        # Skip markdown top headings or HTML comment lines
         if line.startswith("#") or line.startswith("<!--") or line.endswith("-->"):
             continue
-        # Strip click markers (▶) and collapse multiple whitespace
+        # ▶ marks a click in the script; it is not spoken
         cleaned = line.replace("▶", "").strip()
         cleaned = re.sub(r"\s+", " ", cleaned)
         if cleaned:
@@ -95,7 +93,8 @@ def parse_script_text(raw_text: str) -> list[tuple[str, str]]:
 
 
 def extract_slides(talk_name: str, root: pathlib.Path = ROOT) -> list[tuple[str, str]]:
-    """Resolve and extract slides for a talk, filling template figures if available."""
+    """The talk's sections from `script_length.py --print`, figures filled in; when that fails, from
+    the raw script.md, whose {figure} names then stay as typed."""
     script_runner = root / "scripts" / "script_length.py"
     if script_runner.is_file():
         res = subprocess.run(
@@ -139,18 +138,17 @@ def _keryx_checkout_dirs(root: pathlib.Path) -> list[pathlib.Path]:
 
 
 def find_keryx_command(root: pathlib.Path | None = None) -> list[str] | None:
-    """Find a runnable keryx command capable of --out file synthesis."""
+    """The keryx command to run: KERYX_BIN, then a sibling checkout through uv, then PATH; None if
+    there is none. Nothing checks that it supports `say --out`."""
     if keryx_bin := os.environ.get("KERYX_BIN"):
         return [keryx_bin]
 
-    # Check sibling checkout (and main checkout's sibling when running from a git worktree)
     base = (ROOT if root is None else root).resolve()
     if shutil.which("uv"):
         for sibling_keryx in _keryx_checkout_dirs(base):
             if sibling_keryx.is_dir() and (sibling_keryx / "pyproject.toml").is_file():
                 return ["uv", "run", "--project", str(sibling_keryx), "keryx"]
 
-    # Check PATH binary
     which_keryx = shutil.which("keryx")
     if which_keryx:
         return [which_keryx]
@@ -162,7 +160,8 @@ def detect_engine(
     requested_engine: str | None = None,
     requested_voice: str | None = None,
 ) -> str:
-    """Determine whether to use keryx or edge-tts."""
+    """The engine asked for; otherwise edge-tts for a voice named like one of its own, keryx when it
+    is found, and edge-tts when it is not."""
     if requested_engine and requested_engine != "auto":
         return requested_engine.lower()
 
@@ -271,7 +270,7 @@ def build_vtt_cues(
     trail_silence: float = 0.4,
     include_chime: bool = True,
 ) -> str:
-    """Build a W3C-compliant WebVTT subtitle track."""
+    """The WebVTT text: one cue per slide with its whole script, and one per chime."""
     vtt_lines: list[str] = ["WEBVTT", ""]
     current_time = 0.0
     cue_idx = 1
@@ -335,7 +334,6 @@ def main(argv: list[str] | None = None) -> int:
     if not voice:
         voice = DEFAULT_KERYX_VOICE if engine == "keryx" else DEFAULT_EDGE_VOICE
 
-    # Save spoken text reference
     spoken_text = "\n\n".join(f"## {title}\n{text}" for title, text in slides)
     (talk_dir / "spoken_script.txt").write_text(spoken_text + "\n", encoding="utf-8")
 
@@ -360,7 +358,6 @@ def main(argv: list[str] | None = None) -> int:
         slide_files = [to_wav(f, tmp_dir / f"slide_{i:03d}_24k.wav") for i, f in enumerate(slide_files, 1)]
         slide_durations = [get_duration(f) for f in slide_files]
 
-        # Prepare silence assets
         silence_03 = tmp_dir / "silence_03.wav"
         silence_04 = tmp_dir / "silence_04.wav"
         subprocess.run(
@@ -382,7 +379,6 @@ def main(argv: list[str] | None = None) -> int:
             chime_dur = get_duration(chime_file)
             shutil.copy(chime_file, talk_dir / "slide_chime.wav")
 
-        # Assemble concatenation list for ffmpeg concat demuxer
         concat_list = tmp_dir / "concat_list.txt"
         with open(concat_list, "w", encoding="utf-8") as cl:
             for idx, slide_file in enumerate(slide_files, 1):
@@ -395,7 +391,6 @@ def main(argv: list[str] | None = None) -> int:
                         cl.write(f"file '{silence_03}'\n")
                 cl.write(f"file '{slide_file}'\n")
 
-        # Concatenate audio into final file
         codec_args = ["-c:a", "libmp3lame", "-b:a", "128k"] if out_audio.suffix == ".mp3" else []
         subprocess.run(
             ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list), *codec_args, str(out_audio)],
@@ -403,7 +398,6 @@ def main(argv: list[str] | None = None) -> int:
             capture_output=True,
         )
 
-        # Generate synced WebVTT
         vtt_content = build_vtt_cues(
             slides=slides,
             slide_durations=slide_durations,

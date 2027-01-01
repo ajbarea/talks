@@ -247,7 +247,7 @@ def problem(slide):
     rows = (
         ("House rules like this live in code review, ", "one comment at a time, rarely written down."),
         (
-            "Pooling what organizations share would help all, ",
+            "Pooling what organizations share could help all, ",
             "but pooled training can reveal each one's private practice.",
         ),
     )
@@ -326,7 +326,7 @@ def evidence(slide, r):
         4.27,
         4.4,
         0.65,
-        [[("A planted fake rule, ", True, ACCENT), (f"as a check: found in {found} of {runs} splits", False, INK)]],
+        [[("Planted fake rules, ", True, ACCENT), (f"as a check: found in {found} of {runs} splits", False, INK)]],
         LABEL_PT,
     )
     per_row, d, gap = 15, 0.22, 0.083
@@ -462,7 +462,7 @@ SLIDES = (
         problem,
         [
             "Assistant connects directly; reviewer: use our helper. House rules live in review",
-            "Pooling helps all, but pooled training can reveal each one's private practice",
+            "Pooling could help all, but pooled training can reveal each one's private practice",
             "Why care: an assistant on your team follows your rules without handing them out",
         ],
     ),
@@ -481,7 +481,7 @@ SLIDES = (
         [
             "Corpus: OpenStack, Wikimedia, Qt; pass rule registered on OSF in December",
             "Own vs sibling add-on on unseen reviews: own wins at OpenStack and Qt; any Wikimedia lead is negligible",
-            "Planted fake rule found in every split; convention vs vocabulary still open",
+            "Planted fake rules found in every split; convention vs vocabulary still open",
         ],
     ),
     (

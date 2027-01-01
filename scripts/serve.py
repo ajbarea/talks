@@ -29,7 +29,7 @@ def is_port_available(port: int, host: str = "127.0.0.1") -> bool:
 
 
 def find_free_port(start_port: int = 8765, max_attempts: int = 100, host: str = "127.0.0.1") -> int:
-    """Find the first free port starting at start_port."""
+    """The first free port in max_attempts from start_port, else any free port the system gives."""
     for p in range(start_port, start_port + max_attempts):
         if is_port_available(p, host):
             return p

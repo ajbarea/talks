@@ -49,5 +49,6 @@ small{display:block;margin-top:14px;font-size:21px;color:#9aa7b0}
 .tall,.tall body{width:1080px;height:1920px}
 .tall .col{padding:22px 14px}.tall .folder svg{flex:none}
 .mid{justify-content:center}.slim{padding:14px 20px}.slim .face{width:76px;height:76px}.slim h3{font-size:28px}.slim p{font-size:23px}
+.tiny{padding:12px 10px;gap:10px}.tiny .face{width:60px;height:60px}.tiny p{white-space:nowrap}.badge.lg{font-size:28px;padding:11px 15px}
 .say{position:absolute;left:60px;top:1230px;width:960px;text-align:center}
 .say b{display:inline-block;padding:12px 26px;border-radius:14px;background:rgba(10,14,18,.8);font-size:46px;line-height:1.15;font-weight:750;color:#fff}

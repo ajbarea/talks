@@ -2,10 +2,11 @@
 # Video Script: How a Fleet of AI Agents Builds My Software
 
 Production Mode: Mode A (Google Vids, AJ's personal avatar)
-Long version: Landscape 16:9 (1920x1080), 2:30
-Short: Vertical 9:16 (1080x1920), 50 seconds
+Long version: Landscape 16:9 (1920x1080), 2:30 planned, 1:56 cut
+Short: Vertical 9:16 (1080x1920), 50 seconds planned, 37.5 cut
 Delivery Tone: Friendly, confident behind-the-scenes tour for people who code a little and for researchers who study AI agents.
 Names: 'klepsydra', 'techne'
+In the prompt: write klepsydra as klepSEEdra, put the spoken line after a colon without quotation marks, and say how he speaks in the sentence before it. The plain spelling came out as 'kleps-eye-dra' (measured 2027-01-01).
 Known names: 'Claude Code', 'GitHub'
 On screen: only made-up names and the two public repository links; no private repository, account, email, token or key.
 Palette for every overlay: near-black panel '#0f141a' at 85% opacity with a thin cyan edge '#4cc3d9', off-white text '#eef3f6', orange '#f08a24' for 'needs you', blue '#3d8bfd' for 'working', green '#2fae66' for 'done'. Inter, sentence case. Each item fades or slides in over 0.4 s and stays inside the middle 90% of the frame; in the Short, everything sits between y 192 and y 1320.

@@ -9,7 +9,7 @@ Names: 'klepsydra', 'techne'
 In the prompt: write klepsydra as klepSEEdra, put the spoken line after a colon without quotation marks, and say how he speaks in the sentence before it. The plain spelling came out as 'kleps-eye-dra' (measured 2027-01-01).
 Known names: 'Claude Code', 'GitHub'
 On screen: only made-up names and the two public repository links; no private repository, account, email, token or key.
-Palette for every overlay: near-black panel '#0f141a' at 85% opacity with a thin cyan edge '#4cc3d9', off-white text '#eef3f6', orange '#f08a24' for 'needs you', blue '#3d8bfd' for 'working', green '#2fae66' for 'done'. Inter, sentence case. Each item fades or slides in over 0.4 s and stays inside the middle 90% of the frame; in the Short, everything sits between y 192 and y 1320.
+Palette for every overlay: near-black panel '#0f141a' at 85% opacity with a thin cyan edge '#4cc3d9', off-white text '#eef3f6', orange '#f08a24' for 'needs you', blue '#3d8bfd' for 'working', green '#43c27a' for 'done'. Inter, sentence case. Each item fades or slides in over 0.4 s and stays inside the middle 90% of the frame; in the Short, everything sits between y 140 and y 1320, and the cards from y 790 down stop by x 955.
 
 The looks, written out in full in every clip's prompt:
 
@@ -259,9 +259,9 @@ Instrumental only, 30 seconds, seamless loop. 96 BPM, key of A minor. Clean elec
 
 ## Transitions & SFX Schedule
 
-Long version: a soft digital whoosh on each cut between the desk and the control room (0.6 s, centered on the cut). A quiet UI blip as each status color is named (1:03, 1:05, 1:07). A low gate 'clunk' as the gate closes (1:45). A light chime when the outro links appear (2:21).
+Long version: a soft digital whoosh on each cut between the desk and the control room (0.6 s, centered on the cut). A quiet UI blip as each status color is named (segment 7). A low gate 'clunk' as the gate closes (segment 11). A light chime when the outro links appear (segment 15).
 
-Short: a quick whoosh into each cut (0:10, 0:20, 0:30, 0:40), 0.5 s each, and the loop bed carries 0:50 back to 0:00.
+Short: a quick whoosh into each cut, 0.5 s each, and the loop bed carries the end back to 0:00.
 
 ---
 
@@ -273,12 +273,10 @@ Short: a quick whoosh into each cut (0:10, 0:20, 0:30, 0:40), 0.5 s each, and th
 
   One orchestrator keeps the to-do list and starts each agent from a written brief. Each agent works in its own repo or git worktree. klepsydra, my open-source tool, shows every agent on one wall, with the ones waiting on me first. Before a change merges, a different agent reviews it, and gates from techne, my open-source plugins, block commits that break my rules.
 
-  00:00 Several agents at once
-  00:10 One orchestrator
-  00:40 The fleet wall
-  01:20 Reviewers and gates
-  02:00 The ledger and my job
-  02:20 Your turn
+  00:00 One orchestrator, several agents
+  00:29 The fleet wall
+  01:01 Reviewers and gates
+  01:32 The ledger and my job
 
   klepsydra: https://github.com/ajbarea/klepsydra
   techne: https://github.com/ajbarea/techne

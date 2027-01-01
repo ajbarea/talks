@@ -1,6 +1,6 @@
 // Overlays for the Short (1080x1920), after overlays.js: t is seconds into the scene in the cut.
 // Nothing sits over the face (y 330 to 760), above y 135 or below y 1320, where a phone covers it,
-// and the lower cards end at x 955, left of YouTube's buttons.
+// and the cards from y 790 down stop by x 955, left of YouTube's buttons.
 const CARDS = [['docs-site', 'has a question'], ['web', 'has a question'], ['app-a', 'writing code'], ['api', 'writing code'], ['tests', 'merged'], ['app-b', 'merged']];
 const ROWS = [['orange', '! needs you'], ['blue', '… working'], ['green', '✓ done']];
 const smooth = k => k * k * (3 - 2 * k);
@@ -16,11 +16,11 @@ Object.assign(SCENES, {
     const { card, brief, folder } = AT.S2;
     return head(t, 0.3, `${face(1)}<div><h2>orchestrator</h2><p>keeps the to-do list</p></div>`)
       + [0, 1, 2].map(i => {
-        const n = ['app-a', 'docs-site', 'api'][i], b = ['fix-login', 'new-page', 'add-tests'][i], x = 30 + i * 345, k = p(t, folder + i * 0.25);
-        const q = c((t - brief - i * 0.3) / 0.8), e = smooth(q), from = [190, 890, 890][i], to = x + 165;
+        const n = ['app-a', 'docs-site', 'api'][i], b = ['fix-login', 'new-page', 'add-tests'][i], x = 24 + i * 314, k = p(t, folder + i * 0.25);
+        const q = c((t - brief - i * 0.3) / 0.8), e = smooth(q), from = [190, 890, 890][i], to = x + 151;
         // The notes run down the sides, and only turn in once they are below the chin.
         const ny = 300 + 560 * e, nx = from + (to - from) * smooth(c((e - 0.75) / 0.25));
-        return box(t, card + i * 0.12, x, 860, 330, `${face(i + 2)}<h3>${n}</h3><div class="folder" style="opacity:${r(k)};transform:scale(${r(0.9 + 0.1 * k)})"><svg viewBox="0 0 24 24"><path d="M2 6h7l2 2h11v11H2z"/></svg>${n} / ${b}</div>`, 'col')
+        return box(t, card + i * 0.12, x, 860, 303, `${face(i + 2)}<h3>${n}</h3><div class="folder" style="opacity:${r(k)};transform:scale(${r(0.9 + 0.1 * k)})"><svg viewBox="0 0 24 24"><path d="M2 6h7l2 2h11v11H2z"/></svg>${n} / ${b}</div>`, 'col')
           + (q > 0 && q < 1 ? `<div class="note" style="left:${r(nx - 52)}px;top:${r(ny)}px">brief</div>` : '');
       }).join('') + say(t, AT.S2.say);
   },

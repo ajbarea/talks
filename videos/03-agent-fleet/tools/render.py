@@ -1,7 +1,7 @@
 """Draw video 03's overlays as transparent PNG bands, one folder per scene.
 
     uv run --no-project --with playwright python3 render.py CUT.json FACES_DIR OUT_DIR [s1 s2 ...]
-    ... --still s6@7.0 ...   # one frame, for a look
+    ... s6@7.0   # one frame at 7.0 s, as OUT_DIR/s6.png, for a look
 
 A cut taller than it is wide also gets short.js, with its cue times from short-times.json.
 Scene lengths come from cut.json, so a retake with new in and out points needs no edit here.
@@ -41,6 +41,9 @@ def main() -> None:
     spec = json.loads(Path(cut).read_text())
     fps = spec["fps"]
     length = {c["name"]: round((c["out"] - c["in"]) * fps) for c in spec["clips"]}
+    # Checked before anything is drawn: each scene's folder is emptied first, and an empty name is OUT_DIR itself.
+    if unknown := [n for n in names if n.partition("@")[0] not in length]:
+        sys.exit(f"no such scene in {cut}: {unknown}; it has {', '.join(length)}")
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         width, height = spec["size"]

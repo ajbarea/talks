@@ -39,6 +39,17 @@ const SCENES = {
     const n = ['app-a', 'docs-site', 'api'][i], b = ['fix-login', 'new-page', 'add-tests'][i], k = p(t, 1.95 + i * 0.35);
     return box(t, 0.35 + i * 0.12, 850 + i * 345, 300, 320, `${face(i + 2)}<h3>${n}</h3><div class="folder" style="opacity:${r(k)};transform:scale(${r(0.9 + 0.1 * k)})"><svg viewBox="0 0 24 24"><path d="M2 6h7l2 2h11v11H2z"/></svg>${n} / ${b}</div>`, 'col');
   }).join('') + box(t, 5.15, 850, 760, 1010, '<b>git worktree</b> = a separate copy of the code on its own branch', 'cap'),
+  s4: t => {
+    const from = [[1210, 60], [1540, 180], [1210, 300], [1560, 440], [1230, 560]], k = c((t - 1.9) / 0.9), e = k * k * (3 - 2 * k);
+    return Object.keys(WHO).slice(0, 5).map((n, i) => term(t, 0.2 + i * 0.12, from[i][0] + (1560 - from[i][0]) * e, from[i][1] + (30 + i * 172 - from[i][1]) * e, n, 320)).join('')
+      + box(t, 2.75, 660, 975, 860, '<b>Claude Code</b> sessions, running in the background', 'cap');
+  },
+  s5: t => {
+    const k = p(t, 2.9), fill = 62 * p(t, 3.3, 1.6);
+    return box(t, 0.45, 1240, 170, 600, `<h2>klepsydra</h2>${t >= 1.25 ? badge('blue', 'open source') : ''}`, 'row big between')
+      + (k > 0 ? `<div class="usage" style="transform:translateY(${r(-90 * (1 - k))}px)"><s style="width:${r(fill)}%"></s></div>` : '') + box(t, 4.5, 60, 72, 210, 'usage used', 'cap tight')
+      + ['orange', 'blue', 'green', 'blue', 'green'].map((ring, i) => box(t, 6.35 + i * 0.13, 1240 + i * 126, 330, 96, face(i + 2), `plain ${ring} ring`)).join('');
+  },
   s6: t => {
     let h = ''; const k = c((t - 0.95) / 0.8);
     if (k > 0 && k < 1) h += `<div class="ripple" style="left:${r(900 - 260 * k)}px;top:${r(560 - 260 * k)}px;width:${r(520 * k)}px;height:${r(520 * k)}px;opacity:${r(1 - k)}"></div>`;
@@ -71,6 +82,15 @@ const SCENES = {
   },
   s10: t => [['runs the main claim', 2.45], ['traces what uses the code', 4.3], ['checks a list of known bug types', 6.4]].map(([l, at], i) =>
     box(t, at, 900, 260 + i * 190, 880, `<svg class="tick" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6" style="stroke-dashoffset:${r(26 * (1 - p(t, at + 0.2, 0.5)))}"/></svg><h2>${l}</h2>`, 'row big')).join(''),
+  s11: t => {
+    const shut = c((t - 4.25) / 0.16), stop = t >= 4.41, k = c((t - 3.5) / 0.9), red = t >= 5.7;
+    const x = 2000 - 400 * p(t, 0.6, 0.7) - 160 * k * k + (stop ? 26 * Math.exp(-(t - 4.41) * 9) : 0), g = p(t, 0.45);
+    const line = (w, bad) => `<s class="${bad && red ? 'bad' : ''}" style="width:${w}%"></s>`;
+    return box(t, 3.2, 1240, 60, 600, `<h2>techne</h2>${badge('blue', 'open source')}`, 'row big between')
+      + `<div class="box card code ${red ? 'redc' : ''}" style="left:${r(x)}px;top:300px;width:330px"><h3>commit</h3>${line(82)}${line(64)}${line(90, 1)}${line(48)}</div>`
+      + `<div class="gate ${stop ? 'shut' : ''}" style="opacity:${r(g)}"><s style="height:${r(60 + 140 * shut)}px"></s><s style="height:${r(60 + 140 * shut)}px"></s></div>`
+      + box(t, 2.0, 1240, 670, 600, 'a check in code', 'cap');
+  },
   s12: t => {
     const red = t >= 0.9; let h = '<div class="lights" style="opacity:' + r(p(t, 0, 0.3)) + '">';
     for (let i = 0; i < 8; i++) h += `<s class="${red && i === 5 ? 'red' : ''}"></s>`;

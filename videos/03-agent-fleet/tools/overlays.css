@@ -39,3 +39,10 @@ p{color:#c3d0d8;font-size:26px}.card p{font-size:23px;min-height:58px}.card.redc
 .tot{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid #2c3a45;font-size:28px}.tot strong{font-size:42px;font-variant-numeric:tabular-nums}
 small{display:block;margin-top:14px;font-size:21px;color:#9aa7b0}
 .lock{width:54px;flex:none}.lock *{fill:none;stroke:#43c27a;stroke-width:2.4}
+.between{justify-content:space-between}.tight{padding:8px 14px;font-size:26px}
+.ring{width:auto}.ring .face{width:104px;height:104px;border-width:6px}
+.usage{position:absolute;left:60px;top:28px;width:1800px;height:26px;border-radius:13px;background:rgba(15,20,26,.87);border:2px solid #4cc3d9;overflow:hidden}
+.usage s{display:block;height:100%;background:linear-gradient(90deg,#3d8bfd,#ffd166) 0 0/1116px 100%}
+.code s{display:block;height:14px;margin-top:18px;border-radius:7px;background:#5d6b75}.code s.bad{background:#ff5a52;box-shadow:0 0 18px #ff5a52}
+.gate{position:absolute;left:1400px;top:210px;width:26px;height:400px;display:flex;flex-direction:column;justify-content:space-between}
+.gate s{display:block;border-radius:8px;background:#7fdcec;box-shadow:0 0 34px #4cc3d9}.gate.shut s{background:#ffd166;box-shadow:0 0 40px #ffd166}

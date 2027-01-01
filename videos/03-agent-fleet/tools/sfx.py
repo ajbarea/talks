@@ -3,7 +3,7 @@
     uv run --no-project --with numpy python3 sfx.py CUT.json OUT.wav
 
 Every sound is synthesised here, so there is nothing to license. Times are seconds into a scene,
-so a retake with new in and out points moves them. Segment 11's gate 'clunk' waits for its retake.
+so a retake with new in and out points moves them.
 """
 
 import json
@@ -18,11 +18,14 @@ DESK = {"s1", "s4", "s5", "s8", "s11", "s13", "s14", "s15"}
 CUES = [
     *[("s1", t, "pop") for t in (0.55, 0.95, 1.35, 1.75, 2.15)],
     ("s2", 7.0, "blip"),
+    ("s5", 2.9, "blip"),
+    *[("s5", 6.35 + i * 0.13, "pop") for i in range(5)],
     ("s7", 2.64, "blip"),
     ("s7", 4.74, "blip"),
     ("s7", 6.62, "blip"),
     ("s8", 4.95, "chime"),
     *[("s10", t, "blip") for t in (2.65, 4.5, 6.6)],
+    ("s11", 4.38, "clunk"),
     ("s12", 0.9, "low"),
     ("s13", 5.7, "pop"),
     *[("s14", t, "blip") for t in (5.3, 5.9, 6.5)],
@@ -58,6 +61,7 @@ def sounds() -> dict[str, tuple[np.ndarray, float]]:
         "pop": (tone(520.0, 0.12, 0.025), 0.05),
         "low": (tone(196.0, 0.5, 0.12) + 0.5 * tone(233.1, 0.5, 0.12), 0.09),
         "chime": (chime, 0.06),
+        "clunk": (tone(98.0, 0.4, 0.07) + 0.6 * tone(147.0, 0.4, 0.05) + 0.25 * tone(1310.0, 0.4, 0.015), 0.11),
     }
 
 

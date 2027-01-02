@@ -125,7 +125,7 @@ Write the package in [references/upload-package.md](references/upload-package.md
   - *Resource Links:* one per line as `Label: URL`: public GitHub repos, paper preprints/arXiv, and web decks (`https://ajbarea.github.io/talks/<slug>/`).
   - *Cross-Funnel Link:* the companion Short (for presentations) or the full presentation (for Shorts).
   - *Channel Link:* `More videos: https://youtube.com/@AJBarea`
-  - *Hashtags:* 3 to 8, on the last line.
+  - *Hashtags:* 2 or 3, on the last line; concerts keep four.
 - **Pinned Comment:** one specific discussion question tied to a moment in the video, plus at most one code, paper or slide link.
 - **Studio Search Tags:** 5 to 15, for misspellings and synonyms; tags play a minimal role in discovery.
 - **End Screen:** Subscribe plus the most related video, for any 16:9 video of 25 seconds or more.

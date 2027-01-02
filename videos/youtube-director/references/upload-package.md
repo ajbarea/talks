@@ -23,7 +23,7 @@ Paste the description from `description.txt` in a plain editor, never from a ren
 4. **Chapters, one per line.** The first at `00:00`, at least 3, ascending, each at least 10 seconds ([YouTube Help 9884579](https://support.google.com/youtube/answer/9884579)). Take the times from the final export's captions (`ffmpeg -i final.mp4 -map 0:s:0 subs.srt`) or, for a published video, its own captions (`yt-dlp --write-auto-subs --skip-download`).
 5. **Links, one per line**, each as `Label: URL`. Only public repositories, papers and decks.
 6. **Channel line:** `More videos: https://youtube.com/@AJBarea`.
-7. **Hashtags, 3 to 8, on the last line.** YouTube shows the first three above the title and ignores every hashtag on a video that has more than 60 ([YouTube Help 6390658](https://support.google.com/youtube/answer/6390658)).
+7. **Hashtags, 2 or 3, on the last line,** and every one true of the video. Concerts keep their four: band, #LiveMusic, city, #Concert. YouTube shows the first three above the title and ignores every hashtag on a video that has more than 60 ([YouTube Help 6390658](https://support.google.com/youtube/answer/6390658)).
 
 The whole description stays under 5,000 bytes and has no `<` or `>`, which YouTube rejects ([YouTube Data API, `snippet.description`](https://developers.google.com/youtube/v3/docs/videos#snippet.description)).
 

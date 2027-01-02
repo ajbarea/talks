@@ -263,7 +263,7 @@ Short: an oven-timer ding on each numbered pill (0:13, 0:15, 0:24, 0:30), 0.5 s,
 
   An AI avatar of AJ narrates this video, made in Google Vids from his own verified face and voice, and the music is AI-generated.
 
-  #FederatedLearning #MachineLearning #AI #Privacy #ComputerScience
+  #FederatedLearning #MachineLearning #Privacy
 - **Pinned comment:** Which app on your phone would you want to learn this way?
 - **Tags:** federated learning, what is federated learning, federated averaging, FedAvg, machine learning for beginners, on-device learning, AI explained, privacy, Gboard, AI in hospitals, distributed learning
 - **Settings:** not made for kids; AI use: Yes.

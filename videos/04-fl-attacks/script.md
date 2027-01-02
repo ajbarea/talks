@@ -278,7 +278,7 @@ Short: a quick whoosh into each cut (0:10, 0:20, 0:30, 0:40), 0.5 s each, and th
 
   An AI avatar of AJ narrates this video. It was made in Google Vids from AJ's own verified face and voice.
 
-  #FederatedLearning #MachineLearning #AISecurity #Privacy #ComputerScience #Programming
+  #FederatedLearning #MachineLearning #AISecurity
 - **Pinned comment:** Would you trust a crowd of strangers' devices to train your AI? Tell me why or why not.
 - **Tags:** federated learning, FedAvg, Byzantine, poisoning attack, sign flipping, Gaussian noise attack, Krum, robust aggregation, machine learning security, privacy, AI for beginners, distributed learning
 - **Settings:** not made for kids; AI use: Yes.

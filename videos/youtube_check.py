@@ -34,7 +34,8 @@ ANY_STAMP = re.compile(rf"(?<![\d:]){STAMP}(?![\d:])")
 URL = re.compile(r"https?://\S+")
 HASHTAG = re.compile(r"(?<![\w/&#])#[^\W\d_][\w]*")
 DISCLOSURE = re.compile(r"\bAI[- ](?:avatar|clone|voice)\b|\b(?:text[- ]to[- ]speech|TTS) voice\b", re.I)
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+#: An honest client name: YouTube serves it the same page (checked 2027-01-01).
+UA = "ajbarea-talks-youtube-check/1.0 (+https://github.com/ajbarea/talks)"
 
 
 def seconds(stamp: str) -> int:

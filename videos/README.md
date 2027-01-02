@@ -53,7 +53,7 @@ New in this track:
 - `check_script.py`: runs graphe:vids' own script lint from a techne checkout (`make videos-check`; `make test` runs it too).
 - `youtube_check.py`: lints each `description.txt`; `make videos-verify ID=...` checks a live page.
 - `tools/`: thumbnail and slow-zoom helpers.
-- `channel/`: the refresh of every public upload: hand-written Tier 1 descriptions in `tier1/`, the concert and gaming tables that `refresh.py` renders, and `review.md`.
+- `channel/`: the refresh of every public upload: hand-written Tier 1 descriptions in `tier1/`, the concert and gaming tables that `refresh.py` renders, `review.md`, and `2027.md`, how the channel is set up now.
 - `youtube-director/`: the director skill, with its worked examples in `references/`.
 - `vids-reference.md`: what Google Vids can do, its limits and quotas, and the UI paths a browser agent uses (no API exists).
 

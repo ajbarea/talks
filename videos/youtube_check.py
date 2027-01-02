@@ -23,7 +23,7 @@ HOOK_MAX = 150
 #: Chapters: the first at 0:00, at least 3, each at least 10 seconds long (YouTube Help 9884579).
 MIN_CHAPTERS = 3
 MIN_CHAPTER_SECONDS = 10
-#: House cap; YouTube shows three above the title and ignores every hashtag past 60.
+#: The most an older description has; a new video gets 2 or 3 (upload-package.md), which the reviewer checks.
 MAX_HASHTAGS = 8
 #: Mean grey-level difference (0-255) below which the shown thumbnail is one of YouTube's own frames.
 SAME_FRAME = 3.0

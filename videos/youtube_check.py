@@ -92,7 +92,7 @@ def check_description(text: str, duration: int | None = None, ai: bool = False) 
             out.append((marks[-1][0], f"the last chapter lasts {duration - marks[-1][1]} s of a {duration} s video"))
     tags = [t for line in lines for t in HASHTAG.findall(URL.sub("", line))]
     if len(tags) > MAX_HASHTAGS:
-        out.append((0, f"{len(tags)} hashtags; keep to {MAX_HASHTAGS} (YouTube ignores all past 60)"))
+        out.append((0, f"{len(tags)} hashtags; a new video gets 2 or 3 (YouTube ignores all past 60)"))
     if ai and not discloses_ai(text):
         out.append((0, "the video is AI-narrated: add a line saying an AI avatar or text-to-speech voice narrates it"))
     return out

@@ -21,4 +21,4 @@ QGIS: https://qgis.org
 
 More videos: https://youtube.com/@ajbarea
 
-#earthquakes #QGIS #GIS #dataviz #geospatial #USGS #visualanalytics
+#earthquakes #QGIS #dataviz

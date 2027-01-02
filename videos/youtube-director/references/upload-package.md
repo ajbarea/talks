@@ -23,7 +23,7 @@ Paste the description from `description.txt` in a plain editor, never from a ren
 4. **Chapters, one per line.** The first at `00:00`, at least 3, ascending, each at least 10 seconds ([YouTube Help 9884579](https://support.google.com/youtube/answer/9884579)). Take the times from the final export's captions (`ffmpeg -i final.mp4 -map 0:s:0 subs.srt`) or, for a published video, its own captions (`yt-dlp --write-auto-subs --skip-download`).
 5. **Links, one per line**, each as `Label: URL`. Only public repositories, papers and decks.
 6. **Channel line:** `More videos: https://youtube.com/@AJBarea`.
-7. **Hashtags, 3 to 8, on the last line.** YouTube shows the first three above the title and ignores every hashtag on a video that has more than 60 ([YouTube Help 6390658](https://support.google.com/youtube/answer/6390658)).
+7. **Hashtags, 2 or 3, on the last line,** and every one true of the video. Concerts keep their four: band, #LiveMusic, city, #Concert. YouTube shows the first three above the title and ignores every hashtag on a video that has more than 60 ([YouTube Help 6390658](https://support.google.com/youtube/answer/6390658)).
 
 The whole description stays under 5,000 bytes and has no `<` or `>`, which YouTube rejects ([YouTube Data API, `snippet.description`](https://developers.google.com/youtube/v3/docs/videos#snippet.description)).
 
@@ -63,7 +63,7 @@ Built from the video's own material, never generated:
 | AI label | the "Made with AI" label is shown exactly when `AI=1` is set |
 | thumbnail | the shown thumbnail is none of YouTube's three auto frames (`AUTO_THUMB=1` accepts one) |
 
-The lint checks the hook, the 5,000-byte cap, `<` and `>`, one link and one timestamp per line, the chapter rules, the hashtag cap and, with `--ai`, the disclosure line; the 3-hashtag floor and the `Label: URL` shape are for the reviewer. An auto thumbnail picked in Studio on a new upload has not been tested against the three auto frames.
+The lint checks the hook, the 5,000-byte cap, `<` and `>`, one link and one timestamp per line, the chapter rules, the hashtag cap and, with `--ai`, the disclosure line; its cap of 8 only lets older descriptions pass, so 2 or 3 hashtags on a new video, and the `Label: URL` shape, are for the reviewer. An auto thumbnail picked in Studio on a new upload has not been tested against the three auto frames.
 
 YouTube can take a few minutes to rebuild chapters after an edit. A failure that persists means the line breaks or times are wrong.
 

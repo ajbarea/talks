@@ -312,7 +312,7 @@ Short: a paper-rustle into S1's clutter and a clean swipe into each Calm cut (0:
 
   An AI avatar of AJ plays both characters and narrates this video, and the music is AI-generated (Google Vids).
 
-  #AIagents #ClaudeCode #PromptEngineering #ContextEngineering #LLM #Programming
+  #AIagents #ClaudeCode #ContextEngineering
 - **Pinned comment:** Which rule does your AI agent keep breaking, and where would you put it: a principle, a hook, a reference file or an eval?
 - **Tags:** AI agents, context rot, prompt engineering, context engineering, Claude Code, hooks, agent rules, AGENTS.md, LLM evals, coding agents, AI for beginners, Chroma context rot
 

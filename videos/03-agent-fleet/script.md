@@ -271,7 +271,7 @@ Short: a quick whoosh into each cut, 0.5 s each, and the loop bed carries the en
 - **Description:**
   Several AI coding agents work on my projects at once. Here is how I run them like a team.
 
-  One orchestrator keeps the to-do list and starts each agent from a written brief. Each agent works in its own repo or git worktree. klepsydra, my open-source tool, shows every agent on one wall, with the ones waiting on me first. Before a change merges, a different agent reviews it, and gates from techne, my open-source plugins, block commits that break my rules.
+  It is a small AI software factory: multi-agent coding with Claude Code. One orchestrator keeps the to-do list and starts each agent from a written brief. Each agent works in its own repo or git worktree. klepsydra, my open-source tool, shows every agent on one wall, with the ones waiting on me first. Before a change merges, a different agent reviews it, and gates from techne, my open-source plugins, block commits that break my rules.
 
   00:00 One orchestrator, several agents
   00:29 The fleet wall
@@ -281,18 +281,19 @@ Short: a quick whoosh into each cut, 0.5 s each, and the loop bed carries the en
   klepsydra: https://github.com/ajbarea/klepsydra
   techne: https://github.com/ajbarea/techne
   techne docs: https://ajbarea.github.io/techne/
+  More on AI agents: https://www.youtube.com/playlist?list=PLJCcDpivmWbw
   Research AI agents or AI safety? Come build with me: open an issue on GitHub.
 
   An AI avatar of AJ narrates this video. It was made in Google Vids from AJ's own verified face and voice, and the music is AI-generated.
 
-  #AIagents #AIsafety #ClaudeCode #DevTools #OpenSource
+  #AIagents #AgenticAI #ClaudeCode
 - **Pinned comment:**
   If you had a team of AI agents, what would you build first?
 
   Both tools in this video are free and open source:
   klepsydra, the wall: https://github.com/ajbarea/klepsydra
   techne, the review steps and checks they follow: https://github.com/ajbarea/techne
-- **Tags:** AI agents, AI safety, Claude Code, coding agents, multi-agent, orchestrator, git worktree, AI code review, developer tools, open source, klepsydra, techne
+- **Tags:** AI agents, multi-agent coding, AI software factory, agent teams, Claude Code, agentic coding, coding agents, AI orchestration, git worktree, AI code review, klepsydra, techne, agentic AI
 - **Settings:** not made for kids; AI use: Yes.
 
 ## YouTube metadata (Short)
@@ -306,7 +307,7 @@ Short: a quick whoosh into each cut, 0.5 s each, and the loop bed carries the en
 
   An AI avatar of AJ narrates this video. It was made in Google Vids from AJ's own verified face and voice, and the music is AI-generated.
 
-  #AIagents #AIsafety #ClaudeCode
+  #AIagents #AgenticAI #ClaudeCode
 - **Pinned comment:** If you had a team of AI agents, what would you build first?
 - **Settings:** not made for kids; AI use: Yes. Link the long version in the description once it is up.
 

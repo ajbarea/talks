@@ -104,7 +104,7 @@ I play every character in this RPG party sketch — and somehow the NPC innkeepe
 Subscribe for more sketches and gaming shorts:
 🔗 https://youtube.com/@AJBarea
 
-#Shorts #RPG #DnD #SketchComedy #GamingMemes #Fantasy #TabletopRPG #Comedy
+#Shorts #DnD #SketchComedy
 
 Pinned Comment:
 Which class do you main — and how would YOU open the door? Drop your answers below! 👇
@@ -228,7 +228,7 @@ Every night at 3 AM: flickering router lights, a screaming CPU fan, and ghost th
 Subscribe for more research, experiments, and tech builds:
 🔗 https://youtube.com/@AJBarea
 
-#SoftwareEngineering #ProgrammingHumor #Debugging #WebDevelopment #ComputerScience #DeveloperLife #Halloween #CodingHorror
+#ProgrammingHumor #Debugging #Halloween
 
 Pinned Comment:
 What's the scariest bug you've had to debug in the dark? Tell me your programmer horror stories! 👇
@@ -434,7 +434,7 @@ https://github.com/ajbarea/sphragis
 Discussion question:
 What house rule did your team teach you in code review that no rules file holds?
 
-#FederatedLearning #CodeReview #SoftwareEngineering #CodingAssistants #RegisteredReport #MiningSoftwareRepositories #ResearchTalk
+#FederatedLearning #CodeReview #CodingAssistants
 
 Pinned Comment:
 What house rule did your team teach you in code review that no rules file holds? Tell me below.

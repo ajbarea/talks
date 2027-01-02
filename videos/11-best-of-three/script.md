@@ -244,7 +244,7 @@ Short: the bell on the first frame, a stamp thud at 0:04, 0:06 and 0:36, a quick
 
   An AI avatar of AJ narrates this video. It was made in Google Vids from AJ's own verified face and voice, and the music is AI-generated.
 
-  #Science #Statistics #Preregistration #Research #LearnOnYouTube
+  #Science #Statistics #Research
 - **Pinned comment:** When did you change the rules after you saw the score? Mine is rock, paper, scissors, every single time.
 - **Tags:** preregistration, best of three, rock paper scissors, statistics explained, how science works, scientific method, research methods, probability, open science, p-hacking
 - **Settings:** not made for kids; AI use: Yes.

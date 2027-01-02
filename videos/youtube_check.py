@@ -23,7 +23,7 @@ HOOK_MAX = 150
 #: Chapters: the first at 0:00, at least 3, each at least 10 seconds long (YouTube Help 9884579).
 MIN_CHAPTERS = 3
 MIN_CHAPTER_SECONDS = 10
-#: House cap; YouTube shows three above the title and ignores every hashtag past 60.
+#: The most an older description has; a new video gets 2 or 3 (upload-package.md), which the reviewer checks.
 MAX_HASHTAGS = 8
 #: Mean grey-level difference (0-255) below which the shown thumbnail is one of YouTube's own frames.
 SAME_FRAME = 3.0
@@ -34,7 +34,8 @@ ANY_STAMP = re.compile(rf"(?<![\d:]){STAMP}(?![\d:])")
 URL = re.compile(r"https?://\S+")
 HASHTAG = re.compile(r"(?<![\w/&#])#[^\W\d_][\w]*")
 DISCLOSURE = re.compile(r"\bAI[- ](?:avatar|clone|voice)\b|\b(?:text[- ]to[- ]speech|TTS) voice\b", re.I)
-UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+#: An honest client name: YouTube serves it the same page (checked 2027-01-01).
+UA = "ajbarea-talks-youtube-check/1.0 (+https://github.com/ajbarea/talks)"
 
 
 def seconds(stamp: str) -> int:
@@ -91,7 +92,7 @@ def check_description(text: str, duration: int | None = None, ai: bool = False) 
             out.append((marks[-1][0], f"the last chapter lasts {duration - marks[-1][1]} s of a {duration} s video"))
     tags = [t for line in lines for t in HASHTAG.findall(URL.sub("", line))]
     if len(tags) > MAX_HASHTAGS:
-        out.append((0, f"{len(tags)} hashtags; keep to {MAX_HASHTAGS} (YouTube ignores all past 60)"))
+        out.append((0, f"{len(tags)} hashtags; a new video gets 2 or 3 (YouTube ignores all past 60)"))
     if ai and not discloses_ai(text):
         out.append((0, "the video is AI-narrated: add a line saying an AI avatar or text-to-speech voice narrates it"))
     return out

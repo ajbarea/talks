@@ -302,6 +302,7 @@ Short: a quick whoosh into each cut, 0.5 s each, and the loop bed carries the en
 - **Description:**
   One orchestrator, a brief per agent, a different agent to review, and gates in code. klepsydra is my open-source tool that shows them all.
 
+  Watch the whole story: https://youtu.be/Iorcj0AErRU
   klepsydra: https://github.com/ajbarea/klepsydra
   techne, the review steps and checks they follow: https://github.com/ajbarea/techne
 
@@ -309,7 +310,9 @@ Short: a quick whoosh into each cut, 0.5 s each, and the loop bed carries the en
 
   #AIagents #AgenticAI #ClaudeCode
 - **Pinned comment:** If you had a team of AI agents, what would you build first?
-- **Settings:** not made for kids; AI use: Yes. Link the long version in the description once it is up.
+- **Tags:** AI agents, multi-agent coding, AI software factory, Claude Code, agentic coding, coding agents, AI orchestration, AI code review, klepsydra, techne, agentic AI
+- **Playlist:** AI Agents Explained, first. Related video: the long version.
+- **Settings:** not made for kids; AI use: Yes.
 
 ---
 
